@@ -54,7 +54,7 @@
     <string name="hide_search_view">隐藏搜索视图</string>
     <string name="show_floating_button">显示快捷按钮</string>
     <string name="lock_orientation">锁定方向</string>
-    <string name="haptic_feedback">触觉反馈</string>
+    <string name="settings_haptic_feedback">设置触感反馈</string>
     <string name="search">搜索</string>
     <string name="search_engine">搜索引擎</string>
     <string name="show_az_sidebar">显示 A-Z 侧边栏</string>

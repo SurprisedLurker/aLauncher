@@ -54,7 +54,7 @@
     <string name="hide_search_view">Ascundeți vizualizarea de căutare</string>
     <string name="show_floating_button">Afișați butoanele de comandă rapidă</string>
     <string name="lock_orientation">Orientarea blocării</string>
-    <string name="haptic_feedback">Feedback haptic</string>
+    <string name="settings_haptic_feedback">Feedback haptic pentru setări</string>
     <string name="search">Căutare</string>
     <string name="search_engine">Motor de căutare</string>
     <string name="show_az_sidebar">Afișează bara laterală de la A la Z</string>

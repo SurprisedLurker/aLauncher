@@ -54,7 +54,7 @@
     <string name="hide_search_view">Nascondi la visualizzazione di ricerca</string>
     <string name="show_floating_button">Mostra i pulsanti di scelta rapida</string>
     <string name="lock_orientation">Orientamento della serratura</string>
-    <string name="haptic_feedback">feedback aptico</string>
+    <string name="settings_haptic_feedback">Feedback aptico delle impostazioni</string>
     <string name="search">Ricerca</string>
     <string name="search_engine">Motore di ricerca</string>
     <string name="show_az_sidebar">Mostra la barra laterale AZ</string>

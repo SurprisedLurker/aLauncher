@@ -458,7 +458,7 @@ class Prefs(val context: Context) {
         set(value) = prefsNormal.edit { putBoolean(LOCK_ORIENTATION_PORTRAIT, value) }
 
     var hapticFeedback: Boolean
-        get() = getSetting(HAPTIC_FEEDBACK, true)
+        get() = getSetting(HAPTIC_FEEDBACK, false)
         set(value) = prefsNormal.edit { putBoolean(HAPTIC_FEEDBACK, value) }
 
     var showAZSidebar: Boolean

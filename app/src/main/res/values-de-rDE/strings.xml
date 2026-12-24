@@ -54,7 +54,7 @@
     <string name="hide_search_view">Suchansicht ausblenden</string>
     <string name="show_floating_button">Tastenkombinationen anzeigen</string>
     <string name="lock_orientation">Schlossausrichtung</string>
-    <string name="haptic_feedback">Haptisches Feedback</string>
+    <string name="settings_haptic_feedback">Haptisches Feedback in Einstellungen</string>
     <string name="search">Suchen</string>
     <string name="search_engine">Suchmaschine</string>
     <string name="show_az_sidebar">AZ-Seitenleiste anzeigen</string>

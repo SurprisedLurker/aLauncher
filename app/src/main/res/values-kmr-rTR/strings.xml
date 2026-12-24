@@ -54,7 +54,7 @@
     <string name="hide_search_view">Dîmena lêgerînê veşêre</string>
     <string name="show_floating_button">Bişkokên kurterê nîşan bide</string>
     <string name="lock_orientation">Arasteyê kilît bike</string>
-    <string name="haptic_feedback">Bersiva haptîk</string>
+    <string name="settings_haptic_feedback">Bersiva haptîk a mîhengan</string>
     <string name="search">Bigere</string>
     <string name="search_engine">Motora lêgerînê</string>
     <string name="show_az_sidebar">Darika kêlekê ya A-Z nîşan bide</string>

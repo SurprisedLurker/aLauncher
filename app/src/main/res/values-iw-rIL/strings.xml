@@ -54,7 +54,7 @@
     <string name="hide_search_view">הסתר תצוגת חיפוש</string>
     <string name="show_floating_button">הצג כפתורי קיצור</string>
     <string name="lock_orientation">נעילת כיוון</string>
-    <string name="haptic_feedback">משוב האפטי</string>
+    <string name="settings_haptic_feedback">משוב הפטי בהגדרות</string>
     <string name="search">חיפוש</string>
     <string name="search_engine">מנוע חיפוש</string>
     <string name="show_az_sidebar">הצג סרגל צד AZ</string>

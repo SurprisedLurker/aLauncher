@@ -54,7 +54,7 @@
     <string name="hide_search_view">Skrýt zobrazení vyhledávání</string>
     <string name="show_floating_button">Zobrazit tlačítka zkratek</string>
     <string name="lock_orientation">Zamknout orientaci</string>
-    <string name="haptic_feedback">Haptická zpětná vazba</string>
+    <string name="settings_haptic_feedback">Haptická odezva v nastavení</string>
     <string name="search">Vyhledávání</string>
     <string name="search_engine">Vyhledávač</string>
     <string name="show_az_sidebar">Zobrazit postranní panel AZ</string>

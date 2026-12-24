@@ -54,7 +54,7 @@
     <string name="hide_search_view">Ocultar visualização de pesquisa</string>
     <string name="show_floating_button">Mostrar botões de atalho</string>
     <string name="lock_orientation">Orientação da trava</string>
-    <string name="haptic_feedback">Feedback háptico</string>
+    <string name="settings_haptic_feedback">Feedback háptico das definições</string>
     <string name="search">Pesquisa</string>
     <string name="search_engine">Mecanismo de busca</string>
     <string name="show_az_sidebar">Mostrar barra lateral AZ</string>

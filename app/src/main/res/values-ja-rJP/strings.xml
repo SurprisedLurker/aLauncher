@@ -54,7 +54,7 @@
     <string name="hide_search_view">検索ビューを非表示にする</string>
     <string name="show_floating_button">ショートカットボタンを表示する</string>
     <string name="lock_orientation">ロックの向き</string>
-    <string name="haptic_feedback">触覚フィードバック</string>
+    <string name="settings_haptic_feedback">設定の触覚フィードバック</string>
     <string name="search">検索</string>
     <string name="search_engine">検索エンジン</string>
     <string name="show_az_sidebar">AZサイドバーを表示</string>

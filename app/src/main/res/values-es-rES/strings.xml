@@ -54,7 +54,7 @@
     <string name="hide_search_view">Ocultar la vista de búsqueda</string>
     <string name="show_floating_button">Mostrar botones de acceso directo</string>
     <string name="lock_orientation">Orientación de bloqueo</string>
-    <string name="haptic_feedback">Retroalimentación háptica</string>
+    <string name="settings_haptic_feedback">Respuesta háptica en ajustes</string>
     <string name="search">Buscar</string>
     <string name="search_engine">Buscador</string>
     <string name="show_az_sidebar">Mostrar barra lateral de AZ</string>

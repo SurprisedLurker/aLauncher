@@ -3022,7 +3022,7 @@ class SettingsFragment : BaseFragment() {
                     }
 
                     SettingsSwitch(
-                        text = getLocalizedString(R.string.haptic_feedback),
+                        text = getLocalizedString(R.string.settings_haptic_feedback),
                         fontSize = titleFontSize,
                         defaultState = toggledHapticFeedback,
                         onCheckedChange = {

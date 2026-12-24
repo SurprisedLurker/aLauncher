@@ -54,7 +54,7 @@
     <string name="hide_search_view">Скрыть режим поиска</string>
     <string name="show_floating_button">Показать кнопки быстрого доступа</string>
     <string name="lock_orientation">Ориентация замка</string>
-    <string name="haptic_feedback">Тактильная обратная связь</string>
+    <string name="settings_haptic_feedback">Тактильный отклик в настройках</string>
     <string name="search">Поиск</string>
     <string name="search_engine">Поисковый движок</string>
     <string name="show_az_sidebar">Показать боковую панель AZ</string>

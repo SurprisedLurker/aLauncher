@@ -54,7 +54,7 @@
     <string name="hide_search_view">Verberg Zoekweergave</string>
     <string name="show_floating_button">Sneltoetsen weergeven</string>
     <string name="lock_orientation">Vergrendelingsoriëntatie</string>
-    <string name="haptic_feedback">Haptische feedback</string>
+    <string name="settings_haptic_feedback">Haptische feedback bij instellingen</string>
     <string name="search">Zoek</string>
     <string name="search_engine">Zoekmachine</string>
     <string name="show_az_sidebar">Toon de AZ-zijbalk</string>
