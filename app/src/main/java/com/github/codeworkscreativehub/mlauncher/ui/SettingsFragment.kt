@@ -674,6 +674,16 @@ class SettingsFragment : BaseFragment() {
                         }
                     )
 
+                    SettingsSwitch(
+                        text = getLocalizedString(R.string.settings_haptic_feedback),
+                        fontSize = titleFontSize,
+                        defaultState = toggledHapticFeedback,
+                        onCheckedChange = {
+                            toggledHapticFeedback = !prefs.hapticFeedback
+                            prefs.hapticFeedback = toggledHapticFeedback
+                        }
+                    )
+
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // App List & Search
@@ -3021,16 +3031,6 @@ class SettingsFragment : BaseFragment() {
                             }
                         )
                     }
-
-                    SettingsSwitch(
-                        text = getLocalizedString(R.string.settings_haptic_feedback),
-                        fontSize = titleFontSize,
-                        defaultState = toggledHapticFeedback,
-                        onCheckedChange = {
-                            toggledHapticFeedback = !prefs.hapticFeedback
-                            prefs.hapticFeedback = toggledHapticFeedback
-                        }
-                    )
 
                     if (isGestureNavigationEnabled(context)) {
                         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.bottom_margin_gesture_nav)))
