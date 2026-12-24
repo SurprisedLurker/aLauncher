@@ -132,11 +132,14 @@ class GestureManager(
     private fun handleScrollFinished(e1: MotionEvent, e2: MotionEvent) {
         scrollFinishedRunnable?.let { handler.removeCallbacks(it) }
         val duration = System.currentTimeMillis() - downTime
+        // Both events are recycled before the delay is over, so the check needs its own copies
+        val start = MotionEvent.obtain(e1)
+        val end = MotionEvent.obtain(e2)
 
         scrollFinishedRunnable = Runnable {
             if (!flingDetected) {
                 AppLogger.d(TAG, "handleScrollFinished - no fling detected, checking for slow swipe")
-                detectSwipeGesture(e1, e2, duration)
+                detectSwipeGesture(start, end, duration)
             } else {
                 AppLogger.d(TAG, "handleScrollFinished - fling already detected, skipping detection")
             }
