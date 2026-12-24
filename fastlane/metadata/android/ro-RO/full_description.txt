@@ -1,10 +1,10 @@
-<h1>Multi Launcher: un launcher Android simplu și curat, conceput pentru o mai bună lizibilitate și un control sporit</h1>
+<h1>aLauncher: un launcher Android simplu și curat, conceput pentru o mai bună lizibilitate și un control sporit</h1>
 
-<p>Cauți un launcher care să elimine aglomerația și să simplifice lucrurile? <strong>Multi Launcher</strong> este un launcher Android puternic, dar minimalist, care înlocuiește pictogramele mici cu butoane cu text clar și ușor de citit, facilitând navigarea pe telefon.</p>
+<p>Cauți un launcher care să elimine aglomerația și să simplifice lucrurile? <strong>aLauncher</strong> este un launcher Android puternic, dar minimalist, care înlocuiește pictogramele mici cu butoane cu text clar și ușor de citit, facilitând navigarea pe telefon.</p>
 
-<p>Fie că îți dorești un ecran de start simplu, ai nevoie de text mare pentru o mai bună vizibilitate sau preferi acțiuni rapide bazate pe gesturi, Multi Launcher îți oferă control deplin fără a te copleși cu opțiuni.</p>
+<p>Fie că îți dorești un ecran de start simplu, ai nevoie de text mare pentru o mai bună vizibilitate sau preferi acțiuni rapide bazate pe gesturi, aLauncher îți oferă control deplin fără a te copleși cu opțiuni.</p>
 
-<h2>De ce să alegi Multi Launcher?</h2>
+<h2>De ce să alegi aLauncher?</h2>
 <ul>
     <li><strong>Launcher bazat pe text:</strong> Fără pictograme care să creeze confuzie — doar butoane textuale etichetate pentru aplicațiile tale.</li>
     <li><strong>Foarte personalizabil:</strong> poți regla aspectul, dimensiunile fonturilor, poziția ceasului și multe altele.</li>
@@ -30,6 +30,6 @@
     <li>Desfășoară bara de notificări</li>
 </ul>
 
-<p><em>Multi Launcher respectă confidențialitatea ta. Aceste funcții nu colectează și nu transmit date cu caracter personal.</em></p>
+<p><em>aLauncher respectă confidențialitatea ta. Aceste funcții nu colectează și nu transmit date cu caracter personal.</em></p>
 
-<p>Dacă te-ai săturat de lansatoare stridente și aglomerate și îți dorești ceva simplu, elegant și care să-ți ofere control deplin, <strong>Multi Launcher</strong> este soluția perfectă pentru ecranul tău de start.</p>
+<p>Dacă te-ai săturat de lansatoare stridente și aglomerate și îți dorești ceva simplu, elegant și care să-ți ofere control deplin, <strong>aLauncher</strong> este soluția perfectă pentru ecranul tău de start.</p>

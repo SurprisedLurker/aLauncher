@@ -1,10 +1,10 @@
-<h1>Multi Launcher: Ravekerê Androidê yê Paqij û Sade ku ji bo Xwendin û Kontrolê hatiye Çêkirin</h1>
+<h1>aLauncher: Ravekerê Androidê yê Paqij û Sade ku ji bo Xwendin û Kontrolê hatiye Çêkirin</h1>
 
-<p>Li launcher'ekê digerin ku ji tevliheviyê dûr dikeve û tiştan hêsan dihêle? <strong>Multi Launcher</strong>, launcher'ek Androidê ya bihêz lê mînîmalîst e ku îkonên piçûk bi bişkokên nivîsê yên zelal û xwendî diguherîne, û bi vî awayî gerîna li ser telefona we hêsantir dike.</p>
+<p>Li launcher'ekê digerin ku ji tevliheviyê dûr dikeve û tiştan hêsan dihêle? <strong>aLauncher</strong>, launcher'ek Androidê ya bihêz lê mînîmalîst e ku îkonên piçûk bi bişkokên nivîsê yên zelal û xwendî diguherîne, û bi vî awayî gerîna li ser telefona we hêsantir dike.</p>
 
-<p>Çi hûn dîmenek malê ya sade bixwazin, çi ji bo dîtinê pêdiviya we bi nivîsa mezin hebe, an jî tevgerên bilez ên bi jestan tercîh bikin, Multi Launcher kontrolê bi tevahî dide we bêyî ku we bi vebijarkan serêş bike.</p>
+<p>Çi hûn dîmenek malê ya sade bixwazin, çi ji bo dîtinê pêdiviya we bi nivîsa mezin hebe, an jî tevgerên bilez ên bi jestan tercîh bikin, aLauncher kontrolê bi tevahî dide we bêyî ku we bi vebijarkan serêş bike.</p>
 
-<h2>Çima Multi Launcher Hilbijêrin?</h2>
+<h2>Çima aLauncher Hilbijêrin?</h2>
 <ul>
     <li><strong>Destpêkerê Nivîskî:</strong> Bê îkonên tevlihev — tenê bişkokên nivîskî yên bi etîket ji bo sepanên we.</li>
     <li><strong>Pir Xweserkirî:</strong> Mîhengê, mezinahiya tîpan, pozîsyona saetê, û hê bêtir eyar bike.</li>
@@ -30,6 +30,6 @@
     <li>Çekqeya agahdariyê bikişîne xwarê</li>
 </ul>
 
-<p><em>Multi Launcher rêzê li nepeniya we digire. Ev taybetmendî daneyên kesane kom nakin an parve nakin.</em></p>
+<p><em>aLauncher rêzê li nepeniya we digire. Ev taybetmendî daneyên kesane kom nakin an parve nakin.</em></p>
 
-<p>Heke hûn ji launcherên balkêş û tevlihev westiyane û tiştekî sade, şêwaz û bihêz dixwazin, <strong>Multi Launcher</strong> çareseriya we ya bêkêmasî ya ji bo ekrana malê ye.</p>
+<p>Heke hûn ji launcherên balkêş û tevlihev westiyane û tiştekî sade, şêwaz û bihêz dixwazin, <strong>aLauncher</strong> çareseriya we ya bêkêmasî ya ji bo ekrana malê ye.</p>

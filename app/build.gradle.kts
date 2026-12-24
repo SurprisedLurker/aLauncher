@@ -42,18 +42,22 @@ extensions.configure<ApplicationExtension>("android") {
 
     flavorDimensions += "channel"
 
+    // WIDGET_PAGE_HOST_NAME seeds the widget page's AppWidgetHost ID. It must keep the original
+    // app names: changing it would orphan every widget already placed on the widget page.
     productFlavors {
         create("prod") {
             dimension = "channel"
             applicationId = "app.mlauncher"
-            resValue("string", "app_name", "Multi Launcher")
+            resValue("string", "app_name", "aLauncher")
+            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher\"")
             resValue("bool", "is_play_store", "false")
         }
 
         create("play") {
             dimension = "channel"
             applicationId = "app.mlauncher"
-            resValue("string", "app_name", "Multi Launcher")
+            resValue("string", "app_name", "aLauncher")
+            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher\"")
             resValue("bool", "is_play_store", "true")
         }
 
@@ -61,7 +65,8 @@ extensions.configure<ApplicationExtension>("android") {
             dimension = "channel"
             applicationId = "app.mlauncher.beta"
             versionNameSuffix = "-beta"
-            resValue("string", "app_name", "Multi Launcher Beta")
+            resValue("string", "app_name", "aLauncher Beta")
+            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Beta\"")
             resValue("bool", "is_play_store", "false")
         }
 
@@ -69,7 +74,8 @@ extensions.configure<ApplicationExtension>("android") {
             dimension = "channel"
             applicationId = "app.mlauncher.alpha"
             versionNameSuffix = "-alpha"
-            resValue("string", "app_name", "Multi Launcher Alpha")
+            resValue("string", "app_name", "aLauncher Alpha")
+            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Alpha\"")
             resValue("bool", "is_play_store", "false")
         }
 
@@ -77,7 +83,8 @@ extensions.configure<ApplicationExtension>("android") {
             dimension = "channel"
             applicationId = "app.mlauncher.nightly"
             versionNameSuffix = "-nightly"
-            resValue("string", "app_name", "Multi Launcher Nightly")
+            resValue("string", "app_name", "aLauncher Nightly")
+            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Nightly\"")
             resValue("bool", "is_play_store", "false")
         }
     }
@@ -108,7 +115,8 @@ extensions.configure<ApplicationExtension>("android") {
             signingConfig = signingConfigs["debug"]
 
             resValue("string", "app_version", baseVersionName)
-            resValue("string", "app_name", "Multi Launcher Debug")
+            resValue("string", "app_name", "aLauncher Debug")
+            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Debug\"")
             resValue("string", "empty", "")
         }
 

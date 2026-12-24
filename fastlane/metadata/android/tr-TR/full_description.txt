@@ -1,10 +1,10 @@
-<h1>Multi Launcher: Okunabilirlik ve Kontrol İçin Tasarlanmış Temiz ve Basit Bir Android Başlatıcı</h1>
+<h1>aLauncher: Okunabilirlik ve Kontrol İçin Tasarlanmış Temiz ve Basit Bir Android Başlatıcı</h1>
 
-<p>Karmaşadan arındırılmış ve işleri kolaylaştıran bir başlatıcı mı arıyorsunuz? <strong>Multi Launcher</strong> , küçük simgeleri net ve okunabilir metin düğmeleriyle değiştirerek telefonunuzda gezinmeyi kolaylaştıran, güçlü ancak minimalist bir Android başlatıcısıdır.</p>
+<p>Karmaşadan arındırılmış ve işleri kolaylaştıran bir başlatıcı mı arıyorsunuz? <strong>aLauncher</strong> , küçük simgeleri net ve okunabilir metin düğmeleriyle değiştirerek telefonunuzda gezinmeyi kolaylaştıran, güçlü ancak minimalist bir Android başlatıcısıdır.</p>
 
-<p>Basit bir ana ekran istiyorsanız, görünürlük için büyük metne ihtiyacınız varsa veya hızlı hareket tabanlı eylemleri tercih ediyorsanız, Multi Launcher sizi seçeneklerle boğmadan tam kontrol sağlar.</p>
+<p>Basit bir ana ekran istiyorsanız, görünürlük için büyük metne ihtiyacınız varsa veya hızlı hareket tabanlı eylemleri tercih ediyorsanız, aLauncher sizi seçeneklerle boğmadan tam kontrol sağlar.</p>
 
-<h2>Neden Çoklu Başlatıcıyı Seçmelisiniz?</h2>
+<h2>Neden aLauncher'ı Seçmelisiniz?</h2>
 <ul>
     <li><strong>Metin Tabanlı Başlatıcı:</strong> Kafa karıştırıcı simgeler yok — uygulamalarınız için yalnızca etiketli metin düğmeleri.</li>
     <li><strong>Son derece özelleştirilebilir:</strong> Düzeni, yazı tipi boyutlarını, saat konumunu ve daha fazlasını ayarlayın.</li>
@@ -30,6 +30,6 @@
     <li>Bildirim çekmecesini aşağı çekin</li>
 </ul>
 
-<p><em>Multi Launcher gizliliğinize saygı duyar. Bu özellikler kişisel verileri toplamaz veya paylaşmaz.</em></p>
+<p><em>aLauncher gizliliğinize saygı duyar. Bu özellikler kişisel verileri toplamaz veya paylaşmaz.</em></p>
 
-<p>Gösterişli, karmaşık başlatıcılardan sıkıldıysanız ve sade, şık ve güçlü bir şey istiyorsanız, <strong>Multi Launcher</strong> mükemmel ana ekran çözümünüzdür.</p>
+<p>Gösterişli, karmaşık başlatıcılardan sıkıldıysanız ve sade, şık ve güçlü bir şey istiyorsanız, <strong>aLauncher</strong> mükemmel ana ekran çözümünüzdür.</p>

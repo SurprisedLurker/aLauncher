@@ -17,11 +17,11 @@
     <string name="grant_location_permission">Pour continuer, veuillez autoriser l\'accès à votre position.</string>
     <string name="reason_location_permission">Cette application a besoin de l\'accès à votre position géographique pour vous fournir des informations météorologiques précises. Nous ne collectons ni ne partageons aucune donnée personnelle.</string>
     <string name="grant_accessibility_permission">Pour continuer, veuillez accorder l\'autorisation d\'accessibilité.</string>
-    <string name="reason_accessibility_permission">MultiLauncher requiert l\'autorisation d\'accessibilité pour offrir des fonctionnalités avancées, comme le verrouillage de l\'écran et l\'accès aux paramètres rapides. Ces fonctions contribuent à améliorer l\'expérience utilisateur. Nous ne collectons ni ne partageons aucune donnée.</string>
+    <string name="reason_accessibility_permission">aLauncher requiert l\'autorisation d\'accessibilité pour offrir des fonctionnalités avancées, comme le verrouillage de l\'écran et l\'accès aux paramètres rapides. Ces fonctions contribuent à améliorer l\'expérience utilisateur. Nous ne collectons ni ne partageons aucune donnée.</string>
     <string name="permission_granted">Autorisation accordée ! Vous pouvez continuer.</string>
     <string name="this_can_be_disabled_later">* Cette autorisation pourra être désactivée ultérieurement.</string>
     <!-- Strings used for settings menus -->
-    <string name="settings_name">Paramètres du lanceur multiple</string>
+    <string name="settings_name">Paramètres d\'aLauncher</string>
     <string name="settings_features_title">Fonctionnalités</string>
     <string name="settings_features_description">Améliorez votre productivité.</string>
     <string name="settings_look_feel_title">Regarde &amp; Ressens</string>
@@ -41,7 +41,7 @@
     <string name="settings_advanced_description">Accédez aux informations de l\'application, au lanceur par défaut, aux outils de sauvegarde et plus encore.</string>
     <string name="settings_expert_title">Expert</string>
     <string name="settings_expert_description">Débloquez les options cachées et les réglages avancés.</string>
-    <string name="settings_exit_mlauncher_title">Quitter MultiLauncher</string>
+    <string name="settings_exit_mlauncher_title">Quitter aLauncher</string>
     <string name="settings_exit_mlauncher_description">Passez temporairement à votre lanceur par défaut.</string>
     <string name="settings_exit_mlauncher_dialog">Choisissez un lanceur</string>
     <!-- Strings used for features settings -->
@@ -183,7 +183,7 @@
     <string name="advanced_settings_app_info_title">Informations sur l\'application</string>
     <string name="advanced_settings_app_info_description">%1$s</string>
     <string name="advanced_settings_set_as_default_launcher">Définir comme lanceur par défaut</string>
-    <string name="advanced_settings_set_as_default_launcher_description">Définissez Multi Launcher comme application d\'accueil par défaut.</string>
+    <string name="advanced_settings_set_as_default_launcher_description">Définissez aLauncher comme application d\'accueil par défaut.</string>
     <string name="advanced_settings_change_default_launcher">Changer le lanceur par défaut</string>
     <string name="advanced_settings_change_default_launcher_description">Choisissez un autre lanceur d\'applications comme lanceur par défaut.</string>
     <string name="advanced_settings_restart_title">Redémarrer le lanceur</string>
@@ -243,13 +243,13 @@
     <string name="empty_favorite">Inutilisé</string>
     <string name="confirm_remove_favorite">Êtes-vous sûr de vouloir supprimer cette application de vos favoris ?</string>
     <!-- Accessibility/Help Strings -->
-    <string name="accessibility_service_name">Services d\'action MultiLauncher</string>
+    <string name="accessibility_service_name">Services d\'action aLauncher</string>
     <string name="accessibility_service_why_we_need">Pourquoi avons-nous besoin d\'une autorisation d\'accessibilité ?</string>
-    <string name="accessibility_service_description">Ce service d\'accessibilité permet à MultiLauncher d\'effectuer certaines actions, comme le verrouillage de l\'écran ou l\'ouverture des paramètres rapides. Notre service d\'accessibilité ne collecte ni ne partage aucune donnée.</string>
-    <string name="accessibility_service_more_info">    MultiLauncher nécessite l\'accès au service d\'accessibilité pour activer des fonctionnalités telles que :\n\n
+    <string name="accessibility_service_description">Ce service d\'accessibilité permet à aLauncher d\'effectuer certaines actions, comme le verrouillage de l\'écran ou l\'ouverture des paramètres rapides. Notre service d\'accessibilité ne collecte ni ne partage aucune donnée.</string>
+    <string name="accessibility_service_more_info">    aLauncher nécessite l\'accès au service d\'accessibilité pour activer des fonctionnalités telles que :\n\n
     • Verrouillage de l\'écran par geste ou raccourci\n
     • Ouverture rapide du panneau Paramètres rapides\n\n
-    Cette autorisation permet à MultiLauncher d\'effectuer ces actions en votre nom, mais nous ne collectons, ne stockons ni ne partageons aucune donnée personnelle ou sensible via ce service.\n\n
+    Cette autorisation permet à aLauncher d\'effectuer ces actions en votre nom, mais nous ne collectons, ne stockons ni ne partageons aucune donnée personnelle ou sensible via ce service.\n\n
     Vous pouvez désactiver cet accès à tout moment depuis les paramètres de votre appareil.
     </string>
     <string name="can_not_delete_system_apps">Impossible de supprimer les applications système</string>
@@ -265,7 +265,7 @@
     <string name="text_authentication_cancel">Authentification Annuler.</string>
     <string name="text_authentication_error">Erreur d\'authentification : %1$s (code %2$d)</string>
     <string name="text_authentication_failed">Authentification échouée.</string>
-    <string name="text_biometric_login">Paramètres de connexion biométrique MultiLauncher</string>
+    <string name="text_biometric_login">Paramètres de connexion biométrique aLauncher</string>
     <string name="text_biometric_login_app">Connexion biométrique pour %1$s</string>
     <string name="text_biometric_login_sub">Connectez-vous en utilisant votre identifiant biométrique</string>
     <!-- Crash Strings -->
@@ -362,7 +362,7 @@
     <string name="widgets_not_added">Aucun widget ajouté pour le moment. Appuyez longuement pour en ajouter un.</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Cette fonctionnalité nécessite Android 15 ou une version ultérieure.</string>
-    <string name="toast_private_space_default_home_screen">MultiLauncher doit être l\'écran d\'accueil par défaut pour accéder à l\'espace privé.</string>
+    <string name="toast_private_space_default_home_screen">aLauncher doit être l\'écran d\'accueil par défaut pour accéder à l\'espace privé.</string>
     <string name="toast_private_space_locked">Espace privé verrouillé</string>
     <string name="toast_private_space_unlocked">Espace privé déverrouillé</string>
     <string name="toast_private_space_not_available">L\'espace privé n\'est pas disponible.</string>

@@ -1,4 +1,4 @@
-# Contributing to mLauncher
+# Contributing to aLauncher
 
 We love your input! Contributing to this project can include:
 

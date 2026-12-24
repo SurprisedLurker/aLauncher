@@ -1,5 +1,6 @@
 <div align='center'>
-	<h2>mLauncher - Minimal and Clutter Free Android launcher</h2>
+	<h2>aLauncher - Minimal and Clutter Free Android launcher</h2>
+    <p>aLauncher is a personal fork of <a href='https://github.com/CodeWorksCreativeHub/mLauncher'>mLauncher</a> by CodeWorks Creative Hub that adds native widgets above the home screen app list and a toggle for settings vibrations. The badges, store links and donation links below belong to the original mLauncher project.</p>
     <table align='center'>
         Click on any image to enlarge it. To know more, explore and see for yourself.
         <tr>
@@ -43,11 +44,11 @@
 </div>
 
 - Chat with us at [ModMyDevice](https://discord.com/invite/modmydevice) on discord.
-- This application can be found
+- The original mLauncher can be found
   on [Play Store](https://play.google.com/store/apps/details?id=app.mlauncher), [GitHub](https://github.com/CodeWorksCreativeHub/mLauncher/releases/), [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/app.mlauncher) & [F-Droid](https://f-droid.org/packages/app.mlauncher/).
-- The latest stable version is available on the [main](https://github.com/CodeWorksCreativeHub/mLauncher/tree/main) branch, which can be cloned to build
+- The latest stable version of mLauncher is available on the [main](https://github.com/CodeWorksCreativeHub/mLauncher/tree/main) branch, which can be cloned to build
   the application independently.
-- The **original** version of the application is also accessible on
+- Olauncher, which mLauncher was forked from, is also accessible on
   the [Play Store](https://play.google.com/store/apps/details?id=app.olauncher), [F-Droid](https://f-droid.org/fr/packages/app.olauncher/) & [GitHub](https://github.com/tanujnotes/Olauncher).
 
 We try to balance customizability and minimalization well still being simple :)</h3>
@@ -129,16 +130,16 @@ We would like to extend our sincere gratitude to the numerous individuals who ha
 
 ## License
 
-**mLauncher is proudly licensed under the open source GPL3 license, granting users the freedom to use, study, modify and distribute it at will.**
+**aLauncher, like mLauncher, is proudly licensed under the open source GPL3 license, granting users the freedom to use, study, modify and distribute it at will.**
 
-The Copyleft provision guarantees that these freedoms remain intact, ensuring that Multi Launcher will remain a fully open-source project. With access to
+The Copyleft provision guarantees that these freedoms remain intact, ensuring that aLauncher will remain a fully open-source project. With access to
 the full source code, anyone can build, fork, and customize the application to their heart's content, unleashing its full potential.
 
-- Multi Launcher does not collect or transmit any data in any way whatsoever.
+- aLauncher does not collect or transmit any data in any way whatsoever.
 
 ## Permissions
 
-mLauncher uses the following permissions:
+aLauncher uses the following permissions:
 
 - `android.permission.EXPAND_STATUS_BAR`
     - Allows an application to expand or collapse the status bar.
@@ -151,14 +152,17 @@ mLauncher uses the following permissions:
     - Required for issuing the request to remove packages. This does not allow the app to remove apps directly; this only gives the permission to
       issue the request.
 - `android.permission.PACKAGE_USAGE_STATS`
-    - Allows mLauncher to see usage of other apps to list last used apps first in the app list.
+    - Allows aLauncher to see usage of other apps to list last used apps first in the app list.
 
 ## Credits
 
+- [https://github.com/CodeWorksCreativeHub/mLauncher](https://github.com/CodeWorksCreativeHub/mLauncher)
 - [https://github.com/tanujnotes/Olauncher](https://github.com/tanujnotes/Olauncher)
 - [https://github.com/OlauncherCF/OlauncherCF](https://github.com/OlauncherCF/OlauncherCF)
 
 ## Donation
+
+These donations go to the original mLauncher developers.
 
 We kindly request that you consider supporting the ongoing development of mLauncher by making a donation if you find it to be a useful application.
 As a free and open-source product, mLauncher depends entirely on the support and generosity of its users to maintain its continued growth and

@@ -17,11 +17,11 @@
     <string name="grant_location_permission">Devam etmek için lütfen Konum izni verin.</string>
     <string name="reason_location_permission">Bu uygulama, bulunduğunuz konuma göre doğru hava durumu güncellemeleri sağlamak için Konum Erişimi gerektirir. Herhangi bir kişisel veri toplamıyor veya paylaşmıyoruz.</string>
     <string name="grant_accessibility_permission">Devam etmek için lütfen Erişilebilirlik izni verin.</string>
-    <string name="reason_accessibility_permission">MultiLauncher, ekran kilitleme ve hızlı ayarları açma gibi gelişmiş özellikler sunabilmek için Erişilebilirlik iznine ihtiyaç duyar. Bu işlevler kullanım kolaylığını artırmaya yardımcı olur. Herhangi bir veri toplamıyor veya paylaşmıyoruz.</string>
+    <string name="reason_accessibility_permission">aLauncher, ekran kilitleme ve hızlı ayarları açma gibi gelişmiş özellikler sunabilmek için Erişilebilirlik iznine ihtiyaç duyar. Bu işlevler kullanım kolaylığını artırmaya yardımcı olur. Herhangi bir veri toplamıyor veya paylaşmıyoruz.</string>
     <string name="permission_granted">İzin verildi! Devam edebilirsiniz.</string>
     <string name="this_can_be_disabled_later">* Bu izin daha sonra devre dışı bırakılabilir.</string>
     <!-- Strings used for settings menus -->
-    <string name="settings_name">Çoklu Başlatıcı Ayarları</string>
+    <string name="settings_name">aLauncher Ayarları</string>
     <string name="settings_features_title">Özellikler</string>
     <string name="settings_features_description">Verimliliğinizi artırın.</string>
     <string name="settings_look_feel_title">Bak &amp; Hisset</string>
@@ -41,7 +41,7 @@
     <string name="settings_advanced_description">Uygulama bilgilerine, varsayılan başlatıcıya, yedekleme araçlarına ve daha fazlasına erişin.</string>
     <string name="settings_expert_title">Uzman</string>
     <string name="settings_expert_description">Gizli seçeneklerin ve gelişmiş ayarların kilidini açın.</string>
-    <string name="settings_exit_mlauncher_title">MultiLauncher\'dan Çıkış</string>
+    <string name="settings_exit_mlauncher_title">aLauncher\'dan Çıkış</string>
     <string name="settings_exit_mlauncher_description">Geçici olarak varsayılan başlatıcınıza geçin.</string>
     <string name="settings_exit_mlauncher_dialog">Bir başlatıcı seçin</string>
     <!-- Strings used for features settings -->
@@ -183,7 +183,7 @@
     <string name="advanced_settings_app_info_title">Uygulama Bilgileri</string>
     <string name="advanced_settings_app_info_description">%1$s</string>
     <string name="advanced_settings_set_as_default_launcher">Varsayılan başlatıcı olarak ayarla</string>
-    <string name="advanced_settings_set_as_default_launcher_description">Multi Launcher\'ı varsayılan ana ekran uygulamanız yapın.</string>
+    <string name="advanced_settings_set_as_default_launcher_description">aLauncher\'ı varsayılan ana ekran uygulamanız yapın.</string>
     <string name="advanced_settings_change_default_launcher">Varsayılan başlatıcıyı değiştir</string>
     <string name="advanced_settings_change_default_launcher_description">Varsayılan başlatıcı olarak farklı bir başlatıcı seçin.</string>
     <string name="advanced_settings_restart_title">Başlatıcıyı Yeniden Başlat</string>
@@ -243,14 +243,14 @@
     <string name="empty_favorite">Kullanılmamış</string>
     <string name="confirm_remove_favorite">Bu uygulamayı favorilerinizden kaldırmak istediğinizden emin misiniz?</string>
     <!-- Accessibility/Help Strings -->
-    <string name="accessibility_service_name">MultiLauncher Eylem Hizmetleri</string>
+    <string name="accessibility_service_name">aLauncher Eylem Hizmetleri</string>
     <string name="accessibility_service_why_we_need">Erişilebilirlik İznine Neden İhtiyacımız Var?</string>
-    <string name="accessibility_service_description">Bu erişilebilirlik hizmeti, MultiLauncher\'ın ekranı kilitleme veya hızlı ayarları açma gibi belirli işlemleri yapmasına olanak tanır. Erişilebilirlik hizmetimiz hiçbir veri toplamaz veya paylaşmaz.</string>
+    <string name="accessibility_service_description">Bu erişilebilirlik hizmeti, aLauncher\'ın ekranı kilitleme veya hızlı ayarları açma gibi belirli işlemleri yapmasına olanak tanır. Erişilebilirlik hizmetimiz hiçbir veri toplamaz veya paylaşmaz.</string>
     <string name="accessibility_service_more_info">
-    MultiLauncher, aşağıdaki gibi özellikleri etkinleştirmek için Erişilebilirlik Hizmetine erişim gerektirir:\n\n
+    aLauncher, aşağıdaki gibi özellikleri etkinleştirmek için Erişilebilirlik Hizmetine erişim gerektirir:\n\n
     • Ekranı bir hareket veya kısayol ile kilitleme\n
     • Hızlı Ayarlar panelini hızlıca açma\n\n
-    Bu izin, MultiLauncher\'ın bu işlemleri sizin adınıza gerçekleştirmesine olanak tanır, ancak bu hizmet aracılığıyla herhangi bir kişisel veya hassas veriyi toplamaz, saklamaz veya paylaşmayız.\n\n
+    Bu izin, aLauncher\'ın bu işlemleri sizin adınıza gerçekleştirmesine olanak tanır, ancak bu hizmet aracılığıyla herhangi bir kişisel veya hassas veriyi toplamaz, saklamaz veya paylaşmayız.\n\n
     Bu erişimi cihazınızın ayarlarından istediğiniz zaman devre dışı bırakabilirsiniz.
     </string>
     <string name="can_not_delete_system_apps">Sistem uygulamalarını silemiyorum.</string>
@@ -266,7 +266,7 @@
     <string name="text_authentication_cancel">Kimlik Doğrulama İptali.</string>
     <string name="text_authentication_error">Kimlik doğrulama hatası:%1$s(kod %2$d)</string>
     <string name="text_authentication_failed">Kimlik doğrulama başarısız oldu.</string>
-    <string name="text_biometric_login">Biyometrik giriş MultiLauncher Ayarları</string>
+    <string name="text_biometric_login">Biyometrik giriş aLauncher Ayarları</string>
     <string name="text_biometric_login_app">%1$s için biyometrik giriş</string>
     <string name="text_biometric_login_sub">Biyometrik kimlik bilgilerinizi kullanarak giriş yapın</string>
     <!-- Crash Strings -->
@@ -335,7 +335,7 @@
     <string name="home_button_photos">Fotoğraflar</string>
     <string name="home_button_web">Web</string>
     <string name="home_button_settings">Ayarlar</string>
-    <string name="home_button_logo">MultiLauncher logosu</string>
+    <string name="home_button_logo">aLauncher logosu</string>
     <string name="applist_button_web">Web</string>
     <string name="applist_button_contacts">İletişim</string>
     <string name="allow">İzin vermek</string>
@@ -363,7 +363,7 @@
     <string name="widgets_not_added">Henüz hiçbir widget eklenmedi. Bir widget eklemek için uzun süre basılı tutun.</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Bu özellik Android 15 veya üzeri bir sürüm gerektirir.</string>
-    <string name="toast_private_space_default_home_screen">Özel alana erişmek için MultiLauncher\'ın varsayılan ana ekran olarak ayarlanması gerekiyor.</string>
+    <string name="toast_private_space_default_home_screen">Özel alana erişmek için aLauncher\'ın varsayılan ana ekran olarak ayarlanması gerekiyor.</string>
     <string name="toast_private_space_locked">Özel alan kilitli</string>
     <string name="toast_private_space_unlocked">Özel alanın kilidi açıldı.</string>
     <string name="toast_private_space_not_available">Özel alan mevcut değil.</string>

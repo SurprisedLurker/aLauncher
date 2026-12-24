@@ -1,10 +1,10 @@
-<h1>Multi Launcher: Ein übersichtlicher, einfacher Android Launcher, der für Lesbarkeit und Kontrolle entwickelt wurde</h1>
+<h1>aLauncher: Ein übersichtlicher, einfacher Android Launcher, der für Lesbarkeit und Kontrolle entwickelt wurde</h1>
 
-<p>Suchen Sie einen Launcher, der auf unnötigen Schnickschnack verzichtet und die Bedienung einfach hält? <strong>Multi Launcher</strong> ist ein leistungsstarker und dennoch minimalistischer Android-Launcher, der winzige Symbole durch klare, gut lesbare Textschaltflächen ersetzt und so die Navigation auf Ihrem Smartphone vereinfacht.</p>
+<p>Suchen Sie einen Launcher, der auf unnötigen Schnickschnack verzichtet und die Bedienung einfach hält? <strong>aLauncher</strong> ist ein leistungsstarker und dennoch minimalistischer Android-Launcher, der winzige Symbole durch klare, gut lesbare Textschaltflächen ersetzt und so die Navigation auf Ihrem Smartphone vereinfacht.</p>
 
-<p>Egal, ob Sie einen einfachen Startbildschirm wünschen, großen Text zur besseren Sichtbarkeit benötigen oder schnelle gestenbasierte Aktionen bevorzugen, Multi Launcher gibt Ihnen die volle Kontrolle, ohne Sie mit Optionen zu überfordern.</p>
+<p>Egal, ob Sie einen einfachen Startbildschirm wünschen, großen Text zur besseren Sichtbarkeit benötigen oder schnelle gestenbasierte Aktionen bevorzugen, aLauncher gibt Ihnen die volle Kontrolle, ohne Sie mit Optionen zu überfordern.</p>
 
-<h2>Warum Multi Launcher wählen?</h2>
+<h2>Warum aLauncher wählen?</h2>
 <ul>
     <li><strong>Textbasierter Launcher:</strong> Keine verwirrenden Symbole – nur beschriftete Textschaltflächen für Ihre Apps.</li>
     <li><strong>Hochgradig anpassbar:</strong> Layout, Schriftgrößen, Uhrenposition und mehr anpassen.</li>
@@ -30,6 +30,6 @@
     <li>Benachrichtigungsleiste herunterziehen</li>
 </ul>
 
-<p><em>Multi Launcher respektiert Ihre Privatsphäre. Diese Funktionen erfassen oder teilen keine personenbezogenen Daten.</em></p>
+<p><em>aLauncher respektiert Ihre Privatsphäre. Diese Funktionen erfassen oder teilen keine personenbezogenen Daten.</em></p>
 
-<p>Wenn Sie genug von auffälligen, überladenen Launchern haben und etwas Einfaches, Stilvolles und Leistungsstarkes wollen, ist <strong>Multi Launcher</strong> die perfekte Lösung für Ihren Startbildschirm.</p>
+<p>Wenn Sie genug von auffälligen, überladenen Launchern haben und etwas Einfaches, Stilvolles und Leistungsstarkes wollen, ist <strong>aLauncher</strong> die perfekte Lösung für Ihren Startbildschirm.</p>

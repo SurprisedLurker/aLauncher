@@ -1,10 +1,10 @@
-<h1>Multi Launcher: un launcher Android pulito e semplice, progettato per la leggibilità e il controllo</h1>
+<h1>aLauncher: un launcher Android pulito e semplice, progettato per la leggibilità e il controllo</h1>
 
-<p>Cerchi un launcher che elimini il superfluo e semplifichi le cose? <strong>Multi Launcher</strong> è un launcher Android potente ma minimalista che sostituisce le piccole icone con pulsanti di testo chiari e leggibili, rendendo il telefono più facile da usare.</p>
+<p>Cerchi un launcher che elimini il superfluo e semplifichi le cose? <strong>aLauncher</strong> è un launcher Android potente ma minimalista che sostituisce le piccole icone con pulsanti di testo chiari e leggibili, rendendo il telefono più facile da usare.</p>
 
-<p>Che tu voglia una schermata iniziale semplice, abbia bisogno di un testo grande per una migliore visibilità o preferisca azioni rapide basate sui gesti, Multi Launcher ti offre il pieno controllo senza sommergerti di opzioni.</p>
+<p>Che tu voglia una schermata iniziale semplice, abbia bisogno di un testo grande per una migliore visibilità o preferisca azioni rapide basate sui gesti, aLauncher ti offre il pieno controllo senza sommergerti di opzioni.</p>
 
-<h2>Perché scegliere Multi Launcher?</h2>
+<h2>Perché scegliere aLauncher?</h2>
 <ul>
     <li><strong>Launcher basato su testo:</strong> Niente icone confuse: solo pulsanti di testo etichettati per le tue app.</li>
     <li><strong>Altamente personalizzabile:</strong> Regola il layout, le dimensioni dei caratteri, la posizione dell'orologio e altro ancora.</li>
@@ -30,6 +30,6 @@
     <li>Apri il pannello delle notifiche</li>
 </ul>
 
-<p><em>Multi Launcher rispetta la tua privacy. Queste funzionalità non raccolgono né condividono dati personali.</em></p>
+<p><em>aLauncher rispetta la tua privacy. Queste funzionalità non raccolgono né condividono dati personali.</em></p>
 
-<p>Se sei stanco di launcher appariscenti e disordinati e desideri qualcosa di semplice, elegante e potente, <strong>Multi Launcher</strong> è la soluzione perfetta per la tua schermata iniziale.</p>
+<p>Se sei stanco di launcher appariscenti e disordinati e desideri qualcosa di semplice, elegante e potente, <strong>aLauncher</strong> è la soluzione perfetta per la tua schermata iniziale.</p>

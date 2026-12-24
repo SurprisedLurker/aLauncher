@@ -1,10 +1,10 @@
-<h1>Multi Launcher: Een overzichtelijke, eenvoudige Android-launcher ontworpen voor leesbaarheid en controle</h1>
+<h1>aLauncher: Een overzichtelijke, eenvoudige Android-launcher ontworpen voor leesbaarheid en controle</h1>
 
-<p>Op zoek naar een launcher die overzichtelijk is en alles eenvoudig houdt? <strong>Multi Launcher</strong> is een krachtige maar minimalistische Android-launcher die kleine pictogrammen vervangt door duidelijke, leesbare tekstknoppen, waardoor je telefoon gemakkelijker te navigeren is.</p>
+<p>Op zoek naar een launcher die overzichtelijk is en alles eenvoudig houdt? <strong>aLauncher</strong> is een krachtige maar minimalistische Android-launcher die kleine pictogrammen vervangt door duidelijke, leesbare tekstknoppen, waardoor je telefoon gemakkelijker te navigeren is.</p>
 
-<p>Of je nu een eenvoudig startscherm wilt, grote tekst nodig hebt voor betere leesbaarheid, of de voorkeur geeft aan snelle acties op basis van gebaren, Multi Launcher geeft je volledige controle zonder je te overweldigen met opties.</p>
+<p>Of je nu een eenvoudig startscherm wilt, grote tekst nodig hebt voor betere leesbaarheid, of de voorkeur geeft aan snelle acties op basis van gebaren, aLauncher geeft je volledige controle zonder je te overweldigen met opties.</p>
 
-<h2>Waarom kiezen voor Multi Launcher?</h2>
+<h2>Waarom kiezen voor aLauncher?</h2>
 <ul>
     <li><strong>Tekstgebaseerde launcher:</strong> Geen verwarrende pictogrammen — alleen tekstknoppen met labels voor je apps.</li>
     <li><strong>Zeer aanpasbaar:</strong> Pas de lay-out, lettergroottes, klokpositie en meer aan.</li>
@@ -30,6 +30,6 @@
     <li>Trek het meldingenpaneel naar beneden</li>
 </ul>
 
-<p><em>Multi Launcher respecteert uw privacy. Deze functies verzamelen of delen geen persoonlijke gegevens.</em></p>
+<p><em>aLauncher respecteert uw privacy. Deze functies verzamelen of delen geen persoonlijke gegevens.</em></p>
 
-<p>Als je genoeg hebt van flitsende, rommelige launchers en iets wilt dat rechttoe rechtaan, stijlvol en krachtig is, <strong>Multi Launcher</strong> is de perfecte oplossing voor je startscherm.</p>
+<p>Als je genoeg hebt van flitsende, rommelige launchers en iets wilt dat rechttoe rechtaan, stijlvol en krachtig is, <strong>aLauncher</strong> is de perfecte oplossing voor je startscherm.</p>

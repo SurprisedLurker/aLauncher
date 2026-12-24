@@ -1,10 +1,10 @@
-<h1>Multi Launcher: A Clean, Simple Android Launcher Built for Readability and Control</h1>
+<h1>aLauncher: A Clean, Simple Android Launcher Built for Readability and Control</h1>
 
-<p>Looking for a launcher that ditches the clutter and keeps things easy? <strong>Multi Launcher</strong> is a powerful yet minimalist Android launcher that replaces tiny icons with clear, readable text buttons, making your phone easier to navigate.</p>
+<p>Looking for a launcher that ditches the clutter and keeps things easy? <strong>aLauncher</strong> is a powerful yet minimalist Android launcher that replaces tiny icons with clear, readable text buttons, making your phone easier to navigate.</p>
 
-<p>Whether you want a simple home screen, need large text for visibility, or prefer quick gesture-based actions, Multi Launcher gives you full control without overwhelming you with options.</p>
+<p>Whether you want a simple home screen, need large text for visibility, or prefer quick gesture-based actions, aLauncher gives you full control without overwhelming you with options.</p>
 
-<h2>Why Choose Multi Launcher?</h2>
+<h2>Why Choose aLauncher?</h2>
 <ul>
     <li><strong>Text-Based Launcher:</strong> No confusing icons — just labeled text buttons for your apps.</li>
     <li><strong>Highly Customizable:</strong> Adjust layout, font sizes, clock position, and more.</li>
@@ -30,6 +30,6 @@
     <li>Pull down the notification drawer</li>
 </ul>
 
-<p><em>Multi Launcher respects your privacy. These features do not collect or share personal data.</em></p>
+<p><em>aLauncher respects your privacy. These features do not collect or share personal data.</em></p>
 
-<p>If you’re tired of flashy, cluttered launchers and want something straightforward, stylish, and empowering, <strong>Multi Launcher</strong> is your perfect home screen solution.</p>
+<p>If you’re tired of flashy, cluttered launchers and want something straightforward, stylish, and empowering, <strong>aLauncher</strong> is your perfect home screen solution.</p>

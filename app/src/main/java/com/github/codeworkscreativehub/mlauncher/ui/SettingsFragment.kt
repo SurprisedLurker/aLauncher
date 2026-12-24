@@ -2886,7 +2886,8 @@ class SettingsFragment : BaseFragment() {
                     TitleWithHtmlLinks(
                         title = getLocalizedString(R.string.settings_source_code),
                         descriptions = listOf(
-                            getLocalizedString(R.string.github_link)
+                            getLocalizedString(R.string.github_link),
+                            getLocalizedString(R.string.upstream_github_link)
                         ),
                         titleFontSize = titleFontSize,
                         descriptionFontSize = descriptionFontSize,

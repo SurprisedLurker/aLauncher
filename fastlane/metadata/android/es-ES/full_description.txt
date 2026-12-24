@@ -1,8 +1,8 @@
 <h1>Multi Lanchar: Un lanzador de Android limpio y simple, diseñado para facilitar la lectura y el control</h1>
 
-<p>¿Buscas un lanzador que elimine el desorden y mantenga las cosas fáciles? <strong>Multi Launcher</strong> es un lanzador de Android potente pero minimalista que reemplaza los iconos diminutos con botones de texto claros y legibles, lo que facilita la navegación por tu teléfono.</p>
+<p>¿Buscas un lanzador que elimine el desorden y mantenga las cosas fáciles? <strong>aLauncher</strong> es un lanzador de Android potente pero minimalista que reemplaza los iconos diminutos con botones de texto claros y legibles, lo que facilita la navegación por tu teléfono.</p>
 
-<p>Tanto si deseas una pantalla de inicio sencilla, como si necesitas texto grande para mayor visibilidad o prefieres acciones rápidas basadas en gestos, Multi Launcher te ofrece control total sin abrumarte con opciones.</p>
+<p>Tanto si deseas una pantalla de inicio sencilla, como si necesitas texto grande para mayor visibilidad o prefieres acciones rápidas basadas en gestos, aLauncher te ofrece control total sin abrumarte con opciones.</p>
 
 <h2>¿Por qué elegir Múltiples lanzadores?</h2>
 <ul>
@@ -30,6 +30,6 @@
     <li>Despliega el panel de notificaciones</li>
 </ul>
 
-<p><em>Multi Launcher respeta tu privacidad. Estas funciones no recopilan ni comparten datos personales.</em></p>
+<p><em>aLauncher respeta tu privacidad. Estas funciones no recopilan ni comparten datos personales.</em></p>
 
-<p>Si estás cansado de los lanzadores llamativos y recargados y quieres algo sencillo, elegante y potente, <strong>Multi Launcher</strong> es la solución perfecta para tu pantalla de inicio.</p>
+<p>Si estás cansado de los lanzadores llamativos y recargados y quieres algo sencillo, elegante y potente, <strong>aLauncher</strong> es la solución perfecta para tu pantalla de inicio.</p>

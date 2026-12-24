@@ -1,10 +1,10 @@
-<h1>Multi Launcher: Přehledný a jednoduchý launcher pro Android, navržený s důrazem na přehlednost a ovládání</h1>
+<h1>aLauncher: Přehledný a jednoduchý launcher pro Android, navržený s důrazem na přehlednost a ovládání</h1>
 
-<p>Hledáte spouštěč, který se zbavuje zbytečností a zachovává jednoduchost? <strong>Multi Launcher</strong> je výkonný a zároveň minimalistický spouštěč pro Android, který nahrazuje malé ikony jasnými a čitelnými textovými tlačítky, díky čemuž se v telefonu snáze orientujete.</p>
+<p>Hledáte spouštěč, který se zbavuje zbytečností a zachovává jednoduchost? <strong>aLauncher</strong> je výkonný a zároveň minimalistický spouštěč pro Android, který nahrazuje malé ikony jasnými a čitelnými textovými tlačítky, díky čemuž se v telefonu snáze orientujete.</p>
 
-<p>Ať už chcete jednoduchou domovskou obrazovku, potřebujete větší písmo pro lepší čitelnost nebo dáváte přednost rychlým akcím pomocí gest, Multi Launcher vám poskytne plnou kontrolu, aniž by vás zahlcoval množstvím možností.</p>
+<p>Ať už chcete jednoduchou domovskou obrazovku, potřebujete větší písmo pro lepší čitelnost nebo dáváte přednost rychlým akcím pomocí gest, aLauncher vám poskytne plnou kontrolu, aniž by vás zahlcoval množstvím možností.</p>
 
-<h2>Proč si vybrat Multi Launcher?</h2>
+<h2>Proč si vybrat aLauncher?</h2>
 <ul>
     <li><strong>Textový spouštěč:</strong> Žádné matoucí ikony – pouze textová tlačítka s popisky pro vaše aplikace.</li>
     <li><strong>Široké možnosti přizpůsobení:</strong> Upravte rozložení, velikost písma, polohu hodin a další parametry.</li>
@@ -30,6 +30,6 @@
     <li>Rozbalte panel s oznámeními</li>
 </ul>
 
-<p><em>Multi Launcher respektuje vaše soukromí. Tyto funkce neshromažďují ani nesdílejí osobní údaje.</em></p>
+<p><em>aLauncher respektuje vaše soukromí. Tyto funkce neshromažďují ani nesdílejí osobní údaje.</em></p>
 
-<p>Pokud už máte dost okázalých a přeplněných spouštěčů a hledáte něco jednoduchého, stylového a praktického, je <strong>Multi Launcher</strong> ideálním řešením pro vaši domovskou obrazovku.</p>
+<p>Pokud už máte dost okázalých a přeplněných spouštěčů a hledáte něco jednoduchého, stylového a praktického, je <strong>aLauncher</strong> ideálním řešením pro vaši domovskou obrazovku.</p>

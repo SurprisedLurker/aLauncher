@@ -1,10 +1,10 @@
-<h1>Multi Launcher: Czysty i prosty program uruchamiający Androida, stworzony z myślą o czytelności i kontroli</h1>
+<h1>aLauncher: Czysty i prosty program uruchamiający Androida, stworzony z myślą o czytelności i kontroli</h1>
 
-<p>Szukasz launchera, który uporządkuje wszystko i ułatwi działanie? <strong>Multi Launcher</strong> to potężny, a zarazem minimalistyczny launcher Androida, który zastępuje małe ikony wyraźnymi, czytelnymi przyciskami tekstowymi, ułatwiając nawigację po telefonie.</p>
+<p>Szukasz launchera, który uporządkuje wszystko i ułatwi działanie? <strong>aLauncher</strong> to potężny, a zarazem minimalistyczny launcher Androida, który zastępuje małe ikony wyraźnymi, czytelnymi przyciskami tekstowymi, ułatwiając nawigację po telefonie.</p>
 
-<p>Niezależnie od tego, czy chcesz mieć prosty ekran główny, potrzebujesz dużego tekstu dla lepszej widoczności, czy wolisz szybkie akcje oparte na gestach, Multi Launcher zapewnia Ci pełną kontrolę bez przytłaczania Cię opcjami.</p>
+<p>Niezależnie od tego, czy chcesz mieć prosty ekran główny, potrzebujesz dużego tekstu dla lepszej widoczności, czy wolisz szybkie akcje oparte na gestach, aLauncher zapewnia Ci pełną kontrolę bez przytłaczania Cię opcjami.</p>
 
-<h2>Dlaczego warto wybrać Multi Launcher?</h2>
+<h2>Dlaczego warto wybrać aLauncher?</h2>
 <ul>
     <li><strong>Program uruchamiający oparty na tekście:</strong> Żadnych mylących ikon — tylko oznaczone przyciski tekstowe dla Twoich aplikacji.</li>
     <li><strong>Wysokie możliwości dostosowania:</strong> Dostosuj układ, rozmiary czcionek, położenie zegara i wiele więcej.</li>
@@ -30,6 +30,6 @@
     <li>Rozwiń szufladkę powiadomień</li>
 </ul>
 
-<p><em>Multi Launcher szanuje Twoją prywatność. Funkcje te nie gromadzą ani nie udostępniają danych osobowych.</em></p>
+<p><em>aLauncher szanuje Twoją prywatność. Funkcje te nie gromadzą ani nie udostępniają danych osobowych.</em></p>
 
-<p>Jeśli masz dość krzykliwych, zagraconych launcherów i chcesz czegoś prostego, stylowego i dającego mnóstwo możliwości, <strong>Multi Launcher</strong> będzie dla Ciebie idealnym rozwiązaniem na ekran główny.</p>
+<p>Jeśli masz dość krzykliwych, zagraconych launcherów i chcesz czegoś prostego, stylowego i dającego mnóstwo możliwości, <strong>aLauncher</strong> będzie dla Ciebie idealnym rozwiązaniem na ekran główny.</p>

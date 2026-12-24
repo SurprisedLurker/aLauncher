@@ -30,6 +30,7 @@ import com.github.codeworkscreativehub.common.AppLogger
 import com.github.codeworkscreativehub.common.appWidgetManager
 import com.github.codeworkscreativehub.common.getLocalizedString
 import com.github.codeworkscreativehub.common.isGestureNavigationEnabled
+import com.github.codeworkscreativehub.mlauncher.BuildConfig
 import com.github.codeworkscreativehub.mlauncher.R
 import com.github.codeworkscreativehub.mlauncher.data.Prefs
 import com.github.codeworkscreativehub.mlauncher.data.SavedWidgetEntity
@@ -68,7 +69,9 @@ class WidgetFragment : Fragment() {
 
     companion object {
         private const val TAG = "WidgetFragment"
-        private val APP_WIDGET_HOST_ID = getLocalizedString(R.string.app_name).hashCode().absoluteValue
+
+        // Must stay stable across app renames, or widgets that are already placed are lost
+        private val APP_WIDGET_HOST_ID = BuildConfig.WIDGET_PAGE_HOST_NAME.hashCode().absoluteValue
         private const val GRID_COLUMNS = 6
         private const val CELL_MARGIN = 16
 

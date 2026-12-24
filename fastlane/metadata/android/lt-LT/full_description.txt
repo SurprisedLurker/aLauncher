@@ -1,10 +1,10 @@
-<h1>„Multi Launcher“: švarus, paprastas „Android“ paleidimo ekranas, sukurtas siekiant užtikrinti aiškumą ir valdymo patogumą</h1>
+<h1>„aLauncher“: švarus, paprastas „Android“ paleidimo ekranas, sukurtas siekiant užtikrinti aiškumą ir valdymo patogumą</h1>
 
-<p>Ieškote paleidimo programos, kuri atsikratytų nereikalingų elementų ir užtikrintų paprastumą? <strong>„Multi Launcher“</strong> – tai galinga, tačiau minimalistinė „Android“ paleidimo programa, kuri mažas piktogramas pakeičia aiškiais, lengvai įskaitomais tekstiniais mygtukais, todėl telefone lengviau orientuotis.</p>
+<p>Ieškote paleidimo programos, kuri atsikratytų nereikalingų elementų ir užtikrintų paprastumą? <strong>„aLauncher“</strong> – tai galinga, tačiau minimalistinė „Android“ paleidimo programa, kuri mažas piktogramas pakeičia aiškiais, lengvai įskaitomais tekstiniais mygtukais, todėl telefone lengviau orientuotis.</p>
 
-<p>Nesvarbu, ar norite paprasto pagrindinio ekrano, ar jums reikalingas didelis tekstas, kad būtų geriau matomas, ar teikiate pirmenybę greitiems gestais valdomiems veiksmams – „Multi Launcher“ suteikia jums visišką kontrolę, neapkraudamas jūsų pernelyg daugybe parinkčių.</p>
+<p>Nesvarbu, ar norite paprasto pagrindinio ekrano, ar jums reikalingas didelis tekstas, kad būtų geriau matomas, ar teikiate pirmenybę greitiems gestais valdomiems veiksmams – „aLauncher“ suteikia jums visišką kontrolę, neapkraudamas jūsų pernelyg daugybe parinkčių.</p>
 
-<h2>Kodėl verta rinktis „Multi Launcher“?</h2>
+<h2>Kodėl verta rinktis „aLauncher“?</h2>
 <ul>
     <li><strong>Tekstinis paleidimo meniu:</strong> jokių painių piktogramų – tik paženklinti tekstiniai mygtukai jūsų programėlėms.</li>
     <li><strong>Lengvai pritaikoma:</strong> galite keisti išdėstymą, šriftų dydžius, laikrodžio padėtį ir dar daugiau.</li>
@@ -30,6 +30,6 @@
     <li>Išskleiskite pranešimų juostą</li>
 </ul>
 
-<p><em>„Multi Launcher“ gerbia jūsų privatumą. Šios funkcijos nerenka ir neperduoda asmens duomenų.</em></p>
+<p><em>„aLauncher“ gerbia jūsų privatumą. Šios funkcijos nerenka ir neperduoda asmens duomenų.</em></p>
 
-<p>Jei esate pavargę nuo prašmatnių, perkrautų paleidimo programų ir norite ko nors paprasto, stilingo ir suteikiančio daugiau galimybių, <strong>„Multi Launcher“</strong> – tai puikus sprendimas jūsų pagrindiniam ekranui.</p>
+<p>Jei esate pavargę nuo prašmatnių, perkrautų paleidimo programų ir norite ko nors paprasto, stilingo ir suteikiančio daugiau galimybių, <strong>„aLauncher“</strong> – tai puikus sprendimas jūsų pagrindiniam ekranui.</p>

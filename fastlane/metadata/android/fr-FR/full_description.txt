@@ -1,10 +1,10 @@
-<h1>Multi Launcher : Un lanceur Android épuré et simple, conçu pour une lisibilité et un contrôle optimaux</h1>
+<h1>aLauncher : Un lanceur Android épuré et simple, conçu pour une lisibilité et un contrôle optimaux</h1>
 
-<p>Vous cherchez un lanceur qui élimine le superflu et simplifie les choses ? <strong>Multi Launcher</strong> est un lanceur Android puissant mais minimaliste qui remplace les petites icônes par des boutons de texte clairs et lisibles, ce qui facilite la navigation sur votre téléphone.</p>
+<p>Vous cherchez un lanceur qui élimine le superflu et simplifie les choses ? <strong>aLauncher</strong> est un lanceur Android puissant mais minimaliste qui remplace les petites icônes par des boutons de texte clairs et lisibles, ce qui facilite la navigation sur votre téléphone.</p>
 
-<p>Que vous souhaitiez un écran d'accueil simple, ayez besoin d'un texte de grande taille pour une meilleure visibilité ou préfériez des actions rapides par gestes, Multi Launcher vous offre un contrôle total sans vous submerger d'options.</p>
+<p>Que vous souhaitiez un écran d'accueil simple, ayez besoin d'un texte de grande taille pour une meilleure visibilité ou préfériez des actions rapides par gestes, aLauncher vous offre un contrôle total sans vous submerger d'options.</p>
 
-<h2>Pourquoi choisir Multi Launcher ?</h2>
+<h2>Pourquoi choisir aLauncher ?</h2>
 <ul>
     <li><strong>Lanceur textuel :</strong> Pas d'icônes déroutantes — juste des boutons de texte étiquetés pour vos applications.</li>
     <li><strong>Hautement personnalisable :</strong> Ajustez la mise en page, la taille des polices, la position de l’horloge et bien plus encore.</li>
@@ -30,6 +30,6 @@
     <li>Déroulez le panneau de notifications</li>
 </ul>
 
-<p><em>Multi Launcher respecte votre vie privée. Ces fonctionnalités ne collectent ni ne partagent de données personnelles.</em></p>
+<p><em>aLauncher respecte votre vie privée. Ces fonctionnalités ne collectent ni ne partagent de données personnelles.</em></p>
 
-<p>Si vous en avez assez des lanceurs flashy et encombrés et que vous voulez quelque chose de simple, élégant et puissant, <strong>Multi Launcher</strong> est votre solution d'écran d'accueil parfaite.</p>
+<p>Si vous en avez assez des lanceurs flashy et encombrés et que vous voulez quelque chose de simple, élégant et puissant, <strong>aLauncher</strong> est votre solution d'écran d'accueil parfaite.</p>
