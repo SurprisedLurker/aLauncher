@@ -25,6 +25,7 @@ import kotlin.system.exitProcess
 class CrashHandler(private val context: Context) : Thread.UncaughtExceptionHandler {
 
     companion object {
+        const val STACK_TRACE_HEADER = "=== Crash Stack Trace ==="
         private val userActions = LinkedBlockingQueue<String>(50)
 
         fun logUserAction(action: String) {
@@ -64,7 +65,7 @@ class CrashHandler(private val context: Context) : Thread.UncaughtExceptionHandl
                 BufferedReader(InputStreamReader(process.inputStream)).forEachLine { appendLine(it) }
             } catch (_: Exception) {
             }
-            appendLine("\n=== Crash Stack Trace ===")
+            appendLine("\n$STACK_TRACE_HEADER")
             val sw = StringWriter()
             val pw = PrintWriter(sw)
             exception.printStackTrace(pw)

@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Přihlaste se pomocí svých biometrických údajů.</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Pád</string>
-    <string name="acra_dialog_text">Je nám líto, ale aplikace %1$s narazila na neočekávaný problém a je třeba ji zavřít. Pomozte nám se zlepšit zasláním hlášení o pádu.\n\n%1$s si váží vašeho soukromí a shromážděná data slouží výhradně ke zlepšení stability aplikace. Neshromažďujeme žádné osobní údaje. Děkujeme za vaši podporu!</string>
+    <string name="acra_dialog_text">V aplikaci %1$s došlo k problému a musí se zavřít.\n\nMůžete ho nahlásit na GitHubu. Otevře se formulář s podrobnostmi o chybě, verzí aplikace a modelem telefonu, který můžete před odesláním upravit. Hlášení jsou veřejná.</string>
     <string name="acra_send_report">Odeslat zprávu</string>
     <string name="acra_dont_send">Neodesílat</string>
     <!-- Share Strings -->

@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Conectați-vă folosind acreditările biometrice.</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Accident</string>
-    <string name="acra_dialog_text">Ne pare rău, dar %1$s a întâmpinat o problemă neașteptată și trebuie să se închidă. Vă rugăm să ne ajutați să ne îmbunătățim trimițând un raport de eroare.\n\n%1$s vă prețuiește confidențialitatea, iar datele colectate sunt utilizate exclusiv pentru îmbunătățirea stabilității aplicației. Nu sunt colectate informații personale. Vă mulțumim pentru sprijin!</string>
+    <string name="acra_dialog_text">%1$s a întâmpinat o problemă și trebuie închisă.\n\nO puteți raporta pe GitHub. Se deschide un formular cu detaliile erorii, versiunea aplicației și modelul telefonului, pe care îl puteți modifica înainte de trimitere. Rapoartele sunt publice.</string>
     <string name="acra_send_report">Trimiteți raportul</string>
     <string name="acra_dont_send">Nu trimite</string>
     <!-- Share Strings -->

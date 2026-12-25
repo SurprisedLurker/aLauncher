@@ -273,7 +273,7 @@ Jūs bet kada galite išjungti šią prieigą savo įrenginio nustatymuose.
     <string name="text_biometric_login_sub">Prisijunkite naudodami biometrinius kredencialus</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Avarija</string>
-    <string name="acra_dialog_text">Atsiprašome, bet %1$s susidūrė su netikėta problema ir turi būti uždarytas. Padėkite mums tobulėti išsiųsdami strigčių ataskaitą.\n\n%1$s vertina jūsų privatumą, o surinkti duomenys naudojami tik programos stabilumui pagerinti. Jokia asmeninė informacija nerenkama. Dėkojame už palaikymą!</string>
+    <string name="acra_dialog_text">„%1$s“ įvyko klaida ir programą reikia uždaryti.\n\nApie ją galite pranešti „GitHub“. Atsidarys forma su klaidos informacija, programos versija ir telefono modeliu, kurią prieš siųsdami galėsite redaguoti. Pranešimai yra vieši.</string>
     <string name="acra_send_report">Siųsti ataskaitą</string>
     <string name="acra_dont_send">Nesiųsti</string>
     <!-- Share Strings -->

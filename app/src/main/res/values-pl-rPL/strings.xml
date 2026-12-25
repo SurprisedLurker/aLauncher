@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Zaloguj się przy użyciu danych biometrycznych</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Rozbić się</string>
-    <string name="acra_dialog_text">Przepraszamy, ale aplikacja %1$s napotkała nieoczekiwany problem i musi zostać zamknięta. Pomóż nam ulepszyć aplikację, wysyłając raport o awarii.\n\n%1$s ceni Twoją prywatność, a zebrane dane służą wyłącznie do poprawy stabilności aplikacji. Nie gromadzimy żadnych danych osobowych. Dziękujemy za wsparcie!</string>
+    <string name="acra_dialog_text">W aplikacji %1$s wystąpił problem i musi zostać zamknięta.\n\nMożesz zgłosić go na GitHubie. Otworzy się formularz ze szczegółami błędu, wersją aplikacji i modelem telefonu, który możesz zmienić przed wysłaniem. Zgłoszenia są publiczne.</string>
     <string name="acra_send_report">Wyślij raport</string>
     <string name="acra_dont_send">Nie wysyłaj</string>
     <!-- Share Strings -->

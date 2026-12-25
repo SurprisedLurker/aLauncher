@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Faça login usando sua credencial biométrica</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Queda</string>
-    <string name="acra_dialog_text">Pedimos desculpa, mas o %1$s encontrou um problema inesperado e tem de ser fechado. Ajude-nos a melhorar enviando um relatório de avaria. O\n\n%1$s valoriza a sua privacidade e os dados recolhidos são utilizados exclusivamente para melhorar a estabilidade da aplicação. Nenhuma informação pessoal é recolhida. Agradecemos o seu apoio!</string>
+    <string name="acra_dialog_text">%1$s teve um problema e tem de ser fechado.\n\nPode comunicá-lo no GitHub. Será aberto um formulário com os detalhes do erro, a versão da aplicação e o modelo do telemóvel, que pode editar antes de enviar. Os relatórios são públicos.</string>
     <string name="acra_send_report">Enviar relatório</string>
     <string name="acra_dont_send">Não envie</string>
     <!-- Share Strings -->

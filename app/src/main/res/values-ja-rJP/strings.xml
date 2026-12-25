@@ -267,7 +267,7 @@
     <string name="text_biometric_login_sub">生体認証資格情報を使用してログインします</string>
     <!-- Crash Strings -->
     <string name="acra_crash">クラッシュ</string>
-    <string name="acra_dialog_text">申し訳ありませんが、 %1$s で予期せぬ問題が発生したため、終了する必要があります。クラッシュレポートを送信して、改善にご協力ください。\n\n%1$s はお客様のプライバシーを尊重し、収集されたデータはアプリの安定性向上のみに使用されます。個人情報は収集されません。ご協力ありがとうございます。</string>
+    <string name="acra_dialog_text">%1$s で問題が発生したため終了します。\n\nGitHub で報告できます。エラーの詳細、アプリのバージョン、端末の機種が入力されたフォームが開き、送信前に編集できます。報告は公開されます。</string>
     <string name="acra_send_report">レポートを送信</string>
     <string name="acra_dont_send">送信しないでください</string>
     <!-- Share Strings -->

@@ -2,7 +2,6 @@ name: Bug report
 description: Create a bug report
 labels: [ "Type: Bug Report" ]
 title: "[Bug Report] add text here"
-assignees: [ "CreativeCodeCat" ]
 body:
   - type: markdown
     attributes:
@@ -17,9 +16,9 @@ body:
       options:
         - label: "I have written the bug report in English with a clear, descriptive title."
           required: true
-        - label: "I confirmed there are **no existing bug reports** — [open](https://github.com/CodeWorksCreativeHub/mLauncher/issues) or [closed](https://github.com/CodeWorksCreativeHub/mLauncher/issues?q=is%3Aissue+is%3Aclosed) — that already cover this issue."
+        - label: "I confirmed there are **no existing bug reports** — [open](https://github.com/SurprisedLurker/mLauncher-widget-support/issues) or [closed](https://github.com/SurprisedLurker/mLauncher-widget-support/issues?q=is%3Aissue+is%3Aclosed) — that already cover this issue."
           required: true
-        - label: "I checked the [CHANGELOG](https://github.com/CodeWorksCreativeHub/mLauncher/blob/main/CHANGELOG.md) to ensure the bug hasn’t already been fixed."
+        - label: "I checked the [CHANGELOG](https://github.com/SurprisedLurker/mLauncher-widget-support/blob/main/CHANGELOG.md) to ensure the bug hasn’t already been fixed."
           required: true
         - label: "I reproduced the bug on the **latest GitHub release**."
           required: true
@@ -29,8 +28,6 @@ body:
           required: true
         - label: "I understand that incomplete or vague reports may be closed without investigation."
           required: true
-        - label: "I optionally [donated](https://www.buymeacoffee.com/CreativeCodeCat) to support the upstream MultiLauncher mission."
-          required: false
 
   - type: input
     id: app-version
@@ -56,7 +53,6 @@ body:
     attributes:
       label: How did you download the software?
       options:
-        - Google Play
         - F-Droid
         - Github (Release)
         - Github (Action)

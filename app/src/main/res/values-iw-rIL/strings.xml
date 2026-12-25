@@ -273,7 +273,7 @@
     <string name="text_biometric_login_sub">היכנס באמצעות האישור הביומטרי שלך</string>
     <!-- Crash Strings -->
     <string name="acra_crash">קריסה</string>
-    <string name="acra_dialog_text">אנו מצטערים, אבל %1$s נתקל בבעיה בלתי צפויה וצריך להיסגר. אנא עזור לנו להשתפר על ידי שליחת דוח קריסה.\n\n%1$s מעריך את הפרטיות שלך והנתונים שנאספים משמשים אך ורק לשיפור יציבות האפליקציה. לא נאסף מידע אישי. תודה על תמיכתך!</string>
+    <string name="acra_dialog_text">אירעה בעיה ב-%1$s והיא חייבת להיסגר.\n\nאפשר לדווח עליה ב-GitHub. ייפתח טופס עם פרטי השגיאה, גרסת האפליקציה ודגם הטלפון, ואפשר לערוך אותו לפני השליחה. הדיווחים גלויים לכול.</string>
     <string name="acra_send_report">שלח דו\"ח</string>
     <string name="acra_dont_send">אל תשלח</string>
     <!-- Share Strings -->

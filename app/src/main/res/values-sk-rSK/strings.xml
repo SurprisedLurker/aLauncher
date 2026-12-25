@@ -273,7 +273,7 @@ Tento prístup môžete kedykoľvek vypnúť v nastaveniach zariadenia.
     <string name="text_biometric_login_sub">Prihláste sa pomocou svojich biometrických údajov.</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Zrútiť sa</string>
-    <string name="acra_dialog_text">Ľutujeme, ale %1$s sa vyskytol neočakávaný problém a je potrebné ho zavrieť. Pomôžte nám zlepšiť sa odoslaním správy o zlyhaní.\n\n%1$s si váži vaše súkromie a zhromaždené údaje sa používajú výlučne na zlepšenie stability aplikácie. Nezhromažďujú sa žiadne osobné údaje. Ďakujem za tvoju podporu!</string>
+    <string name="acra_dialog_text">V aplikácii %1$s sa vyskytol problém a musí sa zavrieť.\n\nMôžete ho nahlásiť na GitHube. Otvorí sa formulár s podrobnosťami o chybe, verziou aplikácie a modelom telefónu, ktorý môžete pred odoslaním upraviť. Hlásenia sú verejné.</string>
     <string name="acra_send_report">Odoslať správu</string>
     <string name="acra_dont_send">Neposielajte</string>
     <!-- Share Strings -->

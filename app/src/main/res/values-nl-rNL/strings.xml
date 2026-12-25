@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Log in met uw biometrische gegevens</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Botsing</string>
-    <string name="acra_dialog_text">Het spijt ons, maar %1$s heeft een onverwacht probleem ondervonden en moet worden afgesloten. Help ons alstublieft verbeteren door een crashrapport te sturen.\n\n%1$s waardeert uw privacy en de verzamelde gegevens worden uitsluitend gebruikt voor het verbeteren van de app-stabiliteit. Er worden geen persoonlijke gegevens verzameld. Bedankt voor je ondersteuning!</string>
+    <string name="acra_dialog_text">%1$s heeft een probleem en moet worden gesloten.\n\nJe kunt het melden op GitHub. Er opent een formulier met de foutdetails, app-versie en het telefoonmodel, dat je voor het verzenden kunt aanpassen. Meldingen zijn openbaar.</string>
     <string name="acra_send_report">Verzend rapport</string>
     <string name="acra_dont_send">Niet verzenden</string>
     <!-- Share Strings -->

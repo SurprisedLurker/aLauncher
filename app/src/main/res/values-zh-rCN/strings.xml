@@ -266,7 +266,7 @@
     <string name="text_biometric_login_sub">使用生物识别凭据登录。</string>
     <!-- Crash Strings -->
     <string name="acra_crash">崩溃</string>
-    <string name="acra_dialog_text">很抱歉，%1$s 遇到意外问题，需要关闭。请帮助我们改进并发送崩溃报告。\n\n%1$s 重视你的隐私，收集的数据仅用于提升应用稳定性。不会收集个人信息。感谢你的支持！</string>
+    <string name="acra_dialog_text">%1$s 遇到问题，需要关闭。\n\n您可以在 GitHub 上报告此问题。系统会打开一个已填入错误详情、应用版本和手机型号的表单，发送前可以修改。报告是公开的。</string>
     <string name="acra_send_report">发送报告</string>
     <string name="acra_dont_send">不发送</string>
     <!-- Share Strings -->

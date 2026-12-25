@@ -24,10 +24,8 @@
 -dontwarn javax.annotation.processing.AbstractProcessor
 -dontwarn javax.annotation.processing.SupportedOptions
 
-# Keep device info fields
--keepclassmembers class com.github.codeworkscreativehub.mlauncher.helper.DeviceInfo {
-    *;
-}
+# Keep names readable in the stack traces users report
+-dontobfuscate
 
 # Keep Moshi reflection for data classes
 -keep class kotlin.Metadata { *; }

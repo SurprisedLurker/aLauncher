@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">생체 인식 자격 증명을 사용하여 로그인</string>
     <!-- Crash Strings -->
     <string name="acra_crash">충돌</string>
-    <string name="acra_dialog_text">죄송하지만 %1$s 에서 예기치 않은 문제가 발생하여 종료되었습니다. 오류 보고서를 보내주시면 앱 개선에 도움이 됩니다.\n\n%1$s 는 사용자의 개인정보를 소중히 여기며, 수집된 데이터는 앱 안정성 개선에만 사용됩니다. 어떠한 개인정보도 수집하지 않습니다. 이용해 주셔서 감사합니다!</string>
+    <string name="acra_dialog_text">%1$s에 문제가 발생하여 종료해야 합니다.\n\nGitHub에 신고할 수 있습니다. 오류 세부정보, 앱 버전, 휴대전화 모델이 입력된 양식이 열리며 보내기 전에 수정할 수 있습니다. 신고 내용은 공개됩니다.</string>
     <string name="acra_send_report">보고서 보내기</string>
     <string name="acra_dont_send">보내지 마세요</string>
     <!-- Share Strings -->

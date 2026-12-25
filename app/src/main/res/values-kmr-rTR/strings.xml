@@ -270,7 +270,7 @@
     <string name="text_biometric_login_sub">Bi rastkirina xwe yên biyometrîk têkeve.</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Têkçûn</string>
-    <string name="acra_dialog_text">Bibore, %1$s rastî pirsgirêkekê hat û divê were girtin. Tika ye bi şandina raporekê alîkariya me bike ku em sepanê baştir bikin.\n\n%1$s hêzabûnê dide taybetiya te û daneyên komkirî tenê ji bo baştirkirina sepanê têne bikaranîn. Tu zanyariyên kesane nayên komkirin. Spas bo piştgiriya te!</string>
+    <string name="acra_dialog_text">Di %1$s de pirsgirêkek çêbû û divê were girtin.\n\nTu dikarî wê li ser GitHubê ragihînî. Formek bi hûrguliyên çewtiyê, guhertoya sepanê û modela telefonê vedibe, û tu dikarî berî şandinê wê biguherînî. Ragihandin ji her kesî re vekirî ne.</string>
     <string name="acra_send_report">Raporê bişîne</string>
     <string name="acra_dont_send">Neşîne</string>
     <!-- Share Strings -->

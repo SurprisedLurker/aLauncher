@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Biyometrik kimlik bilgilerinizi kullanarak giriş yapın</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Kaza</string>
-    <string name="acra_dialog_text">Üzgünüz, ancak %1$s beklenmedik bir sorunla karşılaştı ve kapanması gerekiyor. Lütfen bir çökme raporu göndererek iyileştirmemize yardımcı olun.\n\n%1$s gizliliğinize değer veriyor ve toplanan veriler yalnızca uygulama kararlılığını iyileştirmek için kullanılıyor. Hiçbir kişisel bilgi toplanmaz. Desteğiniz için teşekkür ederiz!</string>
+    <string name="acra_dialog_text">%1$s bir sorunla karşılaştı ve kapatılması gerekiyor.\n\nSorunu GitHub\'da bildirebilirsiniz. Hata ayrıntıları, uygulama sürümü ve telefon modelini içeren bir form açılır; göndermeden önce düzenleyebilirsiniz. Raporlar herkese açıktır.</string>
     <string name="acra_send_report">Rapor gönder</string>
     <string name="acra_dont_send">Gönderme</string>
     <!-- Share Strings -->

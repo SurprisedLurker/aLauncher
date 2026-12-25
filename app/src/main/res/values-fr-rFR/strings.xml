@@ -270,7 +270,7 @@
     <string name="text_biometric_login_sub">Connectez-vous en utilisant votre identifiant biométrique</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Erreur</string>
-    <string name="acra_dialog_text">Nous sommes désolés, mais %1$s a rencontré un problème inattendu et doit être fermé. Aidez-nous à améliorer l\'application en nous envoyant un rapport d\'incident.\n\n%1$s respecte votre vie privée et les données collectées servent uniquement à améliorer la stabilité de l\'application. Aucune information personnelle n\'est collectée. Merci de votre compréhension !</string>
+    <string name="acra_dialog_text">%1$s a rencontré un problème et doit se fermer.\n\nVous pouvez le signaler sur GitHub. Un formulaire s\'ouvre avec les détails de l\'erreur, la version de l\'application et le modèle du téléphone ; vous pouvez le modifier avant l\'envoi. Les rapports sont publics.</string>
     <string name="acra_send_report">Envoyer un rapport</string>
     <string name="acra_dont_send">N\'envoyez pas</string>
     <!-- Share Strings -->

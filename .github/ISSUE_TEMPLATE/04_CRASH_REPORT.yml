@@ -2,7 +2,6 @@ name: Crash Report
 description: Create a report with a generated crash log attached (if possible) to help aLauncher improve
 labels: [ "Type: Crash Report" ]
 title: "[Crash Report] add text here"
-assignees: [ "CreativeCodeCat" ]
 body:
   - type: markdown
     attributes:
@@ -19,7 +18,7 @@ body:
           required: true
         - label: "I have tested the latest release from GitHub to confirm that the issue still exists."
           required: true
-        - label: "I have checked the [changelogs](https://github.com/CodeWorksCreativeHub/mLauncher/blob/main/CHANGELOG.md) to ensure this crash hasn't already been addressed."
+        - label: "I have checked the [changelogs](https://github.com/SurprisedLurker/mLauncher-widget-support/blob/main/CHANGELOG.md) to ensure this crash hasn't already been addressed."
           required: true
         - label: "I have provided clear steps to reproduce the crash, if possible."
           required: true
@@ -27,8 +26,6 @@ body:
           required: true
         - label: "I have created a title that clearly summarizes the crash or its trigger condition."
           required: true
-        - label: "I optionally [donated](https://www.buymeacoffee.com/CreativeCodeCat) to support the upstream MultiLauncher mission."
-          required: false
 
   - type: input
     id: app-version
@@ -54,7 +51,6 @@ body:
     attributes:
       label: How did you download the software?
       options:
-        - Google Play
         - F-Droid
         - Github (Release)
         - Github (Action)

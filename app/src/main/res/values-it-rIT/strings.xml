@@ -271,7 +271,7 @@
     <string name="text_biometric_login_sub">Accedi utilizzando le tue credenziali biometriche</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Arresto anomalo</string>
-    <string name="acra_dialog_text">Ci dispiace, ma %1$s ha riscontrato un problema imprevisto e deve chiudersi. Aiutaci a migliorare inviandoci una segnalazione di arresto anomalo.\n\n%1$s tiene alla tua privacy e i dati raccolti vengono utilizzati esclusivamente per migliorare la stabilità dell\'app. Non vengono raccolte informazioni personali. Grazie per il tuo supporto!</string>
+    <string name="acra_dialog_text">%1$s ha riscontrato un problema e deve chiudersi.\n\nPuoi segnalarlo su GitHub. Si aprirà un modulo con i dettagli dell\'errore, la versione dell\'app e il modello del telefono, che puoi modificare prima dell\'invio. Le segnalazioni sono pubbliche.</string>
     <string name="acra_send_report">Invia rapporto</string>
     <string name="acra_dont_send">Non inviare</string>
     <!-- Share Strings -->

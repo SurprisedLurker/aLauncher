@@ -270,7 +270,7 @@
     <string name="text_biometric_login_sub">Melden Sie sich mit Ihren biometrischen Zugangsdaten an</string>
     <!-- Crash Strings -->
     <string name="acra_crash">Absturz</string>
-    <string name="acra_dialog_text">Es tut uns leid, aber %1$s ist auf ein unerwartetes Problem gestoßen und muss beendet werden. Bitte helfen Sie uns, die App zu verbessern, indem Sie einen Fehlerbericht senden.\n\n%1$s respektiert Ihre Privatsphäre. Die gesammelten Daten werden ausschließlich zur Verbesserung der App-Stabilität verwendet. Es werden keine personenbezogenen Daten erfasst. Vielen Dank für Ihre Unterstützung!</string>
+    <string name="acra_dialog_text">%1$s hat ein Problem festgestellt und muss geschlossen werden.\n\nDu kannst es auf GitHub melden. Es öffnet sich ein Formular mit Fehlerdetails, App-Version und Handymodell, das du vor dem Senden bearbeiten kannst. Berichte sind öffentlich.</string>
     <string name="acra_send_report">Bericht senden</string>
     <string name="acra_dont_send">Nicht senden</string>
     <!-- Share Strings -->
