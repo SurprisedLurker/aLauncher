@@ -7,23 +7,6 @@ plugins {
 }
 
 // =========================
-//   Version configuration
-// =========================
-
-val major = 1
-val minor = 12
-val patch = 3
-val build = 0
-
-val baseVersionName = "$major.$minor.$patch Build $build"
-
-val baseVersionCode =
-    (String.format("%02d", major) +
-            String.format("%02d", minor) +
-            String.format("%02d", patch) +
-            String.format("%02d", build)).toInt()
-
-// =========================
 //   Android configuration
 // =========================
 
@@ -36,55 +19,49 @@ extensions.configure<ApplicationExtension>("android") {
     defaultConfig {
         minSdk = 28
         targetSdk = 37
-        versionCode = baseVersionCode
-        versionName = baseVersionName
+        // Keep these as plain values: F-Droid reads them from this file to find new versions
+        versionCode = 1120301
+        versionName = "1.12.3.1"
     }
 
     flavorDimensions += "channel"
 
-    // WIDGET_PAGE_HOST_NAME seeds the widget page's AppWidgetHost ID. It must keep the original
-    // app names: changing it would orphan every widget already placed on the widget page.
     productFlavors {
         create("prod") {
             dimension = "channel"
-            applicationId = "app.alauncher"
+            applicationId = "io.github.surprisedlurker.alauncher"
             resValue("string", "app_name", "aLauncher")
-            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher\"")
             resValue("bool", "is_play_store", "false")
         }
 
         create("play") {
             dimension = "channel"
-            applicationId = "app.alauncher"
+            applicationId = "io.github.surprisedlurker.alauncher"
             resValue("string", "app_name", "aLauncher")
-            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher\"")
             resValue("bool", "is_play_store", "true")
         }
 
         create("beta") {
             dimension = "channel"
-            applicationId = "app.alauncher.beta"
+            applicationId = "io.github.surprisedlurker.alauncher.beta"
             versionNameSuffix = "-beta"
             resValue("string", "app_name", "aLauncher Beta")
-            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Beta\"")
             resValue("bool", "is_play_store", "false")
         }
 
         create("alpha") {
             dimension = "channel"
-            applicationId = "app.alauncher.alpha"
+            applicationId = "io.github.surprisedlurker.alauncher.alpha"
             versionNameSuffix = "-alpha"
             resValue("string", "app_name", "aLauncher Alpha")
-            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Alpha\"")
             resValue("bool", "is_play_store", "false")
         }
 
         create("nightly") {
             dimension = "channel"
-            applicationId = "app.alauncher.nightly"
+            applicationId = "io.github.surprisedlurker.alauncher.nightly"
             versionNameSuffix = "-nightly"
             resValue("string", "app_name", "aLauncher Nightly")
-            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Nightly\"")
             resValue("bool", "is_play_store", "false")
         }
     }
@@ -114,9 +91,8 @@ extensions.configure<ApplicationExtension>("android") {
             applicationIdSuffix = ".debug"
             signingConfig = signingConfigs["debug"]
 
-            resValue("string", "app_version", baseVersionName)
+            resValue("string", "app_version", defaultConfig.versionName!!)
             resValue("string", "app_name", "aLauncher Debug")
-            buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Debug\"")
             resValue("string", "empty", "")
         }
 
@@ -131,7 +107,7 @@ extensions.configure<ApplicationExtension>("android") {
 
             signingConfig = signingConfigs["release"]
 
-            resValue("string", "app_version", baseVersionName)
+            resValue("string", "app_version", defaultConfig.versionName!!)
             resValue("string", "empty", "")
         }
     }

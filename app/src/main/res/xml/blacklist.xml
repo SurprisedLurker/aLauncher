@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <blacklist>
     <!-- Example: Package names of apps to be blacklisted -->
-    <app packageName="app.alauncher" />
+    <app packageName="io.github.surprisedlurker.alauncher" />
     <app packageName="app.mlauncher" />
     <app packageName="com.opera.browser" />
     <app packageName="com.google.android.apps.healthdata" />
