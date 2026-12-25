@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Protect blocks sideloaded apps that declare either of these services -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <service
+            android:name=".services.ActionService"
+            tools:node="remove" />
+        <service
+            android:name=".listener.NotificationManager"
+            tools:node="remove" />
+    </application>
+</manifest>

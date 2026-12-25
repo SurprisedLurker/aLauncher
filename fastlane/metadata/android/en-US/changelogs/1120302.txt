@@ -1,0 +1,1 @@
+- New lite version for phones where Google Play Protect blocks aLauncher. It has no accessibility or notification access, so notification dots and the recent apps, power menu and screenshot gestures are left out.

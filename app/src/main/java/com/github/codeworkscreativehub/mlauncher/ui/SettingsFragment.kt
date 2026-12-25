@@ -315,7 +315,7 @@ class SettingsFragment : BaseFragment() {
         var selectedLongSwipeLeftAction by remember { mutableStateOf(prefs.longSwipeLeftAction) }
         var selectedLongSwipeRightAction by remember { mutableStateOf(prefs.longSwipeRightAction) }
 
-        val actions = Action.entries
+        val actions = Action.entries.filterNot { BuildConfig.LITE && it.needsAccessibility }
 
         // Filter out 'TogglePrivateSpace' if private space is not supported
         val filteredActions =

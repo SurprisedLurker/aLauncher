@@ -61,7 +61,7 @@ class CrashReportActivity : AppCompatActivity() {
         val uri = "${Constants.URL_PROJECT}/issues/new".toUri().buildUpon()
             .appendQueryParameter("template", "04_CRASH_REPORT.yml")
             .appendQueryParameter("title", "[Crash Report] ${intent.getStringExtra("exception").orEmpty().take(MAX_TITLE_LENGTH)}")
-            .appendQueryParameter("app-version", pkgVersion)
+            .appendQueryParameter("app-version", if (BuildConfig.LITE) "$pkgVersion lite" else pkgVersion)
             .appendQueryParameter("device-os-info", "Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}")
             .appendQueryParameter("logs", stackTrace.trim().take(MAX_LOG_LENGTH))
             .build()

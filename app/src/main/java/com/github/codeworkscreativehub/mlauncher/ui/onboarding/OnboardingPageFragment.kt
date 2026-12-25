@@ -29,6 +29,7 @@ import com.github.codeworkscreativehub.common.openAccessibilitySettings
 import com.github.codeworkscreativehub.common.requestRuntimePermission
 import com.github.codeworkscreativehub.common.requestUsagePermission
 import com.github.codeworkscreativehub.common.showLongToast
+import com.github.codeworkscreativehub.mlauncher.BuildConfig
 import com.github.codeworkscreativehub.mlauncher.MainActivity
 import com.github.codeworkscreativehub.mlauncher.MainViewModel
 import com.github.codeworkscreativehub.mlauncher.R
@@ -167,8 +168,13 @@ class OnboardingPageFragment : Fragment() {
                     )
                 }
 
-                binding.nextButton.text = getLocalizedString(R.string.next)
-                binding.nextButton.setOnClickListener { viewPager?.currentItem = viewPager.currentItem + 1 }
+                if (BuildConfig.LITE) {
+                    binding.nextButton.text = getLocalizedString(R.string.start)
+                    binding.nextButton.setOnClickListener { finishOnboarding() }
+                } else {
+                    binding.nextButton.text = getLocalizedString(R.string.next)
+                    binding.nextButton.setOnClickListener { viewPager?.currentItem = viewPager.currentItem + 1 }
+                }
             }
 
             is FragmentOnboardingPageFourBinding -> {

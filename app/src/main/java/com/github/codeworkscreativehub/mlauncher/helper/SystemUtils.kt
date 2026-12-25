@@ -570,6 +570,8 @@ fun openAppInfo(context: Context, userHandle: UserHandle, packageName: String) {
 }
 
 fun initActionService(context: Context): ActionService? {
+    if (BuildConfig.LITE) return null
+
     val actionService = ActionService.instance()
     if (actionService != null) {
         return actionService

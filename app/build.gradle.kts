@@ -20,8 +20,10 @@ extensions.configure<ApplicationExtension>("android") {
         minSdk = 28
         targetSdk = 37
         // Keep these as plain values: F-Droid reads them from this file to find new versions
-        versionCode = 1120301
-        versionName = "1.12.3.1"
+        versionCode = 1120302
+        versionName = "1.12.3.2"
+
+        buildConfigField("boolean", "LITE", "false")
     }
 
     flavorDimensions += "channel"
@@ -30,6 +32,15 @@ extensions.configure<ApplicationExtension>("android") {
         create("prod") {
             dimension = "channel"
             applicationId = "io.github.surprisedlurker.alauncher"
+            resValue("string", "app_name", "aLauncher")
+            resValue("bool", "is_play_store", "false")
+        }
+
+        // Same app without the accessibility service and notification listener, see src/lite
+        create("lite") {
+            dimension = "channel"
+            applicationId = "io.github.surprisedlurker.alauncher"
+            buildConfigField("boolean", "LITE", "true")
             resValue("string", "app_name", "aLauncher")
             resValue("bool", "is_play_store", "false")
         }

@@ -336,6 +336,10 @@ object Constants {
         RestartApp,
         Disabled;
 
+        /** Whether this action only works through the accessibility service, which the lite version lacks. */
+        val needsAccessibility: Boolean
+            get() = this == ShowRecents || this == OpenPowerDialog || this == TakeScreenShot
+
         fun getString(): String {
             return when (this) {
                 OpenApp -> getLocalizedString(R.string.open_app)

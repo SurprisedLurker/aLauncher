@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## aLauncher 1.12.3.2
+
+### :sparkles: Enhancements:
+
+* Lite version without accessibility and notification access, for phones where Google Play Protect blocks aLauncher
+
 ## aLauncher 1.12.3.1
 
 First release of aLauncher, a fork of mLauncher 1.12.3. The entries below this one are mLauncher's history.
