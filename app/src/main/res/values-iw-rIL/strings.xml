@@ -363,6 +363,17 @@
     <string name="widgets_view_in_store">צפה באפליקציה בחנות</string>
     <string name="widgets_settings">הגדרות ווידג\'ט</string>
     <string name="widgets_not_added">עדיין לא נוספו ווידג\'טים. לחצו לחיצה ארוכה כדי להוסיף אחד.</string>
+    <string name="home_widgets_title">ווידג\'טים במסך הבית</string>
+    <string name="home_widgets_show">הצגת ווידג\'טים</string>
+    <string name="home_widgets_edit_hint">גררו כדי להזיז, גררו נקודה בשוליים כדי לשנות גודל. בסיום הקישו על אזור ריק.</string>
+    <string name="home_widgets_move_up">הזזה למעלה</string>
+    <string name="home_widgets_move_down">הזזה למטה</string>
+    <string name="home_widgets_hide">הסתרת ווידג\'טים</string>
+    <string name="home_widgets_hidden">הווידג\'טים הוסתרו. אפשר להציג אותם שוב בהגדרות › תכונות.</string>
+    <string name="home_widgets_no_room">אין כאן מקום לווידג\'טים. הציגו פחות אפליקציות במסך הבית כדי לפנות מקום.</string>
+    <string name="home_widgets_unavailable">הווידג\'ט אינו זמין</string>
+    <string name="home_widgets_add_failed">לא ניתן להוסיף את הווידג\'ט הזה</string>
+    <string name="home_widgets_none">אין ווידג\'טים זמינים</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">פונקציונליות זו דורשת אנדרואיד 15 ואילך.</string>
     <string name="toast_private_space_default_home_screen">aLauncher צריך להיות מסך הבית המוגדר כברירת מחדל כדי לגשת למרחב פרטי.</string>

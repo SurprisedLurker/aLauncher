@@ -363,6 +363,17 @@ Tento prístup môžete kedykoľvek vypnúť v nastaveniach zariadenia.
     <string name="widgets_view_in_store">Zobraziť aplikáciu v obchode</string>
     <string name="widgets_settings">Nastavenia widgetu</string>
     <string name="widgets_not_added">Zatiaľ neboli pridané žiadne widgety. Dlhým stlačením pridáte jeden.</string>
+    <string name="home_widgets_title">Miniaplikácie na domovskej obrazovke</string>
+    <string name="home_widgets_show">Zobraziť miniaplikácie</string>
+    <string name="home_widgets_edit_hint">Potiahnutím miniaplikáciu presuniete, potiahnutím bodu na okraji zmeníte veľkosť. Nakoniec klepnite na prázdne miesto.</string>
+    <string name="home_widgets_move_up">Posunúť nahor</string>
+    <string name="home_widgets_move_down">Posunúť nadol</string>
+    <string name="home_widgets_hide">Skryť miniaplikácie</string>
+    <string name="home_widgets_hidden">Miniaplikácie sú skryté. Znova ich zapnete v Nastavenia › Vlastnosti.</string>
+    <string name="home_widgets_no_room">Pre miniaplikácie tu nie je miesto. Zobrazte menej aplikácií na domovskej obrazovke.</string>
+    <string name="home_widgets_unavailable">Miniaplikácia nie je dostupná</string>
+    <string name="home_widgets_add_failed">Túto miniaplikáciu sa nepodarilo pridať</string>
+    <string name="home_widgets_none">Žiadne dostupné miniaplikácie</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Táto funkcia vyžaduje Android 15 alebo novší.</string>
     <string name="toast_private_space_default_home_screen">aLauncher musí byť predvolenou domovskou obrazovkou na prístup k súkromnému priestoru.</string>

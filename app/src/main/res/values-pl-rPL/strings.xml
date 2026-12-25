@@ -361,6 +361,17 @@
     <string name="widgets_view_in_store">Wyświetl aplikację w sklepie</string>
     <string name="widgets_settings">Ustawienia widżetu</string>
     <string name="widgets_not_added">Nie dodano jeszcze żadnych widżetów. Naciśnij i przytrzymaj, aby dodać widżet.</string>
+    <string name="home_widgets_title">Widżety na ekranie głównym</string>
+    <string name="home_widgets_show">Pokaż widżety</string>
+    <string name="home_widgets_edit_hint">Przeciągnij, aby przenieść, lub przeciągnij punkt na krawędzi, aby zmienić rozmiar. Na koniec dotknij pustego miejsca.</string>
+    <string name="home_widgets_move_up">Przenieś w górę</string>
+    <string name="home_widgets_move_down">Przenieś w dół</string>
+    <string name="home_widgets_hide">Ukryj widżety</string>
+    <string name="home_widgets_hidden">Widżety ukryte. Włącz je ponownie w Ustawienia › Cechy.</string>
+    <string name="home_widgets_no_room">Brak miejsca na widżety. Pokaż mniej aplikacji na ekranie głównym.</string>
+    <string name="home_widgets_unavailable">Widżet niedostępny</string>
+    <string name="home_widgets_add_failed">Nie udało się dodać tego widżetu</string>
+    <string name="home_widgets_none">Brak dostępnych widżetów</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Ta funkcjonalność wymaga systemu Android 15 lub nowszego.</string>
     <string name="toast_private_space_default_home_screen">aLauncher musi być domyślnym ekranem głównym, aby uzyskać dostęp do przestrzeni prywatnej.</string>

@@ -461,6 +461,10 @@ class Prefs(val context: Context) {
         get() = getSetting(HAPTIC_FEEDBACK, false)
         set(value) = prefsNormal.edit { putBoolean(HAPTIC_FEEDBACK, value) }
 
+    var homeWidgetsVisible: Boolean
+        get() = getSetting(HOME_WIDGETS_VISIBLE, true)
+        set(value) = prefsNormal.edit { putBoolean(HOME_WIDGETS_VISIBLE, value) }
+
     var showAZSidebar: Boolean
         get() = getSetting(SHOW_AZSIDEBAR, false)
         set(value) = prefsNormal.edit { putBoolean(SHOW_AZSIDEBAR, value) }

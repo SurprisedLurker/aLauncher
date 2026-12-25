@@ -361,6 +361,17 @@
     <string name="widgets_view_in_store">Bekijk de app in de store</string>
     <string name="widgets_settings">Widgetinstellingen</string>
     <string name="widgets_not_added">Er zijn nog geen widgets toegevoegd. Houd ingedrukt om er een toe te voegen.</string>
+    <string name="home_widgets_title">Widgets op het startscherm</string>
+    <string name="home_widgets_show">Widgets tonen</string>
+    <string name="home_widgets_edit_hint">Sleep om te verplaatsen, sleep een punt op de rand om de grootte te wijzigen. Tik op een lege plek als je klaar bent.</string>
+    <string name="home_widgets_move_up">Omhoog</string>
+    <string name="home_widgets_move_down">Omlaag</string>
+    <string name="home_widgets_hide">Widgets verbergen</string>
+    <string name="home_widgets_hidden">Widgets verborgen. Zet ze weer aan via Instellingen › Functies.</string>
+    <string name="home_widgets_no_room">Hier is geen ruimte voor widgets. Toon minder apps op het startscherm.</string>
+    <string name="home_widgets_unavailable">Widget niet beschikbaar</string>
+    <string name="home_widgets_add_failed">Deze widget kon niet worden toegevoegd</string>
+    <string name="home_widgets_none">Geen widgets beschikbaar</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Voor deze functionaliteit is Android 15 of hoger vereist.</string>
     <string name="toast_private_space_default_home_screen">aLauncher moet het standaard startscherm zijn om toegang te krijgen tot uw privéruimte.</string>

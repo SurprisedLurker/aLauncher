@@ -360,6 +360,17 @@
     <string name="widgets_view_in_store">App im Store ansehen</string>
     <string name="widgets_settings">Widget-Einstellungen</string>
     <string name="widgets_not_added">Noch keine Widgets hinzugefügt. Zum Hinzufügen lange drücken.</string>
+    <string name="home_widgets_title">Widgets auf dem Startbildschirm</string>
+    <string name="home_widgets_show">Widgets anzeigen</string>
+    <string name="home_widgets_edit_hint">Ziehen zum Verschieben, Randpunkt ziehen zum Ändern der Größe. Zum Beenden auf einen freien Bereich tippen.</string>
+    <string name="home_widgets_move_up">Nach oben</string>
+    <string name="home_widgets_move_down">Nach unten</string>
+    <string name="home_widgets_hide">Widgets ausblenden</string>
+    <string name="home_widgets_hidden">Widgets ausgeblendet. Wieder einschalten unter Einstellungen › Merkmale.</string>
+    <string name="home_widgets_no_room">Hier ist kein Platz für Widgets. Zeige weniger Apps auf dem Startbildschirm an.</string>
+    <string name="home_widgets_unavailable">Widget nicht verfügbar</string>
+    <string name="home_widgets_add_failed">Dieses Widget konnte nicht hinzugefügt werden</string>
+    <string name="home_widgets_none">Keine Widgets verfügbar</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Diese Funktion erfordert Android 15 oder höher.</string>
     <string name="toast_private_space_default_home_screen">aLauncher muss als Standard-Startbildschirm festgelegt sein, um auf den privaten Bereich zugreifen zu können.</string>

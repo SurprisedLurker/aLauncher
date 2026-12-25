@@ -348,6 +348,17 @@
     <string name="widgets_view_in_store">在应用商店查看</string>
     <string name="widgets_settings">小部件设置</string>
     <string name="widgets_not_added">尚未添加小部件。长按即可添加。</string>
+    <string name="home_widgets_title">主屏幕小部件</string>
+    <string name="home_widgets_show">显示小部件</string>
+    <string name="home_widgets_edit_hint">拖动可移动，拖动边缘圆点可调整大小。完成后点按空白区域。</string>
+    <string name="home_widgets_move_up">上移</string>
+    <string name="home_widgets_move_down">下移</string>
+    <string name="home_widgets_hide">隐藏小部件</string>
+    <string name="home_widgets_hidden">小部件已隐藏。可在 设置 › 功能 中重新开启。</string>
+    <string name="home_widgets_no_room">此处没有空间显示小部件。请减少主屏幕上的应用数量。</string>
+    <string name="home_widgets_unavailable">小部件不可用</string>
+    <string name="home_widgets_add_failed">无法添加此小部件</string>
+    <string name="home_widgets_none">没有可用的小部件</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">此功能需要 Android 15 或更高版本。</string>
     <string name="toast_private_space_default_home_screen">aLauncher 需要成为默认主屏幕才能访问私密空间。</string>

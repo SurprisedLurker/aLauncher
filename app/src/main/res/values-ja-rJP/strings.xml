@@ -349,6 +349,17 @@
     <string name="widgets_view_in_store">アプリストアでアプリを見る</string>
     <string name="widgets_settings">ウィジェット設定</string>
     <string name="widgets_not_added">ウィジェットはまだ追加されていません。長押しして追加してください。</string>
+    <string name="home_widgets_title">ホーム画面のウィジェット</string>
+    <string name="home_widgets_show">ウィジェットを表示</string>
+    <string name="home_widgets_edit_hint">ドラッグで移動、端の点をドラッグでサイズを変更します。終わったら空いている場所をタップしてください。</string>
+    <string name="home_widgets_move_up">上へ移動</string>
+    <string name="home_widgets_move_down">下へ移動</string>
+    <string name="home_widgets_hide">ウィジェットを非表示</string>
+    <string name="home_widgets_hidden">ウィジェットを非表示にしました。設定 › 特徴 で再び表示できます。</string>
+    <string name="home_widgets_no_room">ウィジェットを表示する空きがありません。ホーム画面のアプリ数を減らしてください。</string>
+    <string name="home_widgets_unavailable">ウィジェットを利用できません</string>
+    <string name="home_widgets_add_failed">このウィジェットを追加できませんでした</string>
+    <string name="home_widgets_none">利用できるウィジェットがありません</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">この機能を利用するには、Android 15以降が必要です。</string>
     <string name="toast_private_space_default_home_screen">プライベートスペースにアクセスするには、aLauncherをデフォルトのホーム画面に設定する必要があります。</string>

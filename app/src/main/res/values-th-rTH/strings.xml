@@ -362,6 +362,17 @@
     <string name="widgets_view_in_store">ดูแอปในร้านค้า</string>
     <string name="widgets_settings">การตั้งค่าวิดเจ็ต</string>
     <string name="widgets_not_added">ยังไม่มีการเพิ่มวิดเจ็ต กดค้างไว้เพื่อเพิ่มวิดเจ็ต</string>
+    <string name="home_widgets_title">วิดเจ็ตบนหน้าจอหลัก</string>
+    <string name="home_widgets_show">แสดงวิดเจ็ต</string>
+    <string name="home_widgets_edit_hint">ลากเพื่อย้าย ลากจุดที่ขอบเพื่อปรับขนาด แตะพื้นที่ว่างเมื่อเสร็จแล้ว</string>
+    <string name="home_widgets_move_up">ย้ายขึ้น</string>
+    <string name="home_widgets_move_down">ย้ายลง</string>
+    <string name="home_widgets_hide">ซ่อนวิดเจ็ต</string>
+    <string name="home_widgets_hidden">ซ่อนวิดเจ็ตแล้ว เปิดอีกครั้งได้ที่ การตั้งค่า › คุณสมบัติ</string>
+    <string name="home_widgets_no_room">ไม่มีพื้นที่สำหรับวิดเจ็ต ลดจำนวนแอปบนหน้าจอหลักเพื่อเพิ่มพื้นที่</string>
+    <string name="home_widgets_unavailable">วิดเจ็ตไม่พร้อมใช้งาน</string>
+    <string name="home_widgets_add_failed">เพิ่มวิดเจ็ตนี้ไม่ได้</string>
+    <string name="home_widgets_none">ไม่มีวิดเจ็ตที่ใช้ได้</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">ฟังก์ชันนี้ต้องใช้ Android 15 ขึ้นไป</string>
     <string name="toast_private_space_default_home_screen">aLauncher จะต้องเป็นหน้าจอหลักเริ่มต้นเพื่อเข้าถึงพื้นที่ส่วนตัว</string>

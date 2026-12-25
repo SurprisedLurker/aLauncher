@@ -360,6 +360,17 @@
     <string name="widgets_view_in_store">Voir l\'application dans l\'App Store</string>
     <string name="widgets_settings">Paramètres du widget</string>
     <string name="widgets_not_added">Aucun widget ajouté pour le moment. Appuyez longuement pour en ajouter un.</string>
+    <string name="home_widgets_title">Widgets de l\'écran d\'accueil</string>
+    <string name="home_widgets_show">Afficher les widgets</string>
+    <string name="home_widgets_edit_hint">Faites glisser pour déplacer, ou faites glisser un point du bord pour redimensionner. Touchez une zone vide pour terminer.</string>
+    <string name="home_widgets_move_up">Monter</string>
+    <string name="home_widgets_move_down">Descendre</string>
+    <string name="home_widgets_hide">Masquer les widgets</string>
+    <string name="home_widgets_hidden">Widgets masqués. Réactivez-les dans Paramètres › Fonctionnalités.</string>
+    <string name="home_widgets_no_room">Pas de place pour les widgets ici. Affichez moins d\'applications sur l\'écran d\'accueil.</string>
+    <string name="home_widgets_unavailable">Widget indisponible</string>
+    <string name="home_widgets_add_failed">Impossible d\'ajouter ce widget</string>
+    <string name="home_widgets_none">Aucun widget disponible</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Cette fonctionnalité nécessite Android 15 ou une version ultérieure.</string>
     <string name="toast_private_space_default_home_screen">aLauncher doit être l\'écran d\'accueil par défaut pour accéder à l\'espace privé.</string>

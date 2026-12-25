@@ -363,6 +363,17 @@ Jūs bet kada galite išjungti šią prieigą savo įrenginio nustatymuose.
     <string name="widgets_view_in_store">Peržiūrėti programėlę parduotuvėje</string>
     <string name="widgets_settings">Valdiklio nustatymai</string>
     <string name="widgets_not_added">Dar nėra pridėtų valdiklių. Ilgai paspauskite, kad pridėtumėte.</string>
+    <string name="home_widgets_title">Pradžios ekrano valdikliai</string>
+    <string name="home_widgets_show">Rodyti valdiklius</string>
+    <string name="home_widgets_edit_hint">Vilkite, kad perkeltumėte; vilkite krašto tašką, kad pakeistumėte dydį. Baigę bakstelėkite tuščią vietą.</string>
+    <string name="home_widgets_move_up">Perkelti aukštyn</string>
+    <string name="home_widgets_move_down">Perkelti žemyn</string>
+    <string name="home_widgets_hide">Slėpti valdiklius</string>
+    <string name="home_widgets_hidden">Valdikliai paslėpti. Vėl juos įjungti galite Nustatymai › Ypatybės.</string>
+    <string name="home_widgets_no_room">Čia nėra vietos valdikliams. Rodykite mažiau programų pradžios ekrane.</string>
+    <string name="home_widgets_unavailable">Valdiklis nepasiekiamas</string>
+    <string name="home_widgets_add_failed">Nepavyko pridėti šio valdiklio</string>
+    <string name="home_widgets_none">Nėra pasiekiamų valdiklių</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Šiai funkcijai reikalinga „Android 15“ arba naujesnė versija.</string>
     <string name="toast_private_space_default_home_screen">Norint pasiekti privačią erdvę, aLauncher turi būti numatytasis pagrindinis ekranas.</string>

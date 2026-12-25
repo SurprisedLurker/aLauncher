@@ -360,6 +360,17 @@
     <string name="widgets_view_in_store">Sepanê di markêtê de bibîne</string>
     <string name="widgets_settings">Sazkariyên sepanokê</string>
     <string name="widgets_not_added">Hîn tu sepanok nehatine tevlîkirin. Ji bo tevlîkirinê dirêj bitikîne.</string>
+    <string name="home_widgets_title">Sepanokên ekrana malê</string>
+    <string name="home_widgets_show">Sepanokan nîşan bide</string>
+    <string name="home_widgets_edit_hint">Ji bo veguhastinê bikişîne, ji bo guhertina mezinahiyê xala qeraxê bikişîne. Dema qediya li cihekî vala bitikîne.</string>
+    <string name="home_widgets_move_up">Bibe jor</string>
+    <string name="home_widgets_move_down">Bibe jêr</string>
+    <string name="home_widgets_hide">Sepanokan veşêre</string>
+    <string name="home_widgets_hidden">Sepanok hatin veşartin. Wan ji Sazkarî › Taybetmendî dîsa veke.</string>
+    <string name="home_widgets_no_room">Li vir cih ji bo sepanokan tune ye. Li ser ekrana malê kêmtir sepanan nîşan bide.</string>
+    <string name="home_widgets_unavailable">Sepanok ne berdest e</string>
+    <string name="home_widgets_add_failed">Ev sepanok nehat zêdekirin</string>
+    <string name="home_widgets_none">Sepanokên berdest tune ne</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Ev fonksiyon pêwistî bi Android 15 an bilindtir dike.</string>
     <string name="toast_private_space_default_home_screen">aLauncher pêwistî bi vê dike ku bibe sepana dîmendera sereke ya berdest ji bo gihîştina qada taybet.</string>

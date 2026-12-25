@@ -361,6 +361,17 @@
     <string name="widgets_view_in_store">Vizualizați aplicația în magazin</string>
     <string name="widgets_settings">Setări widget</string>
     <string name="widgets_not_added">Nu au fost adăugate încă widgeturi. Apăsați lung pentru a adăuga unul.</string>
+    <string name="home_widgets_title">Widget-uri pe ecranul de pornire</string>
+    <string name="home_widgets_show">Afișați widget-urile</string>
+    <string name="home_widgets_edit_hint">Trageți pentru a muta, trageți un punct de pe margine pentru a redimensiona. La final, atingeți o zonă goală.</string>
+    <string name="home_widgets_move_up">Mutați în sus</string>
+    <string name="home_widgets_move_down">Mutați în jos</string>
+    <string name="home_widgets_hide">Ascundeți widget-urile</string>
+    <string name="home_widgets_hidden">Widget-uri ascunse. Reactivați-le din Setări › Caracteristici.</string>
+    <string name="home_widgets_no_room">Nu este loc pentru widget-uri. Afișați mai puține aplicații pe ecranul de pornire.</string>
+    <string name="home_widgets_unavailable">Widget indisponibil</string>
+    <string name="home_widgets_add_failed">Acest widget nu a putut fi adăugat</string>
+    <string name="home_widgets_none">Niciun widget disponibil</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Această funcționalitate necesită Android 15 sau o versiune ulterioară.</string>
     <string name="toast_private_space_default_home_screen">aLauncher trebuie să fie ecranul de pornire implicit pentru a accesa spațiul privat.</string>

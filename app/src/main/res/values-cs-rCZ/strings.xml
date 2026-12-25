@@ -361,6 +361,17 @@
     <string name="widgets_view_in_store">Zobrazit aplikaci v obchodě</string>
     <string name="widgets_settings">Nastavení widgetu</string>
     <string name="widgets_not_added">Zatím nebyly přidány žádné widgety. Dlouhým stisknutím jej přidáte.</string>
+    <string name="home_widgets_title">Widgety na domovské obrazovce</string>
+    <string name="home_widgets_show">Zobrazit widgety</string>
+    <string name="home_widgets_edit_hint">Tažením widget přesunete, tažením bodu na okraji změníte velikost. Až skončíte, klepněte na prázdné místo.</string>
+    <string name="home_widgets_move_up">Posunout nahoru</string>
+    <string name="home_widgets_move_down">Posunout dolů</string>
+    <string name="home_widgets_hide">Skrýt widgety</string>
+    <string name="home_widgets_hidden">Widgety jsou skryté. Znovu je zapnete v Nastavení › Funkce.</string>
+    <string name="home_widgets_no_room">Pro widgety tu není místo. Zobrazte méně aplikací na domovské obrazovce.</string>
+    <string name="home_widgets_unavailable">Widget není dostupný</string>
+    <string name="home_widgets_add_failed">Tento widget se nepodařilo přidat</string>
+    <string name="home_widgets_none">Žádné dostupné widgety</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Tato funkce vyžaduje Android 15 nebo novější.</string>
     <string name="toast_private_space_default_home_screen">Pro přístup k soukromému prostoru musí být jako výchozí domovská obrazovka nastaven aLauncher.</string>

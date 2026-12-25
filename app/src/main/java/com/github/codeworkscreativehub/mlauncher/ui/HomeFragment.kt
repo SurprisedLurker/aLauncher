@@ -89,6 +89,7 @@ import com.github.codeworkscreativehub.mlauncher.listener.GestureAdapter
 import com.github.codeworkscreativehub.mlauncher.listener.NotificationDotManager
 import com.github.codeworkscreativehub.mlauncher.services.ActionService
 import com.github.codeworkscreativehub.mlauncher.ui.components.DialogManager
+import com.github.codeworkscreativehub.mlauncher.ui.homewidgets.HomeWidgetsController
 import com.github.codeworkscreativehub.mlauncher.ui.widgets.WidgetActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -107,6 +108,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private lateinit var vibrator: Vibrator
 
     private var longPressToSelectApp: Int = 0
+    private val homeWidgets by lazy { HomeWidgetsController(this) }
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
@@ -166,6 +168,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
         // Update view appearance/settings based on prefs
         updateUIFromPreferences()
+
+        homeWidgets.attach(binding)
+    }
+
+    override fun onDestroyView() {
+        homeWidgets.detach()
+        super.onDestroyView()
     }
 
     override fun onStart() {
@@ -211,10 +220,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 ctx.registerReceiver(privateSpaceReceiver, IntentFilter(Intent.ACTION_PROFILE_AVAILABLE))
             }
         }
+
+        homeWidgets.start()
     }
 
     override fun onStop() {
         super.onStop()
+        homeWidgets.stop()
 
         context?.let { ctx ->
             try {
@@ -580,6 +592,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             homeAppsAlignment.observe(viewLifecycleOwner) { (homeAppsGravity, onBottom) ->
                 val horizontalAlignment = if (onBottom) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
                 binding.homeAppsLayout.gravity = homeAppsGravity.value() or horizontalAlignment
+                homeWidgets.setAlignment(homeAppsGravity)
 
                 binding.homeAppsLayout.children.forEach { view ->
                     if (prefs.appUsageStats) {
@@ -1452,6 +1465,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     else -> handleOtherAction(action)
                 }
                 CrashHandler.logUserAction("DoubleTap Gesture")
+            }
+
+            override fun onSingleTap() {
+                homeWidgets.stopEditing()
             }
         })
     }

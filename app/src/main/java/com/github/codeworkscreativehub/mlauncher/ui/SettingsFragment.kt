@@ -102,6 +102,7 @@ import com.github.codeworkscreativehub.mlauncher.ui.compose.SettingsComposable.S
 import com.github.codeworkscreativehub.mlauncher.ui.compose.SettingsComposable.SettingsTitle
 import com.github.codeworkscreativehub.mlauncher.ui.compose.SettingsComposable.TitleWithHtmlLinks
 import com.github.codeworkscreativehub.mlauncher.ui.compose.SettingsComposable.TopMainHeader
+import com.github.codeworkscreativehub.mlauncher.ui.homewidgets.AddWidgetActivity
 import com.github.codeworkscreativehub.mlauncher.ui.iconpack.CustomIconSelectionActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.timepicker.MaterialTimePicker
@@ -210,6 +211,7 @@ class SettingsFragment : BaseFragment() {
         var toggledAutoOpenApp by remember { mutableStateOf(prefs.autoOpenApp) }
         var toggledOpenAppOnEnter by remember { mutableStateOf(prefs.openAppOnEnter) }
         var toggledAppsLocked by remember { mutableStateOf(prefs.homeLocked) }
+        var toggledHomeWidgets by remember { mutableStateOf(prefs.homeWidgetsVisible) }
         var selectedHomeAppsNum by remember { mutableIntStateOf(prefs.homeAppsNum) }
         var selectedHomePagesNum by remember { mutableIntStateOf(prefs.homePagesNum) }
         var toggledHomePager by remember { mutableStateOf(prefs.homePager) }
@@ -942,6 +944,33 @@ class SettingsFragment : BaseFragment() {
                             }
                         )
                     }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Widgets above the home apps
+                    SettingsTitle(
+                        text = getLocalizedString(R.string.home_widgets_title),
+                        fontSize = titleFontSize,
+                    )
+
+                    SettingsSwitch(
+                        text = getLocalizedString(R.string.home_widgets_show),
+                        fontSize = titleFontSize,
+                        defaultState = toggledHomeWidgets,
+                        onCheckedChange = {
+                            toggledHomeWidgets = !prefs.homeWidgetsVisible
+                            prefs.homeWidgetsVisible = toggledHomeWidgets
+                        }
+                    )
+
+                    SettingsSelect(
+                        title = getLocalizedString(R.string.widgets_add_widget),
+                        option = emptyString(),
+                        fontSize = titleFontSize,
+                        onClick = {
+                            startActivity(Intent(requireContext(), AddWidgetActivity::class.java))
+                        }
+                    )
 
                     Spacer(modifier = Modifier.height(12.dp))
 

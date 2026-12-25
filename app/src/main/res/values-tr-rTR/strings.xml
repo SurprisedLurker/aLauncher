@@ -361,6 +361,17 @@
     <string name="widgets_view_in_store">Uygulamayı Mağazada Görüntüle</string>
     <string name="widgets_settings">Widget Ayarları</string>
     <string name="widgets_not_added">Henüz hiçbir widget eklenmedi. Bir widget eklemek için uzun süre basılı tutun.</string>
+    <string name="home_widgets_title">Ana Ekran Widget\'ları</string>
+    <string name="home_widgets_show">Widget\'ları Göster</string>
+    <string name="home_widgets_edit_hint">Taşımak için sürükleyin, boyutlandırmak için kenardaki noktayı sürükleyin. Bitince boş bir alana dokunun.</string>
+    <string name="home_widgets_move_up">Yukarı Taşı</string>
+    <string name="home_widgets_move_down">Aşağı Taşı</string>
+    <string name="home_widgets_hide">Widget\'ları Gizle</string>
+    <string name="home_widgets_hidden">Widget\'lar gizlendi. Ayarlar › Özellikler bölümünden yeniden açabilirsiniz.</string>
+    <string name="home_widgets_no_room">Burada widget\'lar için yer yok. Ana ekranda daha az uygulama gösterin.</string>
+    <string name="home_widgets_unavailable">Widget kullanılamıyor</string>
+    <string name="home_widgets_add_failed">Bu widget eklenemedi</string>
+    <string name="home_widgets_none">Kullanılabilir widget yok</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">Bu özellik Android 15 veya üzeri bir sürüm gerektirir.</string>
     <string name="toast_private_space_default_home_screen">Özel alana erişmek için aLauncher\'ın varsayılan ana ekran olarak ayarlanması gerekiyor.</string>

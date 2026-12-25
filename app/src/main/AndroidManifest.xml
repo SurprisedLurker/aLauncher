@@ -46,6 +46,11 @@
         <activity
             android:name=".ui.widgets.WidgetActivity"
             android:exported="false" />
+        <!-- Picker for the widgets above the home screen app list -->
+        <activity
+            android:name=".ui.homewidgets.AddWidgetActivity"
+            android:excludeFromRecents="true"
+            android:exported="false" />
         <!-- File provider for sharing files -->
         <provider
             android:name="androidx.core.content.FileProvider"

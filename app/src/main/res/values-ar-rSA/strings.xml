@@ -360,6 +360,17 @@
     <string name="widgets_view_in_store">عرض التطبيق في المتجر</string>
     <string name="widgets_settings">إعدادات الأداة</string>
     <string name="widgets_not_added">لم تتم إضافة أي أدوات بعد. اضغط مطولاً لإضافة واحدة.</string>
+    <string name="home_widgets_title">أدوات الشاشة الرئيسية</string>
+    <string name="home_widgets_show">إظهار الأدوات</string>
+    <string name="home_widgets_edit_hint">اسحب للنقل، واسحب نقطة الحافة لتغيير الحجم. اضغط على مساحة فارغة عند الانتهاء.</string>
+    <string name="home_widgets_move_up">نقل لأعلى</string>
+    <string name="home_widgets_move_down">نقل لأسفل</string>
+    <string name="home_widgets_hide">إخفاء الأدوات</string>
+    <string name="home_widgets_hidden">تم إخفاء الأدوات. أعد تشغيلها من الإعدادات › الميزات.</string>
+    <string name="home_widgets_no_room">لا توجد مساحة للأدوات هنا. قلل عدد تطبيقات الشاشة الرئيسية لتوفير مساحة.</string>
+    <string name="home_widgets_unavailable">الأداة غير متاحة</string>
+    <string name="home_widgets_add_failed">تعذرت إضافة هذه الأداة</string>
+    <string name="home_widgets_none">لا توجد أدوات متاحة</string>
     <!-- Private Spaces Strings -->
     <string name="alert_requires_android_v">تتطلب هذه الخاصية نظام Android 15 أو أحدث.</string>
     <string name="toast_private_space_default_home_screen">يجب أن يكون aLauncher هو الشاشة الرئيسية الافتراضية للوصول إلى المساحة الخاصة.</string>
