@@ -4,7 +4,7 @@
 
 <p>Seja para um ecrã inicial simples, para textos grandes que facilitem a visualização ou para ações rápidas baseadas em gestos, o aLauncher oferece um controlo total sem o sobrecarregar com opções.</p>
 
-<h2>Porquê escolher um multilauncher?</h2>
+<h2>Porquê escolher um aLauncher?</h2>
 <ul>
     <li><strong>Iniciador baseado em texto:</strong> Sem ícones confusos — apenas botões de texto com etiquetas para as suas aplicações.</li>
     <li><strong>Altamente personalizável:</strong> Ajuste o layout, os tamanhos das fontes, a posição do relógio e muito mais.</li>
