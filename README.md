@@ -24,25 +24,37 @@ aLauncher is a fork of [mLauncher](https://github.com/CodeWorksCreativeHub/mLaun
 
 ## Install
 
-1. Download the APK from the [latest release](https://github.com/SurprisedLurker/mLauncher-widget-support/releases/latest).
-2. Open it on your phone and allow your browser or file manager to install apps if asked.
-3. Open aLauncher and tap **Set as Default Launcher**.
+1. Download the **lite** APK from the [latest release](https://github.com/SurprisedLurker/mLauncher-widget-support/releases/latest).
+2. Open it on your phone and allow your browser or file manager to install apps if asked. If Google Play Protect shows a warning, choose **Install anyway**, which may be under **More details**.
+3. Open aLauncher and tap through the setup. Every step is optional.
 
 aLauncher needs Android 9 or newer and can be installed alongside mLauncher.
 
-To get updates automatically, use [Obtainium](https://github.com/ImranR98/Obtainium):
+To get updates automatically, use [Obtainium](https://github.com/ImranR98/Obtainium). This button installs the lite version:
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.surprisedlurker.alauncher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FSurprisedLurker%2FmLauncher-widget-support%22%2C%22author%22%3A%22SurprisedLurker%22%2C%22name%22%3A%22aLauncher%22%7D"><img src=".github/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.surprisedlurker.alauncher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FSurprisedLurker%2FmLauncher-widget-support%22%2C%22author%22%3A%22SurprisedLurker%22%2C%22name%22%3A%22aLauncher%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22lite%5C%22%7D%22%7D"><img src=".github/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
 
-### If Google Play Protect blocks the install
+### Lite or full?
 
-In some countries, Play Protect [blocks apps](https://developers.google.com/android/play-protect/warning-dev-guidance) downloaded outside the Play Store if they include accessibility or notification access. aLauncher includes both for optional features: some gestures, such as locking the screen, and notification dots. They stay off until you turn them on.
+Both have the same widgets and settings, and you can switch between them without losing your setup.
 
-If there is no **Install anyway** option, you can install from a computer with [adb](https://developer.android.com/tools/adb). Turn on USB debugging on your phone, connect it, and run this in the folder with the APK, using the name of the file you downloaded:
+| | Lite | Full |
+|---|---|---|
+| Notification dots | No | Yes |
+| Gestures for recent apps, power menu and screenshots | No | Yes |
+| Install by tapping the APK | Yes | Blocked in some countries |
+
+In some countries, Play Protect [blocks apps](https://developers.google.com/android/play-protect/warning-dev-guidance) downloaded outside the Play Store if they include accessibility or notification access. The full version includes both for the features above. They stay off until you turn them on.
+
+If the full version is blocked, you can install it from a computer with [adb](https://developer.android.com/tools/adb). Turn on USB debugging on your phone, connect it, and run this in the folder with the APK, using the name of the file you downloaded:
 
 ```bash
-adb install -r aLauncher-1.12.3.1.apk
+adb install -r aLauncher-1.12.3.2-full.apk
 ```
+
+### If Android won't let you turn on a permission
+
+Newer Android versions restrict some permissions for apps installed outside a store. Open your phone's **Settings > Apps > aLauncher**, tap the **⋮** menu in the corner and choose **Allow restricted settings**. Then try again. The menu entry may only appear after Android has refused the permission once.
 
 ## Using widgets
 
@@ -109,7 +121,7 @@ aLauncher has no ads, analytics or tracking. It uses the internet only for weath
 | `SET_WALLPAPER` | Setting the wallpaper |
 | `VIBRATE` | Haptic feedback |
 
-The optional accessibility service is used for gestures such as locking the screen. Optional notification access is used for notification dots.
+The full version also has an optional accessibility service for gestures such as opening recent apps, and optional notification access for notification dots.
 
 </details>
 
