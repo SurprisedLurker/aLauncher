@@ -57,6 +57,11 @@ We try to balance customizability and minimalization well still being simple :)<
 
 <details><summary>List of features (click to expand)</summary>
 
+- Native Android widgets above the home screen app list:
+    - Add them in Settings > Features > Home Screen Widgets. Long-press a widget to edit, configure, remove or hide it.
+    - In edit mode, drag a widget to move it and drag the dots on its edges to resize it.
+    - They only take up space when there are any, and `Show Widgets` hides them without removing them.
+- Vibrations when changing settings are off by default. `Settings haptic feedback` in Settings > Features turns them on.
 - Removed clutter, like ads and links.
 - You can rename apps in the app-drawer (Renaming apps on the home screen is already supported. Just long-click on an app on the home screen and start
   typing.)
