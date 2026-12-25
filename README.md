@@ -28,7 +28,11 @@ aLauncher is a fork of [mLauncher](https://github.com/CodeWorksCreativeHub/mLaun
 2. Open it on your phone and allow your browser or file manager to install apps if asked.
 3. Open aLauncher and tap **Set as Default Launcher**.
 
-aLauncher needs Android 9 or newer and can be installed alongside mLauncher. To get updates automatically, add this repository's address to [Obtainium](https://github.com/ImranR98/Obtainium).
+aLauncher needs Android 9 or newer and can be installed alongside mLauncher.
+
+To get updates automatically, use [Obtainium](https://github.com/ImranR98/Obtainium):
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.surprisedlurker.alauncher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FSurprisedLurker%2FmLauncher-widget-support%22%2C%22author%22%3A%22SurprisedLurker%22%2C%22name%22%3A%22aLauncher%22%7D"><img src=".github/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
 
 ## Using widgets
 
