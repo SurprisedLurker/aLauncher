@@ -47,7 +47,7 @@ extensions.configure<ApplicationExtension>("android") {
     productFlavors {
         create("prod") {
             dimension = "channel"
-            applicationId = "app.mlauncher"
+            applicationId = "app.alauncher"
             resValue("string", "app_name", "aLauncher")
             buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher\"")
             resValue("bool", "is_play_store", "false")
@@ -55,7 +55,7 @@ extensions.configure<ApplicationExtension>("android") {
 
         create("play") {
             dimension = "channel"
-            applicationId = "app.mlauncher"
+            applicationId = "app.alauncher"
             resValue("string", "app_name", "aLauncher")
             buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher\"")
             resValue("bool", "is_play_store", "true")
@@ -63,7 +63,7 @@ extensions.configure<ApplicationExtension>("android") {
 
         create("beta") {
             dimension = "channel"
-            applicationId = "app.mlauncher.beta"
+            applicationId = "app.alauncher.beta"
             versionNameSuffix = "-beta"
             resValue("string", "app_name", "aLauncher Beta")
             buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Beta\"")
@@ -72,7 +72,7 @@ extensions.configure<ApplicationExtension>("android") {
 
         create("alpha") {
             dimension = "channel"
-            applicationId = "app.mlauncher.alpha"
+            applicationId = "app.alauncher.alpha"
             versionNameSuffix = "-alpha"
             resValue("string", "app_name", "aLauncher Alpha")
             buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Alpha\"")
@@ -81,7 +81,7 @@ extensions.configure<ApplicationExtension>("android") {
 
         create("nightly") {
             dimension = "channel"
-            applicationId = "app.mlauncher.nightly"
+            applicationId = "app.alauncher.nightly"
             versionNameSuffix = "-nightly"
             resValue("string", "app_name", "aLauncher Nightly")
             buildConfigField("String", "WIDGET_PAGE_HOST_NAME", "\"Multi Launcher Nightly\"")
