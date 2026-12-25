@@ -12,11 +12,9 @@
     <string name="location_access_permission">Povolenia na prístup k polohe</string>
     <string name="accessibility_access_permission">Povolenia na prístupnosť</string>
     <string name="grant_permission">Udeliť povolenie</string>
-    <string name="grant_usage_permission">Ak chcete pokračovať, udeľte povolenie Prístup na používanie.</string>
+    <string name="permission_optional">Voliteľné. Môžete to preskočiť a zapnúť neskôr.</string>
     <string name="reason_usage_permission">Táto aplikácia potrebuje prístup na používanie, aby mohla zobrazovať vaše najpoužívanejšie aplikácie, sledovať čas strávený na obrazovke a zlepšovať vaše skúsenosti. Nezhromažďujeme ani nezdieľame žiadne osobné údaje.</string>
-    <string name="grant_location_permission">Ak chcete pokračovať, udeľte povolenie na používanie polohy.</string>
     <string name="reason_location_permission">Táto aplikácia potrebuje prístup k polohe, aby mohla poskytovať presné informácie o počasí na základe vašej aktuálnej polohy. Nezhromažďujeme ani nezdieľame žiadne osobné údaje.</string>
-    <string name="grant_accessibility_permission">Ak chcete pokračovať, udeľte povolenie na zjednodušenie ovládania.</string>
     <string name="reason_accessibility_permission">aLauncher potrebuje povolenie na zjednodušenie ovládania, aby mohol poskytovať vylepšené funkcie, ako je uzamknutie obrazovky a otvorenie rýchlych nastavení. Tieto funkcie pomáhajú zlepšiť použiteľnosť. Nezhromažďujeme ani nezdieľame žiadne údaje.</string>
     <string name="permission_granted">Povolenie udelené! Môžete pokračovať.</string>
     <string name="this_can_be_disabled_later">* Toto povolenie môže byť neskôr zakázané.</string>

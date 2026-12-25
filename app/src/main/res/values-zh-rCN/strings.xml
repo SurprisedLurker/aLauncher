@@ -12,11 +12,9 @@
     <string name="location_access_permission">位置访问权限</string>
     <string name="accessibility_access_permission">无障碍权限</string>
     <string name="grant_permission">授予权限</string>
-    <string name="grant_usage_permission">要继续，请授予使用情况访问权限。</string>
+    <string name="permission_optional">可选。您可以跳过此步骤，稍后再启用。</string>
     <string name="reason_usage_permission">此应用需要使用情况访问权限，以显示你最常用的应用、统计屏幕使用时间并改善体验。我们不会收集或分享任何个人数据。</string>
-    <string name="grant_location_permission">要继续，请授予位置权限。</string>
     <string name="reason_location_permission">此应用需要位置访问权限，以根据你当前的位置提供准确的天气更新。我们不会收集或分享任何个人数据。</string>
-    <string name="grant_accessibility_permission">要继续，请授予无障碍权限。</string>
     <string name="reason_accessibility_permission">aLauncher 需要无障碍权限来提供增强功能，例如锁定屏幕和打开快捷设置。这些功能有助于提升可用性。我们不会收集或分享任何数据。</string>
     <string name="permission_granted">权限已授予！您可以继续。</string>
     <string name="this_can_be_disabled_later">* 此权限稍后可以关闭。</string>

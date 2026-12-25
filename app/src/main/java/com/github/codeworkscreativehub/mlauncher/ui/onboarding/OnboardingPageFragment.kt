@@ -213,13 +213,7 @@ class OnboardingPageFragment : Fragment() {
     private val launcherDefaultCheckRunnable = object : Runnable {
         override fun run() {
             (binding as? FragmentOnboardingPageOneBinding)?.apply {
-                if (ismlauncherDefault(requireContext())) {
-                    nextButton.isEnabled = true
-                    permissionButton.isEnabled = false
-                } else {
-                    permissionButton.isEnabled = true
-                    nextButton.isEnabled = false
-                }
+                permissionButton.isEnabled = !ismlauncherDefault(requireContext())
             }
             handler.postDelayed(this, 1000)
         }
@@ -231,12 +225,10 @@ class OnboardingPageFragment : Fragment() {
                 if (hasUsageAccessPermission(requireContext())) {
                     permissionText.text = getLocalizedString(R.string.permission_granted)
                     permissionButton.isEnabled = false
-                    nextButton.isEnabled = true
                     permissionReviewText.isVisible = false
                 } else {
-                    permissionText.text = getLocalizedString(R.string.grant_usage_permission)
+                    permissionText.text = getLocalizedString(R.string.permission_optional)
                     permissionButton.isEnabled = true
-                    nextButton.isEnabled = false
                 }
             }
             handler.postDelayed(this, 1000)
@@ -249,12 +241,10 @@ class OnboardingPageFragment : Fragment() {
                 if (hasLocationPermission(requireContext())) {
                     permissionText.text = getLocalizedString(R.string.permission_granted)
                     permissionButton.isEnabled = false
-                    nextButton.isEnabled = true
                     permissionReviewText.isVisible = false
                 } else {
-                    permissionText.text = getLocalizedString(R.string.grant_location_permission)
+                    permissionText.text = getLocalizedString(R.string.permission_optional)
                     permissionButton.isEnabled = true
-                    nextButton.isEnabled = true
                 }
             }
             handler.postDelayed(this, 1000)

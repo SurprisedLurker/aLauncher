@@ -12,11 +12,9 @@
     <string name="location_access_permission">位置情報へのアクセス権限</string>
     <string name="accessibility_access_permission">アクセシビリティ権限</string>
     <string name="grant_permission">許可を与える</string>
-    <string name="grant_usage_permission">続行するには、使用状況へのアクセス権限を付与してください。</string>
+    <string name="permission_optional">任意です。スキップして、後で有効にできます。</string>
     <string name="reason_usage_permission">このアプリは、よく使うアプリを表示したり、スクリーンタイムを追跡したり、ユーザーエクスペリエンスを向上させるために、使用状況へのアクセス権限を必要とします。当社は個人データを収集したり、共有したりすることはありません。</string>
-    <string name="grant_location_permission">続行するには、位置情報へのアクセス許可を与えてください。</string>
     <string name="reason_location_permission">このアプリは、現在地に基づいて正確な天気予報を提供するために、位置情報へのアクセス権限を必要とします。当社は個人データを収集したり、共有したりすることはありません。</string>
-    <string name="grant_accessibility_permission">続行するには、アクセシビリティのアクセス許可を与えてください。</string>
     <string name="reason_accessibility_permission">aLauncherは、画面ロックやクイック設定の起動といった拡張機能を提供するために、アクセシビリティ権限を必要とします。これらの機能は、ユーザビリティの向上に役立ちます。当社は、いかなるデータも収集または共有しません。</string>
     <string name="permission_granted">許可されました！続行してください。</string>
     <string name="this_can_be_disabled_later">※この権限は後で無効にされる可能性があります。</string>

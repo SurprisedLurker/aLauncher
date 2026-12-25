@@ -12,11 +12,9 @@
     <string name="location_access_permission">Vietos prieigos leidimai</string>
     <string name="accessibility_access_permission">Prieinamumo leidimai</string>
     <string name="grant_permission">Suteikite leidimą</string>
-    <string name="grant_usage_permission">Norėdami tęsti, suteikite naudojimo prieigos leidimą.</string>
+    <string name="permission_optional">Neprivaloma. Galite praleisti ir įjungti vėliau.</string>
     <string name="reason_usage_permission">Šiai programai reikalinga naudojimo prieiga, kad būtų galima rodyti dažniausiai naudojamas programas, stebėti įrenginio naudojimo laiką ir pagerinti jūsų patirtį. Mes nerenkame ir nebendriname jokių asmeninių duomenų.</string>
-    <string name="grant_location_permission">Norėdami tęsti, suteikite vietos leidimą.</string>
     <string name="reason_location_permission">Šiai programai reikalinga prieiga prie vietos, kad būtų galima teikti tikslius orų naujinius pagal jūsų dabartinę vietą. Mes nerenkame ir nesidaliname jokiais asmeniniais duomenimis.</string>
-    <string name="grant_accessibility_permission">Jei norite tęsti, suteikite pritaikymo neįgaliesiems leidimą.</string>
     <string name="reason_accessibility_permission">„aLauncher“ reikalingas pritaikymo neįgaliesiems leidimas, kad galėtų teikti patobulintas funkcijas, pvz., užrakinti ekraną ir atidaryti sparčiuosius nustatymus. Šios funkcijos padeda pagerinti naudojimą. Mes nerenkame ir nesidaliname jokiais duomenimis.</string>
     <string name="permission_granted">Leidimas suteiktas! Galite tęsti.</string>
     <string name="this_can_be_disabled_later">* Šis leidimas vėliau gali būti išjungtas.</string>

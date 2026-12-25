@@ -12,11 +12,9 @@
     <string name="location_access_permission">Permissões de acesso à localização</string>
     <string name="accessibility_access_permission">Permissões de acessibilidade</string>
     <string name="grant_permission">Conceder permissão</string>
-    <string name="grant_usage_permission">Para continuar, conceda a permissão de Acesso de Utilização.</string>
+    <string name="permission_optional">Opcional. Pode ignorar este passo e ativar mais tarde.</string>
     <string name="reason_usage_permission">Esta aplicação precisa de acesso à sua conta para mostrar as aplicações que mais utiliza, monitorizar o tempo de utilização do ecrã e melhorar a sua experiência. Não recolhemos nem partilhamos quaisquer dados pessoais.</string>
-    <string name="grant_location_permission">Para continuar, conceda permissão de localização.</string>
     <string name="reason_location_permission">Esta aplicação necessita de acesso à localização para fornecer atualizações meteorológicas precisas com base na sua localização atual. Não recolhemos nem partilhamos quaisquer dados pessoais.</string>
-    <string name="grant_accessibility_permission">Para continuar, conceda a permissão de Acessibilidade.</string>
     <string name="reason_accessibility_permission">O aLauncher necessita da permissão de Acessibilidade para fornecer funcionalidades melhoradas, como bloquear o ecrã e abrir as definições rápidas. Estas funções ajudam a melhorar a usabilidade. Não recolhemos nem partilhamos quaisquer dados.</string>
     <string name="permission_granted">Permissão concedida! Pode continuar.</string>
     <string name="this_can_be_disabled_later">* Esta permissão poderá ser desativada posteriormente.</string>

@@ -12,11 +12,9 @@
     <string name="location_access_permission">위치 접근 권한</string>
     <string name="accessibility_access_permission">접근성 권한</string>
     <string name="grant_permission">허가해 주세요</string>
-    <string name="grant_usage_permission">계속하려면 사용 접근 권한을 부여해 주세요.</string>
+    <string name="permission_optional">선택 사항입니다. 건너뛰고 나중에 켤 수 있습니다.</string>
     <string name="reason_usage_permission">이 앱은 사용자가 가장 많이 사용하는 앱을 표시하고, 화면 사용 시간을 추적하며, 사용자 경험을 개선하기 위해 사용 권한 접근이 필요합니다. 당사는 어떠한 개인 정보도 수집하거나 공유하지 않습니다.</string>
-    <string name="grant_location_permission">계속하려면 위치 권한을 허용해 주세요.</string>
     <string name="reason_location_permission">이 앱은 사용자의 현재 위치를 기반으로 정확한 날씨 정보를 제공하기 위해 위치 접근 권한이 필요합니다. 당사는 어떠한 개인 정보도 수집하거나 공유하지 않습니다.</string>
-    <string name="grant_accessibility_permission">계속하려면 접근성 권한을 부여해 주세요.</string>
     <string name="reason_accessibility_permission">aLauncher는 화면 잠금 및 빠른 설정 열기와 같은 향상된 기능을 제공하기 위해 접근성 권한이 필요합니다. 이러한 기능은 사용 편의성을 개선하는 데 도움이 됩니다. 당사는 어떠한 데이터도 수집하거나 공유하지 않습니다.</string>
     <string name="permission_granted">승인되었습니다! 계속 진행하셔도 됩니다.</string>
     <string name="this_can_be_disabled_later">* 이 권한은 나중에 비활성화될 수 있습니다.</string>

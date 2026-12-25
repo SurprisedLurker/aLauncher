@@ -1,1 +1,2 @@
 - New lite version for phones where Google Play Protect blocks aLauncher. It has no accessibility or notification access, so notification dots and the recent apps, power menu and screenshot gestures are left out.
+- Every setup step can now be skipped, including permissions and setting aLauncher as the default launcher.

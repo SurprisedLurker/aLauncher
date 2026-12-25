@@ -12,11 +12,9 @@
     <string name="location_access_permission">הרשאות גישה למיקום</string>
     <string name="accessibility_access_permission">הרשאות נגישות</string>
     <string name="grant_permission">עליך לתת הרשאה</string>
-    <string name="grant_usage_permission">כדי להמשיך, אנא הענק הרשאת גישה לנתוני שימוש.</string>
+    <string name="permission_optional">אופציונלי. אפשר לדלג ולהפעיל מאוחר יותר.</string>
     <string name="reason_usage_permission">אפליקציה זו צריכה גישת שימוש כדי להציג את האפליקציות הנפוצות ביותר שלך, לעקוב אחר זמן המסך ולשפר את החוויה שלך. איננו אוספים או משתפים נתונים אישיים.</string>
-    <string name="grant_location_permission">כדי להמשיך, אנא הענק הרשאת מיקום.</string>
     <string name="reason_location_permission">אפליקציה זו זקוקה לגישה למיקום כדי לספק עדכוני מזג אוויר מדויקים על סמך המיקום הנוכחי שלך. אנחנו לא אוספים או משתפים נתונים אישיים כלשהם.</string>
-    <string name="grant_accessibility_permission">כדי להמשיך, אנא הענק הרשאת נגישות.</string>
     <string name="reason_accessibility_permission">aLauncher זקוק להרשאת נגישות כדי לספק תכונות משופרות, כגון נעילת המסך ופתיחת הגדרות מהירות. פונקציות אלו עוזרות לשפר את השימושיות. אנחנו לא אוספים או משתפים נתונים כלשהם.</string>
     <string name="permission_granted">ניתנה רשות! אתה יכול להמשיך.</string>
     <string name="this_can_be_disabled_later">* ייתכן שהרשאה זו תושבת מאוחר יותר.</string>

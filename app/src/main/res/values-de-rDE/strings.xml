@@ -12,11 +12,9 @@
     <string name="location_access_permission">Standortzugriffsberechtigungen</string>
     <string name="accessibility_access_permission">Zugriffsberechtigungen</string>
     <string name="grant_permission">Genehmigung erteilen</string>
-    <string name="grant_usage_permission">Um fortzufahren, erteilen Sie bitte die Nutzungsberechtigung.</string>
+    <string name="permission_optional">Optional. Du kannst das überspringen und später aktivieren.</string>
     <string name="reason_usage_permission">Diese App benötigt Nutzungszugriff, um Ihre meistgenutzten Apps anzuzeigen, die Bildschirmzeit zu erfassen und Ihr Nutzungserlebnis zu verbessern. Wir erheben oder teilen keine personenbezogenen Daten.</string>
-    <string name="grant_location_permission">Um fortzufahren, erteilen Sie bitte die Berechtigung für den Standortzugriff.</string>
     <string name="reason_location_permission">Diese App benötigt Standortzugriff, um Ihnen genaue Wetterinformationen basierend auf Ihrem aktuellen Standort bereitzustellen. Wir erheben oder teilen keine personenbezogenen Daten.</string>
-    <string name="grant_accessibility_permission">Um fortzufahren, erteilen Sie bitte die Berechtigung für Barrierefreiheit.</string>
     <string name="reason_accessibility_permission">aLauncher benötigt die Berechtigung für Bedienungshilfen, um erweiterte Funktionen wie das Sperren des Bildschirms und das Öffnen der Schnelleinstellungen bereitzustellen. Diese Funktionen verbessern die Benutzerfreundlichkeit. Wir erheben und teilen keine Daten.</string>
     <string name="permission_granted">Berechtigung erteilt! Sie können fortfahren.</string>
     <string name="this_can_be_disabled_later">* Diese Berechtigung kann später deaktiviert werden.</string>

@@ -16,11 +16,9 @@
     <string name="accessibility_access_permission">Accessibility Permissions</string>
 
     <string name="grant_permission">Grant Permission</string>
-    <string name="grant_usage_permission">To continue, please grant Usage Access permission.</string>
+    <string name="permission_optional">Optional. You can skip this and turn it on later.</string>
     <string name="reason_usage_permission">This app needs Usage Access to show your most used apps, track screen time, and improve your experience.We do not collect or share any personal data.</string>
-    <string name="grant_location_permission">To continue, please grant Location permission.</string>
     <string name="reason_location_permission">This app needs Location Access to provide accurate weather updates based on your current location. We do not collect or share any personal data.</string>
-    <string name="grant_accessibility_permission">To continue, please grant Accessibility permission.</string>
     <string name="reason_accessibility_permission">aLauncher needs Accessibility permission to provide enhanced features, such as locking the screen and opening quick settings. These functions help improve usability. We do not collect or share any data.</string>
     <string name="permission_granted">Permission Granted! You can continue.</string>
 

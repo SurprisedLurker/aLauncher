@@ -12,11 +12,9 @@
     <string name="location_access_permission">Mafê gihîştina cihê</string>
     <string name="accessibility_access_permission">Mafên gihîştinê</string>
     <string name="grant_permission">Mafê bide</string>
-    <string name="grant_usage_permission">Ji bo domandinê,tika ye mafê gihîştina bikaranînê bide.</string>
+    <string name="permission_optional">Vebijarkî ye. Tu dikarî vê derbas bikî û paşê vekî.</string>
     <string name="reason_usage_permission">Ev sepan ji bo nîşandana sepanên herî pir tên bikaranîn, şopandina dema dîmenderê û baştirkirina ezmûna te, ji ber wê pêwistî bi gihîştina bikaranînê dike. Em tu daneyên kesane kom nakin û parve nakin.</string>
-    <string name="grant_location_permission">Ji bo domandinê,tika ye mafê cihê bide.</string>
     <string name="reason_location_permission">Ev sepan ji bo nîşandana zanyariyên rast ên bayê li gorî cihê te yê niha ye, ji ber wê pêwistî bi gihîştina cihê dike. Em tu daneyên kesane kom nakin û parve nakin.</string>
-    <string name="grant_accessibility_permission">Ji bo domandinê, tika ye mafê gihîştinê bide.</string>
     <string name="reason_accessibility_permission">aLauncher ji bo pêşkêşkirina taybetmendiyên pêşketî yên mîna girtina dîmenderê û vekirina sazkariyên bilez pêwistî bi mafê gihîştinê dike. Ev fonksiyon ji bo hêsankirina bikaranînê ne. Em tu daneyan kom nakin û parve nakin.</string>
     <string name="permission_granted">Maf hat dayîn! Tu dikarî bidomînî.</string>
     <string name="this_can_be_disabled_later">* Ev maf dikare paşê were neçalakkirin.</string>

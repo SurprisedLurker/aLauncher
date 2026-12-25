@@ -12,11 +12,9 @@
     <string name="location_access_permission">Uprawnienia dostępu do lokalizacji</string>
     <string name="accessibility_access_permission">Uprawnienia dostępności</string>
     <string name="grant_permission">Udziel pozwolenia</string>
-    <string name="grant_usage_permission">Aby kontynuować, proszę udzielić uprawnienia dostępu do użytkowania.</string>
+    <string name="permission_optional">Opcjonalne. Możesz to pominąć i włączyć później.</string>
     <string name="reason_usage_permission">Ta aplikacja potrzebuje dostępu do danych o użytkowaniu, aby wyświetlić najczęściej używane aplikacje, śledzić czas spędzany przed ekranem i ulepszyć komfort użytkowania. Nie gromadzimy ani nie udostępniamy żadnych danych osobowych.</string>
-    <string name="grant_location_permission">Aby kontynuować, proszę udzielić pozwolenia na dostęp do lokalizacji.</string>
     <string name="reason_location_permission">Ta aplikacja potrzebuje dostępu do danych o lokalizacji, aby dostarczać dokładne informacje o pogodzie na podstawie Twojej aktualnej lokalizacji. Nie gromadzimy ani nie udostępniamy żadnych danych osobowych.</string>
-    <string name="grant_accessibility_permission">Aby kontynuować, udziel uprawnień dostępu.</string>
     <string name="reason_accessibility_permission">aLauncher potrzebuje uprawnień dostępu, aby oferować zaawansowane funkcje, takie jak blokowanie ekranu i otwieranie szybkich ustawień. Funkcje te pomagają poprawić użyteczność. Nie gromadzimy ani nie udostępniamy żadnych danych.</string>
     <string name="permission_granted">Zgoda udzielona! Możesz kontynuować.</string>
     <string name="this_can_be_disabled_later">* To uprawnienie może zostać później wyłączone.</string>

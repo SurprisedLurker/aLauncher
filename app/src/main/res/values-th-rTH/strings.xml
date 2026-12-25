@@ -12,11 +12,9 @@
     <string name="location_access_permission">การอนุญาตการเข้าถึงตำแหน่งที่ตั้ง</string>
     <string name="accessibility_access_permission">การอนุญาตการเข้าถึง</string>
     <string name="grant_permission">การอนุญาต</string>
-    <string name="grant_usage_permission">หากต้องการดำเนินการต่อ โปรดให้สิทธิ์การเข้าถึงการใช้งาน</string>
+    <string name="permission_optional">ไม่บังคับ คุณสามารถข้ามขั้นตอนนี้และเปิดใช้ภายหลังได้</string>
     <string name="reason_usage_permission">แอปนี้ต้องการการเข้าถึงการใช้งานเพื่อแสดงแอปที่คุณใช้มากที่สุด ติดตามเวลาหน้าจอ และปรับปรุงประสบการณ์ของคุณ เราไม่รวบรวมหรือแบ่งปันข้อมูลส่วนบุคคลใดๆ</string>
-    <string name="grant_location_permission">หากต้องการดำเนินการต่อ โปรดให้สิทธิ์การเข้าถึงตำแหน่ง</string>
     <string name="reason_location_permission">แอปนี้จำเป็นต้องมีการเข้าถึงตำแหน่งเพื่อให้ข้อมูลอัปเดตสภาพอากาศที่แม่นยำตามตำแหน่งปัจจุบันของคุณ เราจะไม่รวบรวมหรือแบ่งปันข้อมูลส่วนบุคคลใดๆ</string>
-    <string name="grant_accessibility_permission">หากต้องการดำเนินการต่อ โปรดให้สิทธิ์การเข้าถึง</string>
     <string name="reason_accessibility_permission">aLauncher ต้องได้รับอนุญาตการเข้าถึงเพื่อให้มีฟีเจอร์ขั้นสูง เช่น การล็อกหน้าจอและการเปิดการตั้งค่าด่วน ฟังก์ชันเหล่านี้จะช่วยปรับปรุงการใช้งาน เราไม่รวบรวมหรือแบ่งปันข้อมูลใดๆ</string>
     <string name="permission_granted">ได้รับอนุญาตแล้ว! คุณสามารถดำเนินการต่อได้</string>
     <string name="this_can_be_disabled_later">* สิทธิ์นี้อาจถูกปิดใช้งานในภายหลัง</string>

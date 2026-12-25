@@ -12,11 +12,9 @@
     <string name="location_access_permission">أذونات الوصول إلى الموقع</string>
     <string name="accessibility_access_permission">أذونات الوصول</string>
     <string name="grant_permission">يعطي الأذن</string>
-    <string name="grant_usage_permission">للمتابعة، يرجى منح إذن الوصول إلى الاستخدام.</string>
+    <string name="permission_optional">اختياري. يمكنك تخطي هذه الخطوة وتفعيله لاحقًا.</string>
     <string name="reason_usage_permission">يحتاج هذا التطبيق إلى إذن الوصول إلى بيانات الاستخدام لعرض التطبيقات الأكثر استخدامًا، وتتبع وقت استخدام الشاشة، وتحسين تجربتك. نحن لا نجمع أو نشارك أي بيانات شخصية.</string>
-    <string name="grant_location_permission">للمتابعة، يرجى منح إذن الوصول إلى الموقع.</string>
     <string name="reason_location_permission">يحتاج هذا التطبيق إلى الوصول إلى الموقع لتوفير تحديثات دقيقة للطقس بناءً على موقعك الحالي. لا نقوم بجمع أو مشاركة أي بيانات شخصية.</string>
-    <string name="grant_accessibility_permission">للمتابعة، يرجى منح إذن الوصول.</string>
     <string name="reason_accessibility_permission">يحتاج تطبيق aLauncher إلى إذن الوصول لتوفير ميزات محسّنة، مثل قفل الشاشة وفتح الإعدادات السريعة. تُسهم هذه الوظائف في تحسين تجربة المستخدم. لا نقوم بجمع أو مشاركة أي بيانات.</string>
     <string name="permission_granted">تمت الموافقة! يمكنك المتابعة.</string>
     <string name="this_can_be_disabled_later">* قد يتم تعطيل هذا الإذن لاحقًا.</string>

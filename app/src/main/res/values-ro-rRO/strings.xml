@@ -12,11 +12,9 @@
     <string name="location_access_permission">Permisiuni de acces la locație</string>
     <string name="accessibility_access_permission">Permisiuni de accesibilitate</string>
     <string name="grant_permission">Acordați permisiunea</string>
-    <string name="grant_usage_permission">Pentru a continua, vă rugăm să acordați permisiunea de Acces de Utilizare.</string>
+    <string name="permission_optional">Opțional. Puteți sări peste acest pas și activa mai târziu.</string>
     <string name="reason_usage_permission">Această aplicație necesită Acces de Utilizare pentru a afișa aplicațiile utilizate cel mai des, a urmări timpul petrecut pe ecran și a îmbunătăți experiența. Nu colectăm și nu partajăm date personale.</string>
-    <string name="grant_location_permission">Pentru a continua, acordați permisiunea Locație.</string>
     <string name="reason_location_permission">Această aplicație are nevoie de Acces la Locație pentru a oferi actualizări meteo precise în funcție de locația dvs. actuală. Nu colectăm și nu partajăm date personale.</string>
-    <string name="grant_accessibility_permission">Pentru a continua, vă rugăm să acordați permisiunea de Accesibilitate.</string>
     <string name="reason_accessibility_permission">aLauncher necesită permisiunea de Accesibilitate pentru a oferi funcții îmbunătățite, cum ar fi blocarea ecranului și deschiderea setărilor rapide. Aceste funcții ajută la îmbunătățirea utilizări. Nu colectăm și nu partajăm date.</string>
     <string name="permission_granted">Permisiune acordată! Puteți continua.</string>
     <string name="this_can_be_disabled_later">Această permisiune poate fi dezactivată ulterior.</string>

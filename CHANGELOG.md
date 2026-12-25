@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file. See [conven
 ### :sparkles: Enhancements:
 
 * Lite version without accessibility and notification access, for phones where Google Play Protect blocks aLauncher
+* Every setup step can be skipped, including permissions and setting the default launcher
 
 ## aLauncher 1.12.3.1
 

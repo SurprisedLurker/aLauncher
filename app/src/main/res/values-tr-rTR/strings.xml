@@ -12,11 +12,9 @@
     <string name="location_access_permission">Konum Erişim İzinleri</string>
     <string name="accessibility_access_permission">Erişilebilirlik İzinleri</string>
     <string name="grant_permission">İzin Ver</string>
-    <string name="grant_usage_permission">Devam etmek için lütfen Kullanım Erişimi izni verin.</string>
+    <string name="permission_optional">İsteğe bağlı. Bunu atlayıp daha sonra açabilirsiniz.</string>
     <string name="reason_usage_permission">Bu uygulama, en çok kullandığınız uygulamaları göstermek, ekran süresini takip etmek ve deneyiminizi iyileştirmek için Kullanım Erişimi gerektirir. Herhangi bir kişisel veri toplamıyor veya paylaşmıyoruz.</string>
-    <string name="grant_location_permission">Devam etmek için lütfen Konum izni verin.</string>
     <string name="reason_location_permission">Bu uygulama, bulunduğunuz konuma göre doğru hava durumu güncellemeleri sağlamak için Konum Erişimi gerektirir. Herhangi bir kişisel veri toplamıyor veya paylaşmıyoruz.</string>
-    <string name="grant_accessibility_permission">Devam etmek için lütfen Erişilebilirlik izni verin.</string>
     <string name="reason_accessibility_permission">aLauncher, ekran kilitleme ve hızlı ayarları açma gibi gelişmiş özellikler sunabilmek için Erişilebilirlik iznine ihtiyaç duyar. Bu işlevler kullanım kolaylığını artırmaya yardımcı olur. Herhangi bir veri toplamıyor veya paylaşmıyoruz.</string>
     <string name="permission_granted">İzin verildi! Devam edebilirsiniz.</string>
     <string name="this_can_be_disabled_later">* Bu izin daha sonra devre dışı bırakılabilir.</string>

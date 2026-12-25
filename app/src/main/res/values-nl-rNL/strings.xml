@@ -12,11 +12,9 @@
     <string name="location_access_permission">Toegangsrechten voor locatie</string>
     <string name="accessibility_access_permission">Toegankelijkheidsmachtigingen</string>
     <string name="grant_permission">Verleen toestemming</string>
-    <string name="grant_usage_permission">Om door te gaan, moet u toestemming voor Gebruikstoegang verlenen.</string>
+    <string name="permission_optional">Optioneel. Je kunt dit overslaan en later inschakelen.</string>
     <string name="reason_usage_permission">Deze app heeft toegang tot uw gebruiksgegevens nodig om uw meest gebruikte apps weer te geven, schermtijd bij te houden en uw ervaring te verbeteren. We verzamelen of delen geen persoonlijke gegevens.</string>
-    <string name="grant_location_permission">Om verder te gaan, moet u toestemming geven voor toegang tot de locatie.</string>
     <string name="reason_location_permission">Deze app heeft toegang tot uw locatie nodig om nauwkeurige weersupdates te kunnen geven op basis van uw huidige locatie. We verzamelen of delen geen persoonlijke gegevens.</string>
-    <string name="grant_accessibility_permission">Om door te gaan, moet u toestemming geven voor Toegankelijkheid.</string>
     <string name="reason_accessibility_permission">aLauncher heeft toestemming voor toegankelijkheid nodig om geavanceerde functies te kunnen bieden, zoals het vergrendelen van het scherm en het openen van snelle instellingen. Deze functies dragen bij aan een betere gebruiksvriendelijkheid. We verzamelen of delen geen gegevens.</string>
     <string name="permission_granted">Toestemming verleend! U kunt doorgaan.</string>
     <string name="this_can_be_disabled_later">* Deze toestemming kan later worden uitgeschakeld.</string>
