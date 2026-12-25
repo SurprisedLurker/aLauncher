@@ -34,6 +34,16 @@ To get updates automatically, use [Obtainium](https://github.com/ImranR98/Obtain
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.surprisedlurker.alauncher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FSurprisedLurker%2FmLauncher-widget-support%22%2C%22author%22%3A%22SurprisedLurker%22%2C%22name%22%3A%22aLauncher%22%7D"><img src=".github/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
 
+### If Google Play Protect blocks the install
+
+In some countries, Play Protect [blocks apps](https://developers.google.com/android/play-protect/warning-dev-guidance) downloaded outside the Play Store if they include accessibility or notification access. aLauncher includes both for optional features: some gestures, such as locking the screen, and notification dots. They stay off until you turn them on.
+
+If there is no **Install anyway** option, you can install from a computer with [adb](https://developer.android.com/tools/adb). Turn on USB debugging on your phone, connect it, and run this in the folder with the APK, using the name of the file you downloaded:
+
+```bash
+adb install -r aLauncher-1.12.3.1.apk
+```
+
 ## Using widgets
 
 | To do this | Do this |
@@ -99,7 +109,7 @@ aLauncher has no ads, analytics or tracking. It uses the internet only for weath
 | `SET_WALLPAPER` | Setting the wallpaper |
 | `VIBRATE` | Haptic feedback |
 
-The optional accessibility service is used for gestures such as locking the screen.
+The optional accessibility service is used for gestures such as locking the screen. Optional notification access is used for notification dots.
 
 </details>
 

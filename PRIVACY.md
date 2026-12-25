@@ -15,6 +15,7 @@ Searching the web, opening links and tapping the weather can open your browser o
 - **App list and usage:** used to show your apps and, if you allow usage access, your screen time.
 - **Contacts:** used only for contact search, if you allow it.
 - **Accessibility service:** used only for the actions you choose, such as locking the screen or opening quick settings.
+- **Notification access:** if you allow it, used only to count notifications for the dots on the home screen. Their content is not stored or sent anywhere.
 - **Widgets:** widgets belong to other apps. aLauncher displays them and stores only their position and size.
 - **Settings and notes:** stored in the app. If Android's own backup is turned on, your phone may include them in it.
 - **Crash logs:** the last few are saved in `Download/aLauncher/Crash Reports`. You can delete them at any time.
