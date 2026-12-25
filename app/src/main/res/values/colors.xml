@@ -75,4 +75,6 @@
     <color name="dark_gray_medium">#333333</color>
     <color name="dark_gray_dark">#1A1A1A</color>
     <color name="dark_gray_very_dark">#000000</color>
+
+    <color name="ic_launcher_background">#1F3A5F</color>
 </resources>
