@@ -15,6 +15,7 @@
 
 <h2>Key Features:</h2>
 <ul>
+    <li>Widgets: Put widgets from any app above your app list, then resize, move or hide them.</li>
     <li>Custom App Names: Rename apps to match how you think of them.</li>
     <li>Flexible Layouts: Organize apps in the way that makes sense for you.</li>
     <li>Clock & Date Customization: Place widgets wherever you want.</li>
@@ -31,5 +32,7 @@
 </ul>
 
 <p><em>aLauncher respects your privacy. These features do not collect or share personal data.</em></p>
+
+<p>aLauncher is a fork of mLauncher by CodeWorks Creative Hub.</p>
 
 <p>If you’re tired of flashy, cluttered launchers and want something straightforward, stylish, and empowering, <strong>aLauncher</strong> is your perfect home screen solution.</p>

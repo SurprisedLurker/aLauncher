@@ -1,1 +1,1 @@
-aLauncher ‧ Home Screen
+A minimal, text-based launcher with widgets above your app list

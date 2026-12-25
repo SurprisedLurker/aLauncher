@@ -1,67 +1,51 @@
-<div align='center'>
-	<h2>aLauncher - Minimal and Clutter Free Android launcher</h2>
-    <p>aLauncher is a personal fork of <a href='https://github.com/CodeWorksCreativeHub/mLauncher'>mLauncher</a> by CodeWorks Creative Hub that adds native widgets above the home screen app list and a toggle for settings vibrations. The badges, store links and donation links below belong to the original mLauncher project.</p>
-    <table align='center'>
-        Click on any image to enlarge it. To know more, explore and see for yourself.
-        <tr>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/0.png' height='200' alt=""></td>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/1.png' height='200' alt=""></td>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/2.png' height='200' alt=""></td>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/3.png' height='200' alt=""></td>
-        </tr>
-        <tr>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/4.png' height='200' alt=""></td>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/5.png' height='200' alt=""></td>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/6.png' height='200' alt=""></td>
-            <td><img src='fastlane/metadata/android/en-US/images/phoneScreenshots/7.png' height='200' alt=""></td>
-        </tr>
-    </table>
+<div align="center">
+    <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="aLauncher icon">
+    <h1>aLauncher</h1>
+    <p>A minimal, text-based Android launcher with real widgets on the home screen.</p>
     <p>
-    <a href='https://apt.izzysoft.de/fdroid/index/apk/app.mlauncher'><img src='https://codeworkscreativehub.github.io/mLauncher/IzzyOnDroid.png' width="150" alt="IzzyOnDroid"></a>
-    <a href='http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/CodeWorksCreativeHub/mLauncher'><img src='https://codeworkscreativehub.github.io/mLauncher/obtanium.png' width="150" alt="Obtanium"></a>
-	<a href='https://play.google.com/store/apps/details?id=app.mlauncher'><img src='https://codeworkscreativehub.github.io/mLauncher/google_play.png' width="150" alt="Obtanium"></a>	    
-	<a href='https://f-droid.org/packages/app.mlauncher'><img src='https://codeworkscreativehub.github.io/mLauncher/fdroid.png' width="150" alt="fDroid"></a>
+        <a href="https://github.com/SurprisedLurker/mLauncher-widget-support/releases/latest"><img src="https://img.shields.io/github/v/release/SurprisedLurker/mLauncher-widget-support?style=flat-square&label=Release" alt="Latest release"></a>
+        <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0"></a>
+        <img src="https://img.shields.io/badge/Android-9%2B-3ddc84?style=flat-square" alt="Android 9 or newer">
     </p>
-    <div align='center'>
-        <p>
-            <img src='https://img.shields.io/badge/Android-SDK_36-bd93f9?style=flat-square&logo=android&logoColor=white' alt="SDK-36">
-            <a href='https://github.com/CodeWorksCreativeHub/mLauncher/blob/main/LICENSE'><img src='https://img.shields.io/github/license/CodeWorksCreativeHub/mLauncher?color=bd93f9&style=flat-square' alt="LICENSE"></a>
-            <br>
-            <a href='https://github.com/CodeWorksCreativeHub/mLauncher/releases/latest'><img src='https://img.shields.io/github/downloads/CodeWorksCreativeHub/mLauncher/total?color=50fa7b&style=flat-square&label=Overall&logo=github' alt="releases"></a>
-            <a href='https://github.com/CodeWorksCreativeHub/mLauncher/releases/latest'><img src="https://img.shields.io/github/downloads/CodeWorksCreativeHub/mLauncher/latest/total?color=50fa7b&style=flat-square&label=Latest&logo=github" alt="GitHub Downloads (all assets, latest release)"></a>
-			<br>
-			<a href='https://play.google.com/store/apps/details?id=app.mlauncher'><img src='https://img.shields.io/endpoint?url=https%3A%2F%2Fplay.codeworkscreativehub.workers.dev%2Fplay%3Fi%3Dapp.mlauncher%26gl%3DUK%26hl%3Den%26l%3D%24name%26m%3D%24totalinstalls&color=50fa7b&style=flat-square&label=Google%20Play&logo=googleplay' alt='Google Play'></a>
-            <br>
-	    	<a href='https://apt.izzysoft.de/fdroid/index/apk/app.mlauncher'><img alt="IzzyOnDroid (including pre-releases)" src="https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/app.mlauncher&color=FFB86C&style=flat-square&label=IzzyOnDroid"></a>
-            <a href='https://github.com/CodeWorksCreativeHub/mLauncher/releases/latest'><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/CodeWorksCreativeHub/mLauncher?color=FFB86C&style=flat-square&label=Github"></a>
-	    	<br>
-			<a href='https://play.google.com/store/apps/details?id=app.mlauncher'><img src='https://img.shields.io/endpoint?url=https%3A%2F%2Fplay.codeworkscreativehub.workers.dev%2Fplay%3Fi%3Dapp.mlauncher%26gl%3DUK%26hl%3Den%26l%3D%24name%26m%3D%24version&color=FFB86C&style=flat-square&label=Google%20Play' alt='Google Play'></a>
-            <a href='https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/app.mlauncher.yml'><img alt="F-Droid (including pre-releases)" src="https://img.shields.io/f-droid/v/app.mlauncher?color=FFB86C&style=flat-square&label=F-Droid"></a>
-            <br>
-            <img src='https://img.shields.io/badge/Maintained-yes-FF5555?style=flat-square' alt="Maintained">
-        </p>
-    </div>
+    <p>
+        <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Home screen with widgets above the app list">
+        <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Resizing and moving widgets">
+        <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Choosing a widget">
+        <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="App drawer">
+    </p>
 </div>
 
-- Chat with us at [ModMyDevice](https://discord.com/invite/modmydevice) on discord.
-- The original mLauncher can be found
-  on [Play Store](https://play.google.com/store/apps/details?id=app.mlauncher), [GitHub](https://github.com/CodeWorksCreativeHub/mLauncher/releases/), [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/app.mlauncher) & [F-Droid](https://f-droid.org/packages/app.mlauncher/).
-- The latest stable version of mLauncher is available on the [main](https://github.com/CodeWorksCreativeHub/mLauncher/tree/main) branch, which can be cloned to build
-  the application independently.
-- Olauncher, which mLauncher was forked from, is also accessible on
-  the [Play Store](https://play.google.com/store/apps/details?id=app.olauncher), [F-Droid](https://f-droid.org/fr/packages/app.olauncher/) & [GitHub](https://github.com/tanujnotes/Olauncher).
+aLauncher is a fork of [mLauncher](https://github.com/CodeWorksCreativeHub/mLauncher) by CodeWorks Creative Hub, which is itself based on [Olauncher](https://github.com/tanujnotes/Olauncher). It is a separate project: please report aLauncher problems here, not to them.
 
-We try to balance customizability and minimalization well still being simple :)</h3>
+## What aLauncher adds
 
-# Forked with extra features
+- **Widgets above the app list.** Add, resize, move, configure, hide and remove widgets from any app. Without widgets, the home screen looks just like mLauncher's.
+- **No vibration in the settings** unless you turn on `Settings haptic feedback`.
+
+## Install
+
+1. Download the APK from the [latest release](https://github.com/SurprisedLurker/mLauncher-widget-support/releases/latest).
+2. Open it on your phone and allow your browser or file manager to install apps if asked.
+3. Open aLauncher and tap **Set as Default Launcher**.
+
+aLauncher needs Android 9 or newer and can be installed alongside mLauncher. To get updates automatically, add this repository's address to [Obtainium](https://github.com/ImranR98/Obtainium).
+
+## Using widgets
+
+| To do this | Do this |
+|---|---|
+| Add | Long-press the home screen, then **Features > Home Screen Widgets > Add a Widget** |
+| Move or resize | Long-press a widget and tap **Edit Widgets**. Drag the widget to move it, or the dots on its edges to resize it |
+| Configure | Long-press the widget and open its settings, if it has any |
+| Remove | Long-press the widget and tap **Remove Widget** |
+| Hide or show all | Long-press a widget and tap **Hide Widgets**. Turn **Show Widgets** back on in the settings |
+
+If there isn't enough room for both, for example in landscape, the apps are shown and the widgets are not.
+
+## Features from mLauncher
 
 <details><summary>List of features (click to expand)</summary>
 
-- Native Android widgets above the home screen app list:
-    - Add them in Settings > Features > Home Screen Widgets. Long-press a widget to edit, configure, remove or hide it.
-    - In edit mode, drag a widget to move it and drag the dots on its edges to resize it.
-    - They only take up space when there are any, and `Show Widgets` hides them without removing them.
-- Vibrations when changing settings are off by default. `Settings haptic feedback` in Settings > Features turns them on.
 - Removed clutter, like ads and links.
 - You can rename apps in the app-drawer (Renaming apps on the home screen is already supported. Just long-click on an app on the home screen and start
   typing.)
@@ -83,22 +67,53 @@ We try to balance customizability and minimalization well still being simple :)<
 - You can also position the clock independently of the home apps.
 - Change alignment of apps in app-drawer independent of homescreen.
 - Change font size of sections of the homescreen independent of each other.
-- Removed internet permission. You never know what an app developer wants to know about you.
 - Lock settings behind biometrics (toggle)
-- Added the ability to report crashing via email.
+- Optional crash reports as GitHub issues, which you review before sending.
 - Added the ability to view app usage time.
 
 </details>
 
-## Translations
+## Privacy
 
-🌍 Help translate mLauncher into your language:
+aLauncher has no ads, analytics or tracking. It uses the internet only for weather, and crash reports are sent only if you submit them yourself. See the [privacy policy](PRIVACY.md).
 
-**Crowdin:** https://crowdin.com/project/mlauncher
+<details><summary>Permissions (click to expand)</summary>
 
-We welcome contributions from translators of all experience levels. If you'd like to help make mLauncher accessible to more people around the world, please join our Crowdin project and contribute translations.
+| Permission | Used for |
+|---|---|
+| `INTERNET` | Weather from Open-Meteo |
+| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION` | Weather for where you are (optional) |
+| `QUERY_ALL_PACKAGES` | Showing your apps |
+| `PACKAGE_USAGE_STATS` | Screen time and recently used apps |
+| `READ_CONTACTS` | Contact search (optional) |
+| `BIND_APPWIDGET`, `BIND_REMOTEVIEWS` | Showing widgets. Android still asks before a widget is added |
+| `ACCESS_HIDDEN_PROFILES` | Private space on Android 15 and newer |
+| `USE_BIOMETRIC` | Locking the settings |
+| `EXPAND_STATUS_BAR` | Opening notifications and quick settings with a gesture |
+| `REQUEST_DELETE_PACKAGES` | Asking Android to uninstall an app you choose |
+| `SET_ALARM` | Opening your alarm app |
+| `SET_WALLPAPER` | Setting the wallpaper |
+| `VIBRATE` | Haptic feedback |
 
-We would like to extend our sincere gratitude to the numerous individuals who have contributed to the translation of our application into various languages. Your efforts have made it possible for users around the world to access and benefit from our product, and we are immensely appreciative of your hard work and dedication. Thank you all for your invaluable contributions!
+The optional accessibility service is used for gestures such as locking the screen.
+
+</details>
+
+## Build it yourself
+
+You need JDK 17 or newer and Android SDK 37. Any values work for the signing variables in a debug build:
+
+```bash
+KEY_STORE_PASSWORD=x KEY_ALIAS=x KEY_PASSWORD=x ./gradlew :app:assembleProdDebug
+```
+
+For a signed release build, put your keystore at `app/mLauncher.jks`, set the same variables to its real values and run `./gradlew :app:assembleProdRelease`. Never commit the keystore or its password.
+
+## Contribute
+
+Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/SurprisedLurker/mLauncher-widget-support/issues). Please open an issue before starting on a larger change.
+
+Most translations come from mLauncher's [Crowdin project](https://crowdin.com/project/mlauncher). The texts aLauncher added were machine translated, so corrections are very welcome.
 
 <details><summary>List of translations (click to expand)</summary>
 
@@ -123,58 +138,13 @@ We would like to extend our sincere gratitude to the numerous individuals who ha
 
 </details>
 
+## Credits and license
 
-## Contribute
+- [mLauncher](https://github.com/CodeWorksCreativeHub/mLauncher) by CodeWorks Creative Hub
+- [Olauncher](https://github.com/tanujnotes/Olauncher) by tanujnotes
+- [OlauncherCF](https://github.com/OlauncherCF/OlauncherCF)
+- Weather data by [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 
-- If you are unhappy with any part of the app or feel like missing something, you can open a pull request or an [**issue**](https://github.com/CodeWorksCreativeHub/mLauncher/issues/new/choose) as you like.
-    - Please go through the issues marked as `Bug report`, `Crash report` or `Feature request`.
-    - Please can we discuss before sending pull requests.
-    - Make pull requests to `main` branch.
-- Any help in translating mLauncher into other languages is greatly appreciated. If you don't know how to perform a pull request, feel free to check
-  out our dedicated [**Wiki**](https://github.com/CodeWorksCreativeHub/mLauncher/wiki).
+If you'd like to support the original developers, you can [buy them a coffee](https://www.buymeacoffee.com/CreativeCodeCat).
 
-## License
-
-**aLauncher, like mLauncher, is proudly licensed under the open source GPL3 license, granting users the freedom to use, study, modify and distribute it at will.**
-
-The Copyleft provision guarantees that these freedoms remain intact, ensuring that aLauncher will remain a fully open-source project. With access to
-the full source code, anyone can build, fork, and customize the application to their heart's content, unleashing its full potential.
-
-- aLauncher does not collect or transmit any data in any way whatsoever.
-
-## Permissions
-
-aLauncher uses the following permissions:
-
-- `android.permission.EXPAND_STATUS_BAR`
-    - Allows an application to expand or collapse the status bar.
-- `android.permission.QUERY_ALL_PACKAGES`
-    - Allows query of any normal app on the device, regardless of manifest declarations. Used to show the apps list.
-- `android.alarm.permission.SET_ALARM`
-    - Allows an application to broadcast an Intent to set an alarm for the user. Used to open the default alarm app if no other clock app is set in
-      the settings.
-- `android.permission.REQUEST_DELETE_PACKAGES`
-    - Required for issuing the request to remove packages. This does not allow the app to remove apps directly; this only gives the permission to
-      issue the request.
-- `android.permission.PACKAGE_USAGE_STATS`
-    - Allows aLauncher to see usage of other apps to list last used apps first in the app list.
-
-## Credits
-
-- [https://github.com/CodeWorksCreativeHub/mLauncher](https://github.com/CodeWorksCreativeHub/mLauncher)
-- [https://github.com/tanujnotes/Olauncher](https://github.com/tanujnotes/Olauncher)
-- [https://github.com/OlauncherCF/OlauncherCF](https://github.com/OlauncherCF/OlauncherCF)
-
-## Donation
-
-These donations go to the original mLauncher developers.
-
-We kindly request that you consider supporting the ongoing development of mLauncher by making a donation if you find it to be a useful application.
-As a free and open-source product, mLauncher depends entirely on the support and generosity of its users to maintain its continued growth and
-accessibility to all.
-Please note that while purchasing is not obligatory, even a small donation would go a long way in helping us to keep mLauncher alive and thriving.
-We appreciate your continued support, and thank you for your contribution towards the betterment of our product. 😊
-
-<div align='center'>
-<a href="https://www.buymeacoffee.com/CreativeCodeCat"><img src="https://img.buymeacoffee.com/button-api/?text=Enjoy+a+Coffee+on+Me&emoji=&slug=CreativeCodeCat&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" /></a>
-</div>
+aLauncher is free software under the [GNU General Public License v3](LICENSE).

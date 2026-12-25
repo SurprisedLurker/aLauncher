@@ -1,0 +1,6 @@
+First release of aLauncher, based on mLauncher 1.12.3.
+
+- Widgets above the home screen app list: add, resize, move, configure and hide them
+- Settings no longer vibrate unless you turn it on
+- Slow swipes are no longer mistaken for a different direction
+- Crash reports go to GitHub, and only if you submit them

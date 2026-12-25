@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## aLauncher 1.12.3.1
+
+First release of aLauncher, a fork of mLauncher 1.12.3. The entries below this one are mLauncher's history.
+
+### :sparkles: Enhancements:
+
+* Native widgets above the home screen app list
+* Haptic feedback in the settings is off unless turned on
+* New name, icon and application ID, so it can be installed alongside mLauncher
+* Crash reports open a GitHub issue form instead of an email
+
+### :bug: Bug Fixes:
+
+* Slow swipes are no longer mistaken for a different direction
+
 ## [1.12.3.0 → Unreleased](https://github.com/CodeWorksCreativeHub/mLauncher/tree/main) - In Development
 
 ### :bug: Bug Fixes:
