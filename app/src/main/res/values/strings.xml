@@ -441,6 +441,8 @@
 
     <!-- Widget Stings -->
     <string name="widgets_select_widget">Select a Widget</string>
+    <string name="widgets_search">Search Widgets</string>
+    <string name="widgets_no_match">No matching widgets</string>
     <string name="widgets_add_widget">Add a Widget</string>
     <string name="widgets_edit_widget">Edit Widgets</string>
     <string name="widgets_stop_editing_widget">Stop Editing Widgets</string>

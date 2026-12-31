@@ -15,12 +15,14 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.addCallback
+import androidx.appcompat.widget.SearchView
 import androidx.core.graphics.toColorInt
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -36,6 +38,8 @@ import com.github.codeworkscreativehub.mlauncher.data.SavedWidgetEntity
 import com.github.codeworkscreativehub.mlauncher.data.database.WidgetDao
 import com.github.codeworkscreativehub.mlauncher.data.database.WidgetDatabase
 import com.github.codeworkscreativehub.mlauncher.databinding.FragmentWidgetBinding
+import com.github.codeworkscreativehub.mlauncher.databinding.ViewWidgetSearchBinding
+import com.github.codeworkscreativehub.mlauncher.ui.homewidgets.WidgetSearch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -419,15 +423,38 @@ class WidgetFragment : Fragment() {
             setPadding(16, 16, 16, 16)
         }
         val scrollView = ScrollView(requireContext()).apply { addView(container) }
+        val search = ViewWidgetSearchBinding.inflate(layoutInflater).root
+        val noMatch = TextView(requireContext()).apply {
+            text = getLocalizedString(R.string.widgets_no_match)
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setPadding(16, 32, 16, 32)
+            isVisible = false
+        }
+        container.addView(noMatch)
+        // The search field stays in place while the list below it scrolls
+        val content = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(search)
+            addView(scrollView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        }
 
         activeGridDialog?.dismiss()
         val bottomSheetDialog = FontBottomSheetDialogLocked(requireContext())
         activeGridDialog = bottomSheetDialog
-        bottomSheetDialog.setContentView(scrollView)
+        bottomSheetDialog.setContentView(content)
         bottomSheetDialog.setTitle(getLocalizedString(R.string.widgets_select_widget))
+        // Keep the sheet above the keyboard, which stays closed until the search field is tapped
+        bottomSheetDialog.window?.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
+        )
         bottomSheetDialog.show()
 
+        // Each one shows what matches a search in its app, and returns whether anything did
+        val filters = mutableListOf<(String) -> Boolean>()
+
         grouped.forEach { group ->
+            val widgetRows = mutableListOf<Pair<String, View>>()
             val appRow = LinearLayout(requireContext()).apply {
                 orientation = LinearLayout.HORIZONTAL
                 setPadding(8, 16, 8, 16)
@@ -496,22 +523,42 @@ class WidgetFragment : Fragment() {
                 }
 
                 widgetContainer.addView(widgetRow)
+                widgetRows.add(widgetLabel.orEmpty() to widgetRow)
             }
 
 
-            appRow.setOnClickListener {
-                if (widgetContainer.isVisible) {
-                    widgetContainer.visibility = View.GONE
-                    expandIcon.text = "▼"
-                } else {
-                    widgetContainer.visibility = View.VISIBLE
-                    expandIcon.text = "▲"
-                }
+            fun setExpanded(expanded: Boolean) {
+                widgetContainer.isVisible = expanded
+                expandIcon.text = if (expanded) "▲" else "▼"
+            }
+
+            appRow.setOnClickListener { setExpanded(!widgetContainer.isVisible) }
+
+            filters.add { query ->
+                val matches = WidgetSearch.matches(query, group.appName, widgetRows) { it.first }
+                widgetRows.forEach { it.second.isVisible = it in matches }
+                appRow.isVisible = matches.isNotEmpty()
+                // Show matching widgets right away, and collapse the apps again once the search is cleared
+                setExpanded(query.isNotBlank() && matches.isNotEmpty())
+                matches.isNotEmpty()
             }
 
             container.addView(appRow)
             container.addView(widgetContainer)
         }
+
+        search.queryHint = getLocalizedString(R.string.widgets_search)
+        search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?) = false // Just closes the keyboard
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                // Stop the sheet from shrinking and moving the search field while typing
+                scrollView.minimumHeight = scrollView.height
+                noMatch.isVisible = filters.count { it(newText.orEmpty()) } == 0
+                scrollView.scrollTo(0, 0)
+                return true
+            }
+        })
     }
 
     /** Public entry point: add a widget */

@@ -15,6 +15,8 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import android.widget.ImageView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.github.codeworkscreativehub.common.AppLogger
 import com.github.codeworkscreativehub.mlauncher.R
@@ -34,20 +36,17 @@ sealed interface WidgetRow {
 
 /** The picker's list: each app followed by its widgets. Previews load when a row comes on screen. */
 class WidgetOptionsAdapter(
-    private val rows: List<WidgetRow>,
     private val textColor: Int,
     private val scope: CoroutineScope,
     private val onPicked: (AppWidgetProviderInfo) -> Unit
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+) : ListAdapter<WidgetRow, RecyclerView.ViewHolder>(SameRow) {
 
     private class AppHolder(val binding: ItemWidgetAppBinding) : RecyclerView.ViewHolder(binding.root)
     private class OptionHolder(val binding: ItemWidgetOptionBinding) : RecyclerView.ViewHolder(binding.root) {
         var previewJob: Job? = null
     }
 
-    override fun getItemCount() = rows.size
-
-    override fun getItemViewType(position: Int) = if (rows[position] is WidgetRow.App) TYPE_APP else TYPE_OPTION
+    override fun getItemViewType(position: Int) = if (getItem(position) is WidgetRow.App) TYPE_APP else TYPE_OPTION
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
@@ -62,7 +61,7 @@ class WidgetOptionsAdapter(
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (val row = rows[position]) {
+        when (val row: WidgetRow = getItem(position)) {
             is WidgetRow.App -> (holder as AppHolder).binding.apply {
                 appIcon.setImageDrawable(row.icon)
                 appName.text = row.name
@@ -133,6 +132,12 @@ class WidgetOptionsAdapter(
         val width = if (hasTarget) info.targetCellWidth else ceil((info.minWidth / density + 16) / 73).toInt()
         val height = if (hasTarget) info.targetCellHeight else ceil((info.minHeight / density + 15) / 66).toInt()
         return context.getString(R.string.home_widgets_size, width.coerceAtLeast(1), height.coerceAtLeast(1))
+    }
+
+    /** Searching only hides and shows the same row objects, so rows that stay keep their loaded preview. */
+    private object SameRow : DiffUtil.ItemCallback<WidgetRow>() {
+        override fun areItemsTheSame(oldItem: WidgetRow, newItem: WidgetRow) = oldItem === newItem
+        override fun areContentsTheSame(oldItem: WidgetRow, newItem: WidgetRow) = true
     }
 
     private companion object {

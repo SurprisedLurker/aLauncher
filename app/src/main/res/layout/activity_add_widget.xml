@@ -16,6 +16,13 @@
         android:paddingHorizontal="20dp"
         android:paddingVertical="16dp" />
 
+    <include
+        android:id="@+id/search"
+        layout="@layout/view_widget_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp" />
+
     <com.github.creativecodecat.components.views.FontAppCompatTextView
         android:id="@+id/empty"
         style="@style/TextDefaultStyle"

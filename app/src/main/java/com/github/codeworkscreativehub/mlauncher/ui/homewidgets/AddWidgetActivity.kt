@@ -8,9 +8,12 @@ import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.Bundle
 import android.os.UserHandle
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -41,6 +44,9 @@ class AddWidgetActivity : AppCompatActivity() {
     private val manager by lazy { AppWidgetManager.getInstance(this) }
     private val host by lazy { HomeWidgetHost(this) }
 
+    /** Every app with its widgets, or null until they are loaded. */
+    private var apps: List<Pair<WidgetRow.App, List<WidgetRow.Option>>>? = null
+
     /** Reserved for the widget being added. Given back unless the widget ends up saved. */
     private var pendingId = AppWidgetManager.INVALID_APPWIDGET_ID
 
@@ -61,22 +67,55 @@ class AddWidgetActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.setBackgroundColor(getHexForOpacity(prefs))
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime()
+            )
             view.updatePadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
         binding.title.text = getLocalizedString(R.string.widgets_select_widget)
         binding.title.setTextColor(prefs.appColor)
-        binding.empty.text = getLocalizedString(R.string.home_widgets_none)
         binding.empty.setTextColor(prefs.appColor)
         binding.widgetList.layoutManager = LinearLayoutManager(this)
 
+        val adapter = WidgetOptionsAdapter(prefs.appColor, lifecycleScope, ::add)
+        setUpSearch(adapter)
+
         lifecycleScope.launch {
             if (savedInstanceState == null) releaseUnusedIds()
-            val rows = withContext(Dispatchers.IO) { loadRows() }
-            binding.empty.isVisible = rows.isEmpty()
-            binding.widgetList.adapter = WidgetOptionsAdapter(rows, prefs.appColor, lifecycleScope, ::add)
+            apps = withContext(Dispatchers.IO) { loadApps() }
+            adapter.submitList(matchingRows())
+            binding.widgetList.adapter = adapter
         }
+    }
+
+    private fun setUpSearch(adapter: WidgetOptionsAdapter) {
+        val search = binding.search.root
+        search.queryHint = getLocalizedString(R.string.widgets_search)
+        search.findViewById<TextView>(androidx.appcompat.R.id.search_src_text).apply {
+            setTextColor(prefs.appColor)
+            setHintTextColor(ColorUtils.setAlphaComponent(prefs.appColor, 160))
+        }
+        search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?) = false // Just closes the keyboard
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                if (apps != null) adapter.submitList(matchingRows()) { binding.widgetList.scrollToPosition(0) }
+                return true
+            }
+        })
+    }
+
+    /** The rows for the current search. Also shows or hides the message for an empty list. */
+    private fun matchingRows(): List<WidgetRow> {
+        val query = binding.search.root.query.toString()
+        val rows = apps.orEmpty().flatMap { (app, options) ->
+            val matches = WidgetSearch.matches(query, app.name.toString(), options) { it.name }
+            if (matches.isEmpty()) emptyList() else listOf(app) + matches
+        }
+        binding.empty.text = getLocalizedString(if (apps.isNullOrEmpty()) R.string.home_widgets_none else R.string.widgets_no_match)
+        binding.empty.isVisible = rows.isEmpty()
+        return rows
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -101,7 +140,7 @@ class AddWidgetActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadRows(): List<WidgetRow> {
+    private fun loadApps(): List<Pair<WidgetRow.App, List<WidgetRow.Option>>> {
         val launcherApps = getSystemService(LauncherApps::class.java)
         // Includes the work profile, whose widgets are listed under a badged app name and icon
         return launcherApps.profiles
@@ -121,7 +160,6 @@ class AddWidgetActivity : AppCompatActivity() {
                 app to options.sortedBy { it.name.lowercase() }
             }
             .sortedBy { (app, _) -> app.name.toString().lowercase() }
-            .flatMap { (app, options) -> listOf(app) + options }
     }
 
     private fun providersFor(profile: UserHandle): List<AppWidgetProviderInfo> = try {
