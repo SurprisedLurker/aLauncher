@@ -1,0 +1,7 @@
+{
+  "autoCompactWindow": 200000,
+  "permissions": {
+    "ask": ["Bash(git push *)", "Bash(git tag *)"],
+    "deny": ["Read(./local.properties)", "Read(./**/*.jks)"]
+  }
+}
