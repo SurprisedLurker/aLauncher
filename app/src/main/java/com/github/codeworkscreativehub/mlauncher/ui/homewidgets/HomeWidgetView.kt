@@ -19,7 +19,7 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
     /** More than one is a stack. */
     var widgets = emptyList<HomeWidget>()
         private set
-    private val pager = WidgetPager(context, accentColor, isStack = true)
+    private val pager = WidgetPager(context, isStack = true)
 
     /** The widget that is showing. */
     val current get() = widgets[pager.current]

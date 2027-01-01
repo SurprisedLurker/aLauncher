@@ -13,9 +13,9 @@ import kotlin.math.abs
  * can use are passed to [gestureTarget], so the launcher's gestures also work on top of widgets.
  */
 @SuppressLint("ViewConstructor")
-class HomeWidgetsScrollView(context: Context, dotColor: Int) : ScrollView(context) {
+class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
 
-    val content = WidgetPager(context, dotColor, isStack = false)
+    val content = WidgetPager(context, isStack = false)
     val pages get() = content.pages.filterIsInstance<HomeWidgetsLayout>()
     val widgets get() = pages.flatMap { it.widgets }
 
@@ -45,7 +45,6 @@ class HomeWidgetsScrollView(context: Context, dotColor: Int) : ScrollView(contex
         /** Touch started next to a widget: both the launcher and scrolling follow it until it's clear which it is. */
         BESIDE_WIDGET,
         SCROLL,
-        PAGES,
         LAUNCHER
     }
 
@@ -106,14 +105,6 @@ class HomeWidgetsScrollView(context: Context, dotColor: Int) : ScrollView(contex
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
         if (editing) {
-            if (mode == Mode.NONE && ev.actionMasked == MotionEvent.ACTION_MOVE) {
-                swipeOf(ev)?.let { mode = if (turnsPage(it)) Mode.PAGES else Mode.SCROLL }
-                if (mode == Mode.PAGES) {
-                    cancelled(ev) { super.onTouchEvent(it) }
-                    content.startDrag(ev)
-                }
-            }
-            if (mode == Mode.PAGES) return content.onTouchEvent(ev)
             if (ev.actionMasked == MotionEvent.ACTION_UP && swipeOf(ev) == null) onEmptyTap()
             return super.onTouchEvent(ev)
         }
@@ -122,28 +113,15 @@ class HomeWidgetsScrollView(context: Context, dotColor: Int) : ScrollView(contex
 
         if (mode == Mode.BESIDE_WIDGET && ev.actionMasked == MotionEvent.ACTION_MOVE) {
             swipeOf(ev)?.let { swipe ->
-                mode = when {
-                    turnsPage(swipe) -> Mode.PAGES
-                    canScrollHere(swipe) -> Mode.SCROLL
-                    else -> Mode.LAUNCHER
-                }
-                cancelled(ev) {
-                    if (mode != Mode.LAUNCHER) sendToLauncher(it)
-                    if (mode != Mode.SCROLL) super.onTouchEvent(it)
-                }
-                if (mode == Mode.PAGES) content.startDrag(ev)
+                mode = if (canScrollHere(swipe)) Mode.SCROLL else Mode.LAUNCHER
+                val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+                if (mode == Mode.SCROLL) sendToLauncher(cancel) else super.onTouchEvent(cancel)
+                cancel.recycle()
             }
         }
-        if (mode == Mode.PAGES) return content.onTouchEvent(ev)
         if (mode == Mode.BESIDE_WIDGET || mode == Mode.LAUNCHER) sendToLauncher(ev)
         if (mode != Mode.LAUNCHER) super.onTouchEvent(ev)
         return true
-    }
-
-    private inline fun cancelled(ev: MotionEvent, send: (MotionEvent) -> Unit) {
-        val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
-        send(cancel)
-        cancel.recycle()
     }
 
     private fun sendToLauncher(ev: MotionEvent) {
@@ -163,11 +141,9 @@ class HomeWidgetsScrollView(context: Context, dotColor: Int) : ScrollView(contex
         return Swipe(horizontal, if ((if (horizontal) dx else dy) < 0) 1 else -1)
     }
 
-    private fun turnsPage(swipe: Swipe) = swipe.horizontal && content.canScrollHorizontally(swipe.direction)
-
     private fun canScrollHere(swipe: Swipe) = !swipe.horizontal && canScrollVertically(swipe.direction)
 
-    /** Whether a widget, a stack or the pages can use the swipe. */
+    /** Whether a widget or a stack can use the swipe. */
     private fun contentScrolls(swipe: Swipe): Boolean {
         val start = down ?: return false
         return content.scrollsAt(start.x + scrollX, start.y + scrollY, swipe.horizontal, swipe.direction)

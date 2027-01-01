@@ -209,6 +209,8 @@
     <string name="take_a_screenshot">Take a Screenshot</string>
     <string name="previous_page">Go to Previous Page</string>
     <string name="next_page">Go to Next Page</string>
+    <string name="previous_widget_page">Go to Previous Widget Page</string>
+    <string name="next_widget_page">Go to Next Widget Page</string>
 
     <!-- Strings used for notes settings -->
     <string name="notes_settings_title">Notes</string>
@@ -471,6 +473,7 @@
     <string name="home_widgets_page_add">Add a Page</string>
     <string name="home_widgets_page_move">Move to Page %1$d</string>
     <string name="home_widgets_page_move_new">Move to a New Page</string>
+    <string name="home_widgets_page_gesture_hint">To change widget pages, set a gesture to “Go to Next Widget Page” in Settings › Gestures.</string>
     <string name="home_widgets_on_page">%1$s (page %2$d)</string>
     <string name="home_widgets_hide">Hide Widgets</string>
     <string name="home_widgets_hidden">Widgets hidden. Turn them back on in Settings › Features.</string>

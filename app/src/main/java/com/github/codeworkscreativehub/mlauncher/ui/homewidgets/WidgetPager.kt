@@ -19,11 +19,11 @@ import androidx.core.view.isVisible
 import kotlin.math.abs
 
 /**
- * Shows one of several views at a time and swipes sideways between them. Used for the widget pages and, inside
- * them, for stacks. Every view stays alive, so widgets keep their state and updates while out of sight.
+ * Shows one of several views at a time. Used for the widget pages, which a launcher gesture turns, and inside
+ * them for stacks, which are swiped through. Every view stays alive, so widgets keep their state and updates while out of sight.
  */
 @SuppressLint("ViewConstructor")
-class WidgetPager(context: Context, private val dotColor: Int, private val isStack: Boolean) : ViewGroup(context) {
+class WidgetPager(context: Context, private val isStack: Boolean) : ViewGroup(context) {
 
     /** In display order, which can differ from the order of the children. */
     var pages = emptyList<View>()
@@ -31,9 +31,6 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
     var current = 0
         private set
     var onPageChanged: () -> Unit = {}
-
-    /** Space below the pages for their dots. The dots of a stack lie on top of the widget instead. */
-    val dotsHeight get() = if (!isStack && pages.size > 1) (DOTS_HEIGHT_DP * density).toInt() else 0
 
     /** Bottom of the visible part, where the dots go. */
     var visibleBottom = Int.MAX_VALUE
@@ -51,8 +48,8 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
     private var slide: ValueAnimator? = null
     private var fade: ValueAnimator? = null
 
-    /** The dots of a stack show only during a swipe and shortly after. */
-    private var dotsAlpha = if (isStack) 0f else 1f
+    /** The dots show only while another page comes on screen and shortly after. */
+    private var dotsAlpha = 0f
     private val fadeDots = Runnable {
         fade = ValueAnimator.ofFloat(1f, 0f).apply {
             duration = 300
@@ -100,11 +97,19 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
             start()
         }
         showDots()
-        if (isStack) postDelayed(fadeDots, 1200)
+        postDelayed(fadeDots, 1200)
         if (changed) onPageChanged()
     }
 
-    override fun canScrollHorizontally(direction: Int) = current + (if (direction < 0) -1 else 1) in pages.indices
+    /** Goes to the next (1) or previous (-1) page, and around at the ends so that one gesture reaches every page. */
+    fun turn(direction: Int) {
+        if (pages.size > 1) goTo((current + direction).mod(pages.size))
+    }
+
+    private fun hasPage(direction: Int) = current + (if (direction < 0) -1 else 1) in pages.indices
+
+    /** Only a stack takes swipes. Over pages they stay launcher gestures. */
+    override fun canScrollHorizontally(direction: Int) = isStack && hasPage(direction)
 
     // ---- Layout ----
 
@@ -114,8 +119,8 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
         val childWidth = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY)
         val childHeight = if (fixed) heightMeasureSpec else MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         pages.forEach { it.measure(childWidth, childHeight) }
-        // As tall as the tallest page, so the app list below doesn't jump while swiping
-        val height = if (fixed) MeasureSpec.getSize(heightMeasureSpec) else (pages.maxOfOrNull { it.measuredHeight } ?: 0) + dotsHeight
+        // As tall as the tallest page, so the app list below doesn't jump when the page changes
+        val height = if (fixed) MeasureSpec.getSize(heightMeasureSpec) else pages.maxOfOrNull { it.measuredHeight } ?: 0
         setMeasuredDimension(width, height)
     }
 
@@ -150,7 +155,6 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
             // A stack follows the finger also where its widget has nothing to tap.
-            // Next to widgets, HomeWidgetsScrollView decides who gets the touch.
             MotionEvent.ACTION_DOWN -> return isStack && pages.size > 1
 
             MotionEvent.ACTION_MOVE -> {
@@ -177,11 +181,11 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
         val dx = ev.x - downX
         if (abs(dx) <= touchSlop || abs(dx) <= abs(ev.y - downY)) return
         val direction = if (dx < 0) 1 else -1
-        // A stack or a widget that scrolls sideways goes first; at its end the swipe turns the page
+        // A widget that scrolls sideways goes first
         if (canScrollHorizontally(direction) && !childScrollsAt(downX, downY, true, direction)) startDrag(ev)
     }
 
-    fun startDrag(ev: MotionEvent) {
+    private fun startDrag(ev: MotionEvent) {
         slide?.cancel()
         dragging = true
         dragX = ev.x
@@ -216,7 +220,7 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
     private fun hideDots() {
         removeCallbacks(fadeDots)
         fade?.cancel()
-        if (isStack) dotsAlpha = 0f
+        dotsAlpha = 0f
         invalidate()
     }
 
@@ -228,16 +232,13 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
         val half = DOTS_HEIGHT_DP * density / 2
         val y = minOf(height, visibleBottom) - half
         val first = scrollX + width / 2f - step * (pages.size - 1) / 2
-        // On top of a widget the dots need a background to stand out
-        val onWidget = isStack || visibleBottom < height
-        if (onWidget) {
-            dotPaint.color = Color.argb((110 * dotsAlpha).toInt(), 0, 0, 0)
-            val pad = 7 * density
-            canvas.drawRoundRect(first - pad, y - pad, first + step * (pages.size - 1) + pad, y + pad, pad, pad, dotPaint)
-        }
+        // The dots lie on top of widgets and need a background to stand out
+        dotPaint.color = Color.argb((110 * dotsAlpha).toInt(), 0, 0, 0)
+        val pad = 7 * density
+        canvas.drawRoundRect(first - pad, y - pad, first + step * (pages.size - 1) + pad, y + pad, pad, pad, dotPaint)
         pages.indices.forEach {
             val strength = if (it == current) 255 else 100
-            dotPaint.color = ColorUtils.setAlphaComponent(if (onWidget) Color.WHITE else dotColor, (strength * dotsAlpha).toInt())
+            dotPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (strength * dotsAlpha).toInt())
             canvas.drawCircle(first + it * step, y, radius, dotPaint)
         }
     }
@@ -247,8 +248,8 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
         info.isScrollable = pages.size > 1
-        if (canScrollHorizontally(1)) info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
-        if (canScrollHorizontally(-1)) info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+        if (hasPage(1)) info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+        if (hasPage(-1)) info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
     }
 
     override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {
@@ -257,7 +258,7 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
             AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD -> -1
             else -> return super.performAccessibilityAction(action, arguments)
         }
-        if (!canScrollHorizontally(direction)) return false
+        if (!hasPage(direction)) return false
         goTo(current + direction)
         return true
     }

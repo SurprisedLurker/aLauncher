@@ -93,6 +93,11 @@ class HomeWidgetsController(private val fragment: Fragment) {
         scroller?.pages?.forEach { it.align = align }
     }
 
+    /** Goes to the next (1) or previous (-1) widget page. */
+    fun turnPage(direction: Int) {
+        scroller?.takeIf { it.isVisible }?.content?.turn(direction)
+    }
+
     fun stopEditing() {
         backCallback.isEnabled = false
         scroller?.editing = false
@@ -136,7 +141,7 @@ class HomeWidgetsController(private val fragment: Fragment) {
             tearDown()
             return
         }
-        val scroller = scroller ?: HomeWidgetsScrollView(context, prefs.appColor).also {
+        val scroller = scroller ?: HomeWidgetsScrollView(context).also {
             it.onEmptyTap = ::stopEditing
             scroller = it
             addToHome(it)
@@ -167,6 +172,9 @@ class HomeWidgetsController(private val fragment: Fragment) {
         val frontPage = groups.indexOfFirst { page -> page.any { stack -> stack.any { it.appWidgetId == front } } }
         scroller.content.setPages(pages, frontPage.takeIf { it >= 0 })
         scroller.editing = scroller.editing // For pages that are new
+        if (front != null && pages.size > maxOf(1, currentPages.size) && !prefs.hasWidgetPageGesture) {
+            context.showLongToast(getLocalizedString(R.string.home_widgets_page_gesture_hint))
+        }
         host.startListening()
     }
 
@@ -304,7 +312,7 @@ class HomeWidgetsController(private val fragment: Fragment) {
         }
         tellIfNoRoom = false
 
-        scroller.pages.forEach { it.maxWidgetHeight = maxHeight - scroller.content.dotsHeight }
+        scroller.pages.forEach { it.maxWidgetHeight = maxHeight }
         val appsTop = top + minOf(scroller.content.height, maxHeight) + gap
         if (scrollerParams.topMargin == top && scroller.maxHeight == maxHeight &&
             appsParams.topMargin == appsTop && apps.paddingTop == 0
