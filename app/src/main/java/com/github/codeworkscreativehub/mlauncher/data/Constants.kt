@@ -44,6 +44,9 @@ object Constants {
     const val MIN_TEXT_PADDING = 0
     const val MAX_TEXT_PADDING = 50
 
+    const val MIN_YEAR_PERCENT_DECIMALS = 0
+    const val MAX_YEAR_PERCENT_DECIMALS = 2
+
     const val MIN_RECENT_COUNTER = 1
     const val MAX_RECENT_COUNTER = 35
 

@@ -218,6 +218,8 @@ class SettingsFragment : BaseFragment() {
 
         var toggledShowDate by remember { mutableStateOf(prefs.showDate) }
         var toggledShowDayOfYear by remember { mutableStateOf(prefs.showDayOfYear) }
+        var toggledShowYearPercent by remember { mutableStateOf(prefs.showYearPercent) }
+        var selectedYearPercentDecimals by remember { mutableIntStateOf(prefs.yearPercentDecimals) }
         var toggledShowClock by remember { mutableStateOf(prefs.showClock) }
         var toggledShowClockFormat by remember { mutableStateOf(prefs.showClockFormat) }
         var toggledShowAlarm by remember { mutableStateOf(prefs.showAlarm) }
@@ -1110,6 +1112,38 @@ class SettingsFragment : BaseFragment() {
                             viewModel.setShowDayOfYear(prefs.showDayOfYear)
                         }
                     )
+
+                    SettingsSwitch(
+                        text = getLocalizedString(R.string.show_year_percent),
+                        fontSize = titleFontSize,
+                        defaultState = toggledShowYearPercent,
+                        onCheckedChange = {
+                            toggledShowYearPercent = !prefs.showYearPercent
+                            prefs.showYearPercent = toggledShowYearPercent
+                            viewModel.setShowYearPercent(prefs.showYearPercent)
+                        }
+                    )
+
+                    if (toggledShowYearPercent) {
+                        SettingsSelect(
+                            title = getLocalizedString(R.string.year_percent_decimals),
+                            option = selectedYearPercentDecimals.toString(),
+                            fontSize = titleFontSize,
+                            onClick = {
+                                dialogBuilder.showSliderBottomSheet(
+                                    context = requireContext(),
+                                    title = getLocalizedString(R.string.year_percent_decimals),
+                                    minValue = Constants.MIN_YEAR_PERCENT_DECIMALS,
+                                    maxValue = Constants.MAX_YEAR_PERCENT_DECIMALS,
+                                    currentValue = prefs.yearPercentDecimals,
+                                    onValueSelected = { newDecimals ->
+                                        selectedYearPercentDecimals = newDecimals.toInt()
+                                        prefs.yearPercentDecimals = newDecimals.toInt()
+                                    }
+                                )
+                            }
+                        )
+                    }
 
                     SettingsSwitch(
                         text = getLocalizedString(R.string.show_clock),

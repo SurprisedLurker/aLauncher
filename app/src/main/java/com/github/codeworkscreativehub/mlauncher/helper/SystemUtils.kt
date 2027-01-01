@@ -61,6 +61,8 @@ import com.github.codeworkscreativehub.mlauncher.ui.widgets.home.HomeAppsWidgetP
 import com.github.codeworkscreativehub.mlauncher.ui.widgets.wordoftheday.WordOfTheDayWidget
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.xmlpull.v1.XmlPullParser
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -492,6 +494,18 @@ private fun isSleepModeAlarmByTime(hour: Int, minute: Int, prefs: Prefs): Boolea
     }
 
     return false
+}
+
+/**
+ * How much of the year has passed, counting [today]. Rounded to [decimals] places, but only the last day
+ * shows 100: without that, December 30 would too when there are no decimals.
+ */
+internal fun yearPercent(today: Calendar, decimals: Int): String {
+    val day = today.get(Calendar.DAY_OF_YEAR)
+    val days = today.getActualMaximum(Calendar.DAY_OF_YEAR)
+    val rounded = BigDecimal(day * 100).divide(BigDecimal(days), decimals, RoundingMode.HALF_UP)
+    val belowFull = BigDecimal(100) - BigDecimal.ONE.movePointLeft(decimals)
+    return (if (day < days) rounded.min(belowFull) else rounded).toPlainString()
 }
 
 fun wordOfTheDay(prefs: Prefs): String {
