@@ -85,6 +85,7 @@ import com.github.codeworkscreativehub.mlauncher.helper.utils.AppReloader
 import com.github.codeworkscreativehub.mlauncher.helper.utils.BiometricHelper
 import com.github.codeworkscreativehub.mlauncher.helper.utils.PrivateSpaceManager
 import com.github.codeworkscreativehub.mlauncher.helper.wordOfTheDay
+import com.github.codeworkscreativehub.mlauncher.helper.yearPercent
 import com.github.codeworkscreativehub.mlauncher.listener.GestureAdapter
 import com.github.codeworkscreativehub.mlauncher.listener.NotificationDotManager
 import com.github.codeworkscreativehub.mlauncher.services.ActionService
@@ -336,11 +337,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
             val basePattern = DateFormat.getBestDateTimePattern(locale, "EEEddMMM")
 
-            val finalPattern = if (prefs.showDayOfYear) {
-                "$basePattern   ${getDayOfYearText()}"
-            } else {
-                basePattern
-            }
+            val yearParts = listOfNotNull(
+                if (prefs.showDayOfYear) getDayOfYearText() else null,
+                if (prefs.showYearPercent) "[${yearPercent(Calendar.getInstance())}%]" else null
+            )
+            val finalPattern = if (yearParts.isEmpty()) basePattern else "$basePattern   ${yearParts.joinToString(" ")}"
 
             date.format12Hour = finalPattern
             date.format24Hour = finalPattern
@@ -534,6 +535,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 binding.date.isVisible = it
             }
             showDayOfYear.observe(viewLifecycleOwner) {
+                updateTimeAndInfo()
+            }
+            showYearPercent.observe(viewLifecycleOwner) {
                 updateTimeAndInfo()
             }
             showClock.observe(viewLifecycleOwner) {

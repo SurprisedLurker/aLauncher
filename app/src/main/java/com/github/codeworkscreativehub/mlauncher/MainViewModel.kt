@@ -92,6 +92,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val showDate = MutableLiveData(prefs.showDate)
     val showDayOfYear = MutableLiveData(prefs.showDayOfYear)
+    val showYearPercent = MutableLiveData(prefs.showYearPercent)
     val showClock = MutableLiveData(prefs.showClock)
     val showAlarm = MutableLiveData(prefs.showAlarm)
     val showAlarmDate = MutableLiveData(prefs.showAlarmDate)
@@ -246,6 +247,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setShowDayOfYear(visibility: Boolean) {
         showDayOfYear.value = visibility
+    }
+
+    fun setShowYearPercent(visibility: Boolean) {
+        showYearPercent.value = visibility
     }
 
     fun setShowClock(visibility: Boolean) {

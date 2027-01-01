@@ -218,6 +218,7 @@ class SettingsFragment : BaseFragment() {
 
         var toggledShowDate by remember { mutableStateOf(prefs.showDate) }
         var toggledShowDayOfYear by remember { mutableStateOf(prefs.showDayOfYear) }
+        var toggledShowYearPercent by remember { mutableStateOf(prefs.showYearPercent) }
         var toggledShowClock by remember { mutableStateOf(prefs.showClock) }
         var toggledShowClockFormat by remember { mutableStateOf(prefs.showClockFormat) }
         var toggledShowAlarm by remember { mutableStateOf(prefs.showAlarm) }
@@ -1108,6 +1109,17 @@ class SettingsFragment : BaseFragment() {
                             toggledShowDayOfYear = !prefs.showDayOfYear
                             prefs.showDayOfYear = toggledShowDayOfYear
                             viewModel.setShowDayOfYear(prefs.showDayOfYear)
+                        }
+                    )
+
+                    SettingsSwitch(
+                        text = getLocalizedString(R.string.show_year_percent),
+                        fontSize = titleFontSize,
+                        defaultState = toggledShowYearPercent,
+                        onCheckedChange = {
+                            toggledShowYearPercent = !prefs.showYearPercent
+                            prefs.showYearPercent = toggledShowYearPercent
+                            viewModel.setShowYearPercent(prefs.showYearPercent)
                         }
                     )
 

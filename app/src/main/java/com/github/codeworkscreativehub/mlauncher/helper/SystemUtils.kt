@@ -471,6 +471,10 @@ private fun isSleepModeAlarmByTime(hour: Int, minute: Int, prefs: Prefs): Boolea
     return false
 }
 
+/** How much of the year has passed, from 0 on the first day to 99 on the last. Today counts once it is over. */
+internal fun yearPercent(today: Calendar): Int =
+    (today.get(Calendar.DAY_OF_YEAR) - 1) * 100 / today.getActualMaximum(Calendar.DAY_OF_YEAR)
+
 fun wordOfTheDay(prefs: Prefs): String {
     val dailyWordsArray = loadWordList(prefs)
     val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
