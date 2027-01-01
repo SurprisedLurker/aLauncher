@@ -7,8 +7,11 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "home_widgets")
 data class HomeWidgetEntity(
     @PrimaryKey val appWidgetId: Int,
+    // Shared by the widgets of a stack
     val position: Int,
     // Width in layout columns and height in dp. 0 means "not sized yet, use the provider's default".
     val columns: Int,
-    val heightDp: Int
+    val heightDp: Int,
+    val page: Int = 0,
+    val stackIndex: Int = 0
 )

@@ -3,6 +3,7 @@ package com.github.codeworkscreativehub.mlauncher.ui.homewidgets
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
+import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.os.Build
@@ -223,7 +224,9 @@ class AddWidgetActivity : AppCompatActivity() {
     }
 
     private fun finishAdding() {
-        HomeWidgetStore.add(this, pendingId)
+        val placement = intent.getStringExtra(EXTRA_PLACEMENT)?.let(WidgetPlacement::valueOf) ?: WidgetPlacement.SAME_PAGE
+        val anchorId = intent.getIntExtra(EXTRA_ANCHOR_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+        HomeWidgetStore.add(this, pendingId, placement, anchorId)
         pendingId = AppWidgetManager.INVALID_APPWIDGET_ID
         prefs.homeWidgetsVisible = true
         finish()
@@ -240,9 +243,17 @@ class AddWidgetActivity : AppCompatActivity() {
         pendingId = AppWidgetManager.INVALID_APPWIDGET_ID
     }
 
-    private companion object {
-        const val TAG = "AddWidgetActivity"
-        const val KEY_PENDING_ID = "pendingId"
-        const val REQUEST_CONFIGURE = 4200
+    companion object {
+        private const val TAG = "AddWidgetActivity"
+        private const val KEY_PENDING_ID = "pendingId"
+        private const val REQUEST_CONFIGURE = 4200
+        private const val EXTRA_PLACEMENT = "placement"
+        private const val EXTRA_ANCHOR_ID = "anchorId"
+
+        /** Adds the widget relative to [anchorId]. Started without this, it goes to the first page. */
+        fun intent(context: Context, placement: WidgetPlacement, anchorId: Int): Intent =
+            Intent(context, AddWidgetActivity::class.java)
+                .putExtra(EXTRA_PLACEMENT, placement.name)
+                .putExtra(EXTRA_ANCHOR_ID, anchorId)
     }
 }

@@ -3,7 +3,6 @@ package com.github.codeworkscreativehub.mlauncher.ui.homewidgets
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
-import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -11,6 +10,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.ViewTreeObserver
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.children
 import androidx.core.view.isVisible
@@ -90,12 +90,12 @@ class HomeWidgetsController(private val fragment: Fragment) {
             Constants.Gravity.Center -> WidgetArrangement.Align.CENTER
             Constants.Gravity.Right -> WidgetArrangement.Align.RIGHT
         }
-        scroller?.content?.align = align
+        scroller?.pages?.forEach { it.align = align }
     }
 
     fun stopEditing() {
         backCallback.isEnabled = false
-        scroller?.content?.editing = false
+        scroller?.editing = false
     }
 
     // ---- Showing the saved widgets ----
@@ -117,71 +117,97 @@ class HomeWidgetsController(private val fragment: Fragment) {
                 return@launch
             }
             // The order on screen may be newer than the saved one while the user is arranging
-            if (scroller?.content?.editing != true) show(saved)
+            if (scroller?.editing != true) show(saved)
         }
     }
 
-    private fun show(saved: List<HomeWidgetEntity>) {
+    /** [reveal] is a widget to bring to the front after the user moved it. Newly added ones are revealed anyway. */
+    private fun show(saved: List<HomeWidgetEntity>, reveal: Int? = null) {
         if (saved.isEmpty()) {
             tearDown()
             return
         }
         val host = host ?: HomeWidgetHost(context, onWidgetsChanged = ::sync).also { host = it }
-        val current = scroller?.content?.widgets.orEmpty().associateBy { it.appWidgetId }
         val knownIds = host.knownIds()
-        val views = saved.mapNotNull { widget ->
-            if (knownIds != null && widget.appWidgetId !in knownIds) {
-                // The system deleted this widget, for example because its app was uninstalled
-                HomeWidgetStore.remove(context, widget.appWidgetId)
-                null
-            } else {
-                viewFor(widget, host, current[widget.appWidgetId])
-            }
-        }
-        if (views.isEmpty()) {
+        val (known, gone) = saved.partition { knownIds == null || it.appWidgetId in knownIds }
+        // The system deleted these widgets, for example because their app was uninstalled
+        gone.forEach { HomeWidgetStore.remove(context, it.appWidgetId) }
+        if (known.isEmpty()) {
             tearDown()
             return
         }
-        val scroller = scroller ?: createScroller().also {
+        val scroller = scroller ?: HomeWidgetsScrollView(context, prefs.appColor).also {
+            it.onEmptyTap = ::stopEditing
             scroller = it
             addToHome(it)
         }
-        if (saved.any { it.columns == 0 && it.appWidgetId !in current }) tellIfNoRoom = true
-        scroller.content.setWidgets(views)
+
+        val currentSpots = scroller.widgets.flatMap { spot -> spot.widgets.map { it.appWidgetId to spot } }.toMap()
+        val currentWidgets = scroller.widgets.flatMap { it.widgets }.associateBy { it.appWidgetId }
+        val added = known.lastOrNull { it.columns == 0 && it.appWidgetId !in currentWidgets }?.appWidgetId
+        if (added != null) tellIfNoRoom = true
+        val front = reveal ?: added
+
+        val groups = WidgetPages.group(known)
+        val usedSpots = mutableSetOf<HomeWidgetView>()
+        val spots = groups.map { page ->
+            page.map { stack ->
+                val spot = stack.firstNotNullOfOrNull { widget -> currentSpots[widget.appWidgetId]?.takeIf { it !in usedSpots } }
+                    ?: createSpot()
+                usedSpots += spot
+                val widgets = stack.map { widgetFor(it.appWidgetId, host, currentWidgets[it.appWidgetId]) }
+                spot.setWidgets(stack, widgets, stack.indexOfFirst { it.appWidgetId == front }.takeIf { it >= 0 })
+                spot
+            }
+        }
+        val currentPages = scroller.pages
+        val pages = spots.mapIndexed { index, page ->
+            (currentPages.getOrNull(index) ?: createPage()).apply { setWidgets(page) }
+        }
+        val frontPage = groups.indexOfFirst { page -> page.any { stack -> stack.any { it.appWidgetId == front } } }
+        scroller.content.setPages(pages, frontPage.takeIf { it >= 0 })
+        scroller.editing = scroller.editing // For pages that are new
         host.startListening()
     }
 
-    private fun viewFor(widget: HomeWidgetEntity, host: HomeWidgetHost, current: HomeWidgetView?): HomeWidgetView {
-        val info = manager.getAppWidgetInfo(widget.appWidgetId)
+    private fun widgetFor(id: Int, host: HomeWidgetHost, current: HomeWidget?): HomeWidget {
+        val info = manager.getAppWidgetInfo(id)
         if (current != null && (current.info == null) == (info == null)) {
             current.info = info
             return current
         }
         val hostView = info?.let {
             try {
-                host.createView(context, widget.appWidgetId, it)
+                host.createView(context, id, it)
             } catch (e: Exception) {
-                AppLogger.e(TAG, "Could not create widget ${widget.appWidgetId}", e)
+                AppLogger.e(TAG, "Could not create widget $id", e)
                 null
             }
         }
-        return HomeWidgetView(context, widget.appWidgetId, info, hostView, prefs.appColor).apply {
-            columns = widget.columns
-            heightPx = (widget.heightDp * density).toInt()
-            onLongPress = { if (!prefs.homeLocked) showMenu(this) }
-        }
+        return HomeWidget(context, id, info, hostView, prefs.appColor)
     }
 
-    private fun createScroller(): HomeWidgetsScrollView {
-        val content = HomeWidgetsLayout(context)
-        content.align = align
-        content.onChanged = { save(content) }
-        content.onWidgetTapped = ::showMenu
-        return HomeWidgetsScrollView(context, content).apply { onEmptyTap = ::stopEditing }
+    private fun createSpot() = HomeWidgetView(context, prefs.appColor).apply {
+        onLongPress = { if (!prefs.homeLocked) showMenu(this) }
     }
 
-    private fun save(content: HomeWidgetsLayout) =
-        HomeWidgetStore.save(context, content.widgets.mapIndexed { index, widget -> widget.toEntity(index) })
+    private fun createPage() = HomeWidgetsLayout(context).also {
+        it.align = align
+        it.onChanged = ::save
+        it.onWidgetTapped = ::showMenu
+    }
+
+    /** The widgets as they are on screen, which can be newer than what is saved. */
+    private fun onScreen() =
+        WidgetPages.flatten(scroller?.pages.orEmpty().map { page -> page.widgets.map { it.toEntities() } })
+
+    private fun save() = HomeWidgetStore.save(context, onScreen())
+
+    private fun rearrange(reveal: Int? = null, change: (List<HomeWidgetEntity>) -> List<HomeWidgetEntity>) {
+        val widgets = change(onScreen())
+        HomeWidgetStore.save(context, widgets)
+        show(widgets, reveal)
+    }
 
     private fun tearDown() {
         stopEditing()
@@ -278,13 +304,13 @@ class HomeWidgetsController(private val fragment: Fragment) {
         }
         tellIfNoRoom = false
 
+        scroller.pages.forEach { it.maxWidgetHeight = maxHeight - scroller.content.dotsHeight }
         val appsTop = top + minOf(scroller.content.height, maxHeight) + gap
         if (scrollerParams.topMargin == top && scroller.maxHeight == maxHeight &&
             appsParams.topMargin == appsTop && apps.paddingTop == 0
         ) return false
 
         scroller.maxHeight = maxHeight
-        scroller.content.maxWidgetHeight = maxHeight
         scroller.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = top }
         apps.updatePadding(top = 0)
         apps.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = appsTop }
@@ -303,20 +329,96 @@ class HomeWidgetsController(private val fragment: Fragment) {
 
     // ---- Menu ----
 
-    private fun showMenu(widget: HomeWidgetView) {
-        val content = scroller?.content ?: return
-        val index = content.widgets.indexOf(widget)
-        if (index == -1) return
+    private fun showMenu(spot: HomeWidgetView) {
+        val scroller = scroller ?: return
+        val page = scroller.pages.find { spot in it.widgets } ?: return
+        val index = page.widgets.indexOf(spot)
+        val widget = spot.current
 
+        showItems {
+            if (scroller.editing) item(R.string.widgets_stop_editing_widget) { stopEditing() }
+            else item(R.string.widgets_edit_widget) { startEditing() }
+            if (index > 0) item(R.string.home_widgets_move_up) { page.move(spot, -1) }
+            if (index < page.widgets.lastIndex) item(R.string.home_widgets_move_down) { page.move(spot, 1) }
+            if (widget.info?.canReconfigure() == true) {
+                item(R.string.widgets_settings) {
+                    if (host?.startConfigure(fragment.requireActivity(), widget.appWidgetId, REQUEST_RECONFIGURE) != true) {
+                        context.showLongToast(getLocalizedString(R.string.home_widgets_unavailable))
+                    }
+                }
+            }
+            item(R.string.widgets_add_widget) { addWidget(WidgetPlacement.SAME_PAGE, widget) }
+            item(R.string.home_widgets_stack) { showStackMenu(spot, widget) }
+            item(R.string.home_widgets_pages) { showPagesMenu(page, widget) }
+            item(R.string.home_widgets_hide) {
+                prefs.homeWidgetsVisible = false
+                tearDown()
+                context.showLongToast(getLocalizedString(R.string.home_widgets_hidden))
+            }
+            item(R.string.widgets_remove) { remove(widget) }
+        }
+    }
+
+    private fun showStackMenu(spot: HomeWidgetView, widget: HomeWidget) = showItems {
+        val id = widget.appWidgetId
+        val isStack = spot.widgets.size > 1
+        item(if (isStack) R.string.home_widgets_stack_add else R.string.home_widgets_stack_create) {
+            addWidget(WidgetPlacement.SAME_STACK, widget)
+        }
+        if ((scroller?.widgets?.size ?: 0) > 1) item(R.string.home_widgets_stack_onto) { showStackTargets(spot, widget) }
+        if (isStack) {
+            val index = spot.widgets.indexOf(widget)
+            if (index > 0) item(R.string.home_widgets_stack_earlier) {
+                rearrange(id) { WidgetPages.moveInStack(it, id, -1) }
+            }
+            if (index < spot.widgets.lastIndex) item(R.string.home_widgets_stack_later) {
+                rearrange(id) { WidgetPages.moveInStack(it, id, 1) }
+            }
+            item(R.string.home_widgets_stack_take_out) { rearrange(id) { WidgetPages.unstack(it, id) } }
+        }
+    }
+
+    private fun showStackTargets(spot: HomeWidgetView, widget: HomeWidget) = showItems {
+        val pages = scroller?.pages.orEmpty()
+        pages.forEachIndexed { pageIndex, page ->
+            page.widgets.filter { it !== spot }.forEach { target ->
+                val name = target.widgets.joinToString { it.label }
+                val targetId = target.current.appWidgetId
+                item(if (pages.size > 1) getLocalizedString(R.string.home_widgets_on_page, name, pageIndex + 1) else name) {
+                    rearrange(widget.appWidgetId) { WidgetPages.stackOnto(it, widget.appWidgetId, targetId) }
+                }
+            }
+        }
+    }
+
+    private fun showPagesMenu(page: HomeWidgetsLayout, widget: HomeWidget) = showItems {
+        val id = widget.appWidgetId
+        val pages = scroller?.pages.orEmpty()
+        item(R.string.home_widgets_page_add) { addWidget(WidgetPlacement.NEW_PAGE, widget) }
+        pages.forEachIndexed { index, other ->
+            if (other !== page) item(getLocalizedString(R.string.home_widgets_page_move, index + 1)) {
+                rearrange(id) { WidgetPages.moveToPage(it, id, index) }
+            }
+        }
+        if (page.widgets.size > 1) item(R.string.home_widgets_page_move_new) {
+            rearrange(id) { WidgetPages.moveToPage(it, id, pages.size) }
+        }
+    }
+
+    private class MenuItems(val add: (String, () -> Unit) -> Unit) {
+        fun item(title: String, action: () -> Unit) = add(title, action)
+        fun item(title: Int, action: () -> Unit) = add(getLocalizedString(title), action)
+    }
+
+    private fun showItems(build: MenuItems.() -> Unit) {
         val dialog = FontBottomSheetDialogLocked(context)
         val items = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(32, 32, 32, 32)
         }
-
-        fun item(title: Int, action: () -> Unit) {
+        MenuItems { title, action ->
             items.addView(FontAppCompatTextView(context).apply {
-                text = getLocalizedString(title)
+                text = title
                 textSize = 16f
                 setPadding(16, 32, 16, 32)
                 setOnClickListener {
@@ -324,44 +426,25 @@ class HomeWidgetsController(private val fragment: Fragment) {
                     action()
                 }
             })
-        }
-
-        if (content.editing) item(R.string.widgets_stop_editing_widget) { stopEditing() }
-        else item(R.string.widgets_edit_widget) { startEditing() }
-        if (index > 0) item(R.string.home_widgets_move_up) { content.move(widget, -1) }
-        if (index < content.widgets.lastIndex) item(R.string.home_widgets_move_down) { content.move(widget, 1) }
-        if (widget.info?.canReconfigure() == true) {
-            item(R.string.widgets_settings) {
-                if (host?.startConfigure(fragment.requireActivity(), widget.appWidgetId, REQUEST_RECONFIGURE) != true) {
-                    context.showLongToast(getLocalizedString(R.string.home_widgets_unavailable))
-                }
-            }
-        }
-        item(R.string.widgets_add_widget) { context.startActivity(Intent(context, AddWidgetActivity::class.java)) }
-        item(R.string.home_widgets_hide) {
-            prefs.homeWidgetsVisible = false
-            tearDown()
-            context.showLongToast(getLocalizedString(R.string.home_widgets_hidden))
-        }
-        item(R.string.widgets_remove) { remove(widget) }
-
-        dialog.setContentView(items)
+        }.build()
+        dialog.setContentView(ScrollView(context).apply { addView(items) })
         dialog.show()
         menu = dialog
     }
 
+    private fun addWidget(placement: WidgetPlacement, anchor: HomeWidget) =
+        context.startActivity(AddWidgetActivity.intent(context, placement, anchor.appWidgetId))
+
     private fun startEditing() {
-        scroller?.content?.editing = true
+        scroller?.editing = true
         backCallback.isEnabled = true
         context.showLongToast(getLocalizedString(R.string.home_widgets_edit_hint))
     }
 
-    private fun remove(widget: HomeWidgetView) {
-        val content = scroller?.content ?: return
+    private fun remove(widget: HomeWidget) {
         host?.deleteAppWidgetId(widget.appWidgetId)
+        rearrange { widgets -> widgets.filter { it.appWidgetId != widget.appWidgetId } }
         HomeWidgetStore.remove(context, widget.appWidgetId)
-        val rest = content.widgets - widget
-        if (rest.isEmpty()) tearDown() else content.setWidgets(rest)
     }
 
     private fun AppWidgetProviderInfo.canReconfigure() = configure != null &&

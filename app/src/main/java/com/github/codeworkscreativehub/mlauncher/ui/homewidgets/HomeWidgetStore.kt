@@ -27,9 +27,9 @@ object HomeWidgetStore {
         return withContext(dispatcher) { dao(appContext).getAll() }
     }
 
-    /** Adds a widget at the end. Its size is filled in the first time it is laid out. */
-    fun add(context: Context, appWidgetId: Int) = write(context) { dao ->
-        dao.insertAll(listOf(HomeWidgetEntity(appWidgetId, dao.nextPosition(), 0, 0)))
+    /** Its size is filled in the first time it is laid out. */
+    fun add(context: Context, appWidgetId: Int, placement: WidgetPlacement, anchorId: Int?) = write(context) { dao ->
+        dao.insertAll(WidgetPages.add(dao.getAll(), appWidgetId, placement, anchorId))
     }
 
     fun save(context: Context, widgets: List<HomeWidgetEntity>) = write(context) { it.insertAll(widgets) }

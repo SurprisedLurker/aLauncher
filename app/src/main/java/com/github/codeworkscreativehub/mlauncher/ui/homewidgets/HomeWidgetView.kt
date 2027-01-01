@@ -1,46 +1,42 @@
 package com.github.codeworkscreativehub.mlauncher.ui.homewidgets
 
 import android.annotation.SuppressLint
-import android.appwidget.AppWidgetHostView
-import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.os.Build
-import android.os.Bundle
-import android.util.SizeF
-import android.view.Gravity
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
-import android.widget.TextView
-import com.github.codeworkscreativehub.common.AppLogger
-import com.github.codeworkscreativehub.common.getLocalizedString
-import com.github.codeworkscreativehub.mlauncher.R
 import com.github.codeworkscreativehub.mlauncher.data.HomeWidgetEntity
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** One widget on the home screen: its host view, its size, the long press, and the outline while editing. */
+/** One spot on the home screen, holding a widget or a stack of them: its size, the long press, and the edit outline. */
 @SuppressLint("ViewConstructor")
-class HomeWidgetView(
-    context: Context,
-    val appWidgetId: Int,
-    /** Null while the widget's app is unavailable; a placeholder keeps its spot and saved size. */
-    var info: AppWidgetProviderInfo?,
-    private val hostView: AppWidgetHostView?,
-    private val accentColor: Int
-) : FrameLayout(context) {
+class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayout(context) {
+
+    /** More than one is a stack. */
+    var widgets = emptyList<HomeWidget>()
+        private set
+    private val pager = WidgetPager(context, accentColor, isStack = true)
+
+    /** The widget that is showing. */
+    val current get() = widgets[pager.current]
 
     var columns = 0
     var heightPx = 0
+
+    /** Widgets that were just added here; the spot has yet to be made large enough for them. */
+    private var unsized = emptySet<Int>()
+    val needsSize get() = unsized.isNotEmpty() || columns <= 0 || heightPx <= 0
 
     var onLongPress: (() -> Unit)? = null
 
     var editing = false
         set(value) {
             field = value
+            pager.keepDots = value
             invalidate()
         }
 
@@ -69,17 +65,8 @@ class HomeWidgetView(
     private val handlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accentColor }
 
     init {
-        if (hostView != null) {
-            addView(hostView, LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        } else {
-            addView(TextView(context).apply {
-                text = getLocalizedString(R.string.home_widgets_unavailable)
-                gravity = Gravity.CENTER
-                setTextColor(accentColor)
-            }, LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        }
-        contentDescription = info?.loadLabel(context.packageManager)
-            ?: getLocalizedString(R.string.home_widgets_unavailable)
+        addView(pager, LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        pager.onPageChanged = { contentDescription = widgets.getOrNull(pager.current)?.label }
 
         // Long clicks from accessibility services arrive here too. No vibration: the home screen has none.
         isHapticFeedbackEnabled = false
@@ -89,87 +76,68 @@ class HomeWidgetView(
         }
     }
 
+    /** Shows the widgets saved for this spot. [show] is the one to bring to the front. */
+    fun setWidgets(saved: List<HomeWidgetEntity>, newWidgets: List<HomeWidget>, show: Int?) {
+        unsized = saved.filter { it.columns <= 0 || it.heightDp <= 0 }.map { it.appWidgetId }.toSet()
+        val sized = saved.filter { it.appWidgetId !in unsized }
+        columns = sized.maxOfOrNull { it.columns } ?: 0
+        val heightDp = sized.maxOfOrNull { it.heightDp } ?: 0
+        // Keep the exact height when it is the same in dp, so it doesn't creep with rounding
+        if (heightDp != toDp(heightPx)) heightPx = (heightDp * density).toInt()
+        widgets = newWidgets
+        pager.setPages(newWidgets.map { it.view }, show)
+        requestLayout()
+        post { reportSize() }
+    }
+
     // ---- Size ----
 
-    val canResizeWidth get() = resizes(AppWidgetProviderInfo.RESIZE_HORIZONTAL)
-    val canResizeHeight get() = resizes(AppWidgetProviderInfo.RESIZE_VERTICAL)
+    val canResizeWidth get() = widgets.any { it.canResizeWidth }
+    val canResizeHeight get() = widgets.any { it.canResizeHeight }
 
-    private fun resizes(direction: Int) = ((info?.resizeMode ?: 0) and direction) != 0
+    // A stack can't get too small for any of its widgets
 
     fun columnLimits(layoutWidth: Int, gap: Int): IntRange {
-        val info = info
-        if (info == null || !canResizeWidth) return columns..columns
-        val min = smallest(info.minResizeWidth, info.minWidth) + paddingX
-        val minColumns = WidgetArrangement.columnsFor(min, layoutWidth, gap)
-        val maxColumns = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.maxResizeWidth > 0) {
-            WidgetArrangement.columnsWithin(info.maxResizeWidth + paddingX, layoutWidth, gap)
-        } else {
-            WidgetArrangement.COLUMNS
-        }
-        return minColumns..maxColumns.coerceAtLeast(minColumns)
+        if (!canResizeWidth) return columns..columns
+        val min = widgets.maxOf { it.minColumns(layoutWidth, gap) }
+        return min..widgets.minOf { it.maxColumns(layoutWidth, gap) }.coerceAtLeast(min)
     }
 
     fun heightLimits(available: Int): IntRange {
-        val info = info
-        if (info == null || !canResizeHeight) return heightPx..heightPx
-        val min = (smallest(info.minResizeHeight, info.minHeight) + paddingY).coerceAtLeast((MIN_HEIGHT_DP * density).toInt())
-        val max = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.maxResizeHeight > 0) {
-            (info.maxResizeHeight + paddingY).coerceAtMost(available)
-        } else {
-            available
-        }
-        return min..max.coerceAtLeast(min)
+        if (!canResizeHeight) return heightPx..heightPx
+        val min = widgets.maxOf { it.minHeight() }
+        return min..widgets.minOf { it.maxHeight(available) }.coerceAtLeast(min)
     }
 
-    /** Sizes a new widget the way its provider asks for. */
-    fun applyDefaultSize(layoutWidth: Int, gap: Int) {
-        var width = layoutWidth
-        var height = (MIN_HEIGHT_DP * density).toInt()
-        val info = info
-        if (info != null) {
-            width = info.minWidth
-            height = maxOf(height, info.minHeight)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.targetCellWidth > 0 && info.targetCellHeight > 0) {
-                // Android's formulas for the size of n launcher cells
-                width = maxOf(width, ((73 * info.targetCellWidth - 16) * density).toInt())
-                height = maxOf(height, ((66 * info.targetCellHeight - 15) * density).toInt())
-            }
-            width += paddingX
-            height += paddingY
+    /** Gives a new spot its first widget's default size, and makes a stack large enough for a widget added to it. */
+    fun applySize(layoutWidth: Int, gap: Int) {
+        if (columns <= 0 || heightPx <= 0) {
+            val (defaultColumns, defaultHeight) = widgets.first().defaultSize(layoutWidth, gap)
+            columns = defaultColumns
+            heightPx = defaultHeight
         }
-        columns = WidgetArrangement.columnsFor(width, layoutWidth, gap)
-        heightPx = height
+        if (widgets.size > 1) {
+            columns = maxOf(columns, widgets.maxOf { it.minColumns(layoutWidth, gap) })
+            heightPx = maxOf(heightPx, widgets.maxOf { it.minHeight() })
+        }
+        unsized = emptySet()
     }
 
-    fun toEntity(position: Int) =
-        HomeWidgetEntity(appWidgetId, position, columns, (heightPx / density).roundToInt())
+    /** What to save. The page and position are filled in by [WidgetPages.flatten]. */
+    fun toEntities() = widgets.map {
+        val isSized = it.appWidgetId !in unsized
+        HomeWidgetEntity(it.appWidgetId, 0, if (isSized) columns else 0, if (isSized) toDp(heightPx) else 0)
+    }
 
-    // A resize minimum of 0, or one above the normal minimum, means "not set"
-    private fun smallest(resizeMin: Int, min: Int) = if (resizeMin in 1..min) resizeMin else min
-
-    private val paddingX get() = hostView?.let { it.paddingLeft + it.paddingRight } ?: 0
-    private val paddingY get() = hostView?.let { it.paddingTop + it.paddingBottom } ?: 0
+    private fun toDp(px: Int) = (px / density).roundToInt()
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (!resizing) post { reportSize() }
     }
 
-    /** Tells the provider the current size. The host view skips the call when nothing changed. */
     private fun reportSize() {
-        if (hostView == null || width == 0 || height == 0 || resizing) return
-        val widthDp = width / density
-        val heightDp = height / density
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                hostView.updateAppWidgetSize(Bundle(), listOf(SizeF(widthDp, heightDp)))
-            } else {
-                @Suppress("DEPRECATION")
-                hostView.updateAppWidgetSize(null, widthDp.toInt(), heightDp.toInt(), widthDp.toInt(), heightDp.toInt())
-            }
-        } catch (e: Exception) {
-            AppLogger.e(TAG, "Could not report size of widget $appWidgetId", e)
-        }
+        if (!resizing) widgets.forEach { it.reportSize(width, height) }
     }
 
     // ---- Long press, without getting in the way of the widget's own buttons and lists ----
@@ -204,7 +172,7 @@ class HomeWidgetView(
     }
 
     override fun requestDisallowInterceptTouchEvent(disallowIntercept: Boolean) {
-        // A list inside the widget started scrolling
+        // A list inside the widget started scrolling, or the stack is being swiped
         if (disallowIntercept) removeCallbacks(longPressRunnable)
         super.requestDisallowInterceptTouchEvent(disallowIntercept)
     }
@@ -227,8 +195,6 @@ class HomeWidgetView(
     }
 
     companion object {
-        private const val TAG = "HomeWidgetView"
-        private const val MIN_HEIGHT_DP = 40
         private const val HANDLE_RADIUS_DP = 6f
     }
 }

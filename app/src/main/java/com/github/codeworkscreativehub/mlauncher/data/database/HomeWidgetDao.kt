@@ -10,14 +10,11 @@ import com.github.codeworkscreativehub.mlauncher.data.HomeWidgetEntity
 @Dao
 interface HomeWidgetDao {
 
-    @Query("SELECT * FROM home_widgets ORDER BY position, appWidgetId")
+    @Query("SELECT * FROM home_widgets ORDER BY page, position, stackIndex, appWidgetId")
     fun getAll(): List<HomeWidgetEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(widgets: List<HomeWidgetEntity>)
-
-    @Query("SELECT COALESCE(MAX(position), -1) + 1 FROM home_widgets")
-    fun nextPosition(): Int
 
     @Query("DELETE FROM home_widgets WHERE appWidgetId = :id")
     fun deleteById(id: Int)

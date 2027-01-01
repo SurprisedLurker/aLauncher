@@ -5,17 +5,25 @@ import android.content.Context
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
-import android.view.ViewGroup
 import android.widget.ScrollView
-import androidx.core.view.isVisible
 import kotlin.math.abs
 
 /**
- * Holds the widgets and scrolls them only when they don't fit. Swipes that neither the widget nor this view
+ * Holds the pages of widgets and scrolls them only when they don't fit. Swipes that neither the widget nor this view
  * can use are passed to [gestureTarget], so the launcher's gestures also work on top of widgets.
  */
 @SuppressLint("ViewConstructor")
-class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : ScrollView(context) {
+class HomeWidgetsScrollView(context: Context, dotColor: Int) : ScrollView(context) {
+
+    val content = WidgetPager(context, dotColor, isStack = false)
+    val pages get() = content.pages.filterIsInstance<HomeWidgetsLayout>()
+    val widgets get() = pages.flatMap { it.widgets }
+
+    var editing = false
+        set(value) {
+            field = value
+            pages.forEach { it.editing = value }
+        }
 
     var maxHeight = Int.MAX_VALUE
         set(value) {
@@ -37,6 +45,7 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
         /** Touch started next to a widget: both the launcher and scrolling follow it until it's clear which it is. */
         BESIDE_WIDGET,
         SCROLL,
+        PAGES,
         LAUNCHER
     }
 
@@ -49,6 +58,7 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
         overScrollMode = OVER_SCROLL_NEVER
         isFocusable = false
         addView(content, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        content.onPageChanged = { smoothScrollTo(0, 0) }
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -57,6 +67,16 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
             else -> minOf(maxHeight, MeasureSpec.getSize(heightMeasureSpec))
         }
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(limit.coerceAtMost(MAX_MEASURE), MeasureSpec.AT_MOST))
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        super.onLayout(changed, l, t, r, b)
+        content.visibleBottom = scrollY + height
+    }
+
+    override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
+        super.onScrollChanged(l, t, oldl, oldt)
+        content.visibleBottom = t + height
     }
 
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
@@ -69,8 +89,8 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
 
             MotionEvent.ACTION_MOVE -> {
                 val swipe = swipeOf(ev)
-                if (swipe != null && !content.editing) {
-                    if (widgetScrolls(swipe)) return false
+                if (swipe != null && !editing) {
+                    if (contentScrolls(swipe)) return false
                     if (!canScrollHere(swipe)) {
                         mode = Mode.LAUNCHER
                         down?.let(::sendToLauncher)
@@ -85,7 +105,15 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
-        if (content.editing) {
+        if (editing) {
+            if (mode == Mode.NONE && ev.actionMasked == MotionEvent.ACTION_MOVE) {
+                swipeOf(ev)?.let { mode = if (turnsPage(it)) Mode.PAGES else Mode.SCROLL }
+                if (mode == Mode.PAGES) {
+                    cancelled(ev) { super.onTouchEvent(it) }
+                    content.startDrag(ev)
+                }
+            }
+            if (mode == Mode.PAGES) return content.onTouchEvent(ev)
             if (ev.actionMasked == MotionEvent.ACTION_UP && swipeOf(ev) == null) onEmptyTap()
             return super.onTouchEvent(ev)
         }
@@ -94,15 +122,28 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
 
         if (mode == Mode.BESIDE_WIDGET && ev.actionMasked == MotionEvent.ACTION_MOVE) {
             swipeOf(ev)?.let { swipe ->
-                mode = if (canScrollHere(swipe)) Mode.SCROLL else Mode.LAUNCHER
-                val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
-                if (mode == Mode.SCROLL) sendToLauncher(cancel) else super.onTouchEvent(cancel)
-                cancel.recycle()
+                mode = when {
+                    turnsPage(swipe) -> Mode.PAGES
+                    canScrollHere(swipe) -> Mode.SCROLL
+                    else -> Mode.LAUNCHER
+                }
+                cancelled(ev) {
+                    if (mode != Mode.LAUNCHER) sendToLauncher(it)
+                    if (mode != Mode.SCROLL) super.onTouchEvent(it)
+                }
+                if (mode == Mode.PAGES) content.startDrag(ev)
             }
         }
+        if (mode == Mode.PAGES) return content.onTouchEvent(ev)
         if (mode == Mode.BESIDE_WIDGET || mode == Mode.LAUNCHER) sendToLauncher(ev)
         if (mode != Mode.LAUNCHER) super.onTouchEvent(ev)
         return true
+    }
+
+    private inline fun cancelled(ev: MotionEvent, send: (MotionEvent) -> Unit) {
+        val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+        send(cancel)
+        cancel.recycle()
     }
 
     private fun sendToLauncher(ev: MotionEvent) {
@@ -122,23 +163,14 @@ class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : 
         return Swipe(horizontal, if ((if (horizontal) dx else dy) < 0) 1 else -1)
     }
 
+    private fun turnsPage(swipe: Swipe) = swipe.horizontal && content.canScrollHorizontally(swipe.direction)
+
     private fun canScrollHere(swipe: Swipe) = !swipe.horizontal && canScrollVertically(swipe.direction)
 
-    private fun widgetScrolls(swipe: Swipe): Boolean {
+    /** Whether a widget, a stack or the pages can use the swipe. */
+    private fun contentScrolls(swipe: Swipe): Boolean {
         val start = down ?: return false
-        return scrollsAt(content, start.x + scrollX, start.y + scrollY, swipe)
-    }
-
-    private fun scrollsAt(view: View, x: Float, y: Float, swipe: Swipe): Boolean {
-        val scrolls = if (swipe.horizontal) view.canScrollHorizontally(swipe.direction) else view.canScrollVertically(swipe.direction)
-        if (scrolls) return true
-        if (view !is ViewGroup) return false
-        return (0 until view.childCount).map(view::getChildAt).any {
-            val childX = x + view.scrollX - it.left
-            val childY = y + view.scrollY - it.top
-            it.isVisible && childX >= 0 && childX < it.width && childY >= 0 && childY < it.height &&
-                    scrollsAt(it, childX, childY, swipe)
-        }
+        return content.scrollsAt(start.x + scrollX, start.y + scrollY, swipe.horizontal, swipe.direction)
     }
 
     private companion object {
