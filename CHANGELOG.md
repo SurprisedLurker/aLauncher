@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## aLauncher 1.12.3.3
+
+### :sparkles: Enhancements:
+
+* Widget stacks: put several home screen widgets in one spot and swipe sideways to switch between them
+* Search for a widget by name when adding one
+
 ## aLauncher 1.12.3.2
 
 ### :sparkles: Enhancements:

@@ -1,0 +1,2 @@
+- Widget stacks: put several widgets in one spot and swipe sideways to switch between them. Long-press a widget and choose Widget Stack to start one.
+- Search for a widget by name when adding one.
