@@ -972,7 +972,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
             privateLayout.apply {
                 // Set visibility based on both private space setup and hide logo preference
-                isVisible = PrivateSpaceManager(requireContext()).isPrivateSpaceSetUp() && prefs.showPrivateSpaces
+                isVisible = prefs.showPrivateSpaces && PrivateSpaceManager(requireContext()).isPrivateSpaceSetUp()
 
                 // Initial icon
                 fun updatePrivateFabIcon() {
@@ -982,7 +982,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     privateFab.setImageResource(iconRes)
                 }
 
-                updatePrivateFabIcon() // set initial icon
+                if (isVisible) updatePrivateFabIcon() // set initial icon
 
                 privateFab.setOnClickListener {
                     // Toggle lock

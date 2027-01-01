@@ -1066,6 +1066,7 @@ fun getSystemIcons(
     }
 }
 
+// Called whenever a screen opens, so these return early when the widget is not in use
 fun updateAllWidgets(context: Context) {
     updateHomeWidget(context)
     updateWordWidget(context)
@@ -1076,6 +1077,7 @@ fun updateHomeWidget(context: Context) {
     val appWidgetManager = AppWidgetManager.getInstance(context)
     val componentName = ComponentName(context, HomeAppsWidgetProvider::class.java)
     val appWidgetIds = appWidgetManager.getAppWidgetIds(componentName)
+    if (appWidgetIds.isEmpty()) return
 
     val intent = Intent(context, HomeAppsWidgetProvider::class.java).apply {
         action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
@@ -1088,6 +1090,7 @@ fun updateWordWidget(context: Context) {
     val appWidgetManager = AppWidgetManager.getInstance(context)
     val componentName = ComponentName(context, WordOfTheDayWidget::class.java)
     val appWidgetIds = appWidgetManager.getAppWidgetIds(componentName)
+    if (appWidgetIds.isEmpty()) return
 
     val intent = Intent(context, WordOfTheDayWidget::class.java).apply {
         action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
@@ -1103,6 +1106,7 @@ fun updateFabWidget(context: Context) {
         HomeAppsWidgetProvider::class.java
     ) // Replace with your FAB widget class
     val appWidgetIds = appWidgetManager.getAppWidgetIds(componentName)
+    if (appWidgetIds.isEmpty()) return
 
     val intent = Intent(context, HomeAppsWidgetProvider::class.java).apply {
         action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
