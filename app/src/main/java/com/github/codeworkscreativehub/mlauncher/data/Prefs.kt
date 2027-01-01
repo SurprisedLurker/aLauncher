@@ -397,6 +397,10 @@ class Prefs(val context: Context) {
         get() = getSetting(SHOW_YEAR_PERCENT, false)
         set(value) = prefsNormal.edit { putBoolean(SHOW_YEAR_PERCENT, value) }
 
+    var yearPercentDecimals: Int
+        get() = getSetting(YEAR_PERCENT_DECIMALS, 1)
+        set(value) = prefsNormal.edit { putInt(YEAR_PERCENT_DECIMALS, value) }
+
     var showClock: Boolean
         get() = getSetting(SHOW_CLOCK, true)
         set(value) = prefsNormal.edit { putBoolean(SHOW_CLOCK, value) }

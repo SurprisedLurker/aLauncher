@@ -339,7 +339,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
             val yearParts = listOfNotNull(
                 if (prefs.showDayOfYear) getDayOfYearText() else null,
-                if (prefs.showYearPercent) "[${yearPercent(Calendar.getInstance())}%]" else null
+                if (prefs.showYearPercent) "[${yearPercent(Calendar.getInstance(), prefs.yearPercentDecimals)}%]" else null
             )
             val finalPattern = if (yearParts.isEmpty()) basePattern else "$basePattern   ${yearParts.joinToString(" ")}"
 
