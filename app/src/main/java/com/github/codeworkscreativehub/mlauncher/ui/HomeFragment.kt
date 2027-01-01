@@ -787,8 +787,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             Action.TakeScreenShot -> initActionService(requireContext())?.takeScreenShot()
             Action.PreviousPage -> navigateToPreviousPage()
             Action.NextPage -> navigateToNextPage()
-            Action.PreviousWidgetPage -> homeWidgets.turnPage(-1)
-            Action.NextWidgetPage -> homeWidgets.turnPage(1)
             Action.RestartApp -> AppReloader.restartApp(requireContext())
             Action.ShowWidgetPage -> showWidgetPage()
             Action.OpenApp -> {

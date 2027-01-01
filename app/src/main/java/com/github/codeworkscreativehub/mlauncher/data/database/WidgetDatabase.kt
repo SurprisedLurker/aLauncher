@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.github.codeworkscreativehub.mlauncher.data.HomeWidgetEntity
 import com.github.codeworkscreativehub.mlauncher.data.SavedWidgetEntity
 
-@Database(entities = [SavedWidgetEntity::class, HomeWidgetEntity::class], version = 4)
+@Database(entities = [SavedWidgetEntity::class, HomeWidgetEntity::class], version = 5)
 abstract class WidgetDatabase : RoomDatabase() {
     abstract fun widgetDao(): WidgetDao
     abstract fun homeWidgetDao(): HomeWidgetDao
@@ -36,11 +36,28 @@ abstract class WidgetDatabase : RoomDatabase() {
             }
         }
 
-        // Adds pages and stacks; existing widgets stay unstacked on the first page
+        // Adds stacks; existing widgets stay unstacked. The page column was only used in test builds.
         private val MIGRATION_3_4 = object : Migration(3, 4) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE home_widgets ADD COLUMN page INTEGER NOT NULL DEFAULT 0")
                 db.execSQL("ALTER TABLE home_widgets ADD COLUMN stackIndex INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        // Drops the pages again. Positions already count across pages, so widgets of later pages follow the first page's.
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE home_widgets RENAME TO home_widgets_old")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `home_widgets` (`appWidgetId` INTEGER NOT NULL, " +
+                            "`position` INTEGER NOT NULL, `columns` INTEGER NOT NULL, `heightDp` INTEGER NOT NULL, " +
+                            "`stackIndex` INTEGER NOT NULL, PRIMARY KEY(`appWidgetId`))"
+                )
+                db.execSQL(
+                    "INSERT INTO home_widgets (appWidgetId, position, columns, heightDp, stackIndex) " +
+                            "SELECT appWidgetId, position, columns, heightDp, stackIndex FROM home_widgets_old"
+                )
+                db.execSQL("DROP TABLE home_widgets_old")
             }
         }
 
@@ -50,7 +67,7 @@ abstract class WidgetDatabase : RoomDatabase() {
                     context.applicationContext,
                     WidgetDatabase::class.java,
                     "widget_database"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build()
                 INSTANCE = instance
                 instance
             }

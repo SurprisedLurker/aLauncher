@@ -63,11 +63,7 @@ class HomeWidgetsLayout(context: Context) : ViewGroup(context) {
         if (widgets == newWidgets) return
         finishTouch()
         widgets.filter { it !in newWidgets }.forEach { removeView(it) }
-        newWidgets.filter { it.parent !== this }.forEach {
-            // It may come from another page
-            (it.parent as? ViewGroup)?.removeView(it)
-            addView(it)
-        }
+        newWidgets.filter { it.parent !== this }.forEach { addView(it) }
         widgets.clear()
         widgets.addAll(newWidgets)
         widgets.forEach { it.editing = editing }
@@ -87,7 +83,7 @@ class HomeWidgetsLayout(context: Context) : ViewGroup(context) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
         var sizedNew = false
         widgets.forEach {
-            if (width > 0 && (it.needsSize)) {
+            if (width > 0 && it.needsSize) {
                 it.applySize(width, gap)
                 sizedNew = true
             }
@@ -200,7 +196,7 @@ class HomeWidgetsLayout(context: Context) : ViewGroup(context) {
 
     /** Lets a widget be dragged past the visible part when the widgets overflow. */
     private fun scrollWhenNearEdge() {
-        val scroller = parent?.parent as? View ?: return // The pager is in between
+        val scroller = parent as? View ?: return
         val edge = (EDGE_SCROLL_DP * density).toInt()
         val visibleY = fingerY - scroller.scrollY
         val step = (6 * density).toInt()

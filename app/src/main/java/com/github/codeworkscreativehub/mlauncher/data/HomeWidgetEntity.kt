@@ -12,6 +12,5 @@ data class HomeWidgetEntity(
     // Width in layout columns and height in dp. 0 means "not sized yet, use the provider's default".
     val columns: Int,
     val heightDp: Int,
-    val page: Int = 0,
     val stackIndex: Int = 0
 )

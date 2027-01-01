@@ -585,14 +585,6 @@ class Prefs(val context: Context) {
         }
         set(value) = prefsNormal.edit { putString(CLICK_DATE_ACTION, value.name) }
 
-    /** Whether the user has set up a way to change the widget page. */
-    val hasWidgetPageGesture: Boolean
-        get() = listOf(
-            shortSwipeUpAction, shortSwipeDownAction, shortSwipeLeftAction, shortSwipeRightAction,
-            longSwipeUpAction, longSwipeDownAction, longSwipeLeftAction, longSwipeRightAction,
-            clickClockAction, clickAppUsageAction, clickFloatingAction, clickDateAction, doubleTapAction
-        ).any { it == Constants.Action.PreviousWidgetPage || it == Constants.Action.NextWidgetPage }
-
     var doubleTapAction: Constants.Action
         get() {
             return getEnumSetting(DOUBLE_TAP_ACTION, Constants.Action.LockScreen)

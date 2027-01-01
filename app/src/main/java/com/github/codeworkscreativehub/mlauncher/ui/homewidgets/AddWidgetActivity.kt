@@ -224,9 +224,7 @@ class AddWidgetActivity : AppCompatActivity() {
     }
 
     private fun finishAdding() {
-        val placement = intent.getStringExtra(EXTRA_PLACEMENT)?.let(WidgetPlacement::valueOf) ?: WidgetPlacement.SAME_PAGE
-        val anchorId = intent.getIntExtra(EXTRA_ANCHOR_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
-        HomeWidgetStore.add(this, pendingId, placement, anchorId)
+        HomeWidgetStore.add(this, pendingId, intent.getIntExtra(EXTRA_STACK_ON_ID, AppWidgetManager.INVALID_APPWIDGET_ID))
         pendingId = AppWidgetManager.INVALID_APPWIDGET_ID
         prefs.homeWidgetsVisible = true
         finish()
@@ -247,13 +245,10 @@ class AddWidgetActivity : AppCompatActivity() {
         private const val TAG = "AddWidgetActivity"
         private const val KEY_PENDING_ID = "pendingId"
         private const val REQUEST_CONFIGURE = 4200
-        private const val EXTRA_PLACEMENT = "placement"
-        private const val EXTRA_ANCHOR_ID = "anchorId"
+        private const val EXTRA_STACK_ON_ID = "stackOnId"
 
-        /** Adds the widget relative to [anchorId]. Started without this, it goes to the first page. */
-        fun intent(context: Context, placement: WidgetPlacement, anchorId: Int): Intent =
-            Intent(context, AddWidgetActivity::class.java)
-                .putExtra(EXTRA_PLACEMENT, placement.name)
-                .putExtra(EXTRA_ANCHOR_ID, anchorId)
+        /** Stacks the new widget on [stackOnId]. Started without this, it gets a spot of its own. */
+        fun stackingIntent(context: Context, stackOnId: Int): Intent =
+            Intent(context, AddWidgetActivity::class.java).putExtra(EXTRA_STACK_ON_ID, stackOnId)
     }
 }

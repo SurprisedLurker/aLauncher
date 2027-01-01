@@ -10,7 +10,7 @@ import com.github.codeworkscreativehub.mlauncher.data.HomeWidgetEntity
 @Dao
 interface HomeWidgetDao {
 
-    @Query("SELECT * FROM home_widgets ORDER BY page, position, stackIndex, appWidgetId")
+    @Query("SELECT * FROM home_widgets ORDER BY position, stackIndex, appWidgetId")
     fun getAll(): List<HomeWidgetEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

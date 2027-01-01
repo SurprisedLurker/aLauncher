@@ -28,8 +28,8 @@ object HomeWidgetStore {
     }
 
     /** Its size is filled in the first time it is laid out. */
-    fun add(context: Context, appWidgetId: Int, placement: WidgetPlacement, anchorId: Int?) = write(context) { dao ->
-        dao.insertAll(WidgetPages.add(dao.getAll(), appWidgetId, placement, anchorId))
+    fun add(context: Context, appWidgetId: Int, stackOnId: Int?) = write(context) { dao ->
+        dao.insertAll(WidgetStacks.add(dao.getAll(), appWidgetId, stackOnId))
     }
 
     fun save(context: Context, widgets: List<HomeWidgetEntity>) = write(context) { it.insertAll(widgets) }

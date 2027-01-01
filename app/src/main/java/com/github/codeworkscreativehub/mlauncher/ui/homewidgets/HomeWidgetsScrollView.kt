@@ -9,21 +9,11 @@ import android.widget.ScrollView
 import kotlin.math.abs
 
 /**
- * Holds the pages of widgets and scrolls them only when they don't fit. Swipes that neither the widget nor this view
+ * Holds the widgets and scrolls them only when they don't fit. Swipes that neither the widget nor this view
  * can use are passed to [gestureTarget], so the launcher's gestures also work on top of widgets.
  */
 @SuppressLint("ViewConstructor")
-class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
-
-    val content = WidgetPager(context, isStack = false)
-    val pages get() = content.pages.filterIsInstance<HomeWidgetsLayout>()
-    val widgets get() = pages.flatMap { it.widgets }
-
-    var editing = false
-        set(value) {
-            field = value
-            pages.forEach { it.editing = value }
-        }
+class HomeWidgetsScrollView(context: Context, val content: HomeWidgetsLayout) : ScrollView(context) {
 
     var maxHeight = Int.MAX_VALUE
         set(value) {
@@ -57,7 +47,6 @@ class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
         overScrollMode = OVER_SCROLL_NEVER
         isFocusable = false
         addView(content, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
-        content.onPageChanged = { smoothScrollTo(0, 0) }
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -66,16 +55,6 @@ class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
             else -> minOf(maxHeight, MeasureSpec.getSize(heightMeasureSpec))
         }
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(limit.coerceAtMost(MAX_MEASURE), MeasureSpec.AT_MOST))
-    }
-
-    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
-        super.onLayout(changed, l, t, r, b)
-        content.visibleBottom = scrollY + height
-    }
-
-    override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
-        super.onScrollChanged(l, t, oldl, oldt)
-        content.visibleBottom = t + height
     }
 
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
@@ -88,8 +67,8 @@ class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
 
             MotionEvent.ACTION_MOVE -> {
                 val swipe = swipeOf(ev)
-                if (swipe != null && !editing) {
-                    if (contentScrolls(swipe)) return false
+                if (swipe != null && !content.editing) {
+                    if (widgetScrolls(swipe)) return false
                     if (!canScrollHere(swipe)) {
                         mode = Mode.LAUNCHER
                         down?.let(::sendToLauncher)
@@ -104,7 +83,7 @@ class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
-        if (editing) {
+        if (content.editing) {
             if (ev.actionMasked == MotionEvent.ACTION_UP && swipeOf(ev) == null) onEmptyTap()
             return super.onTouchEvent(ev)
         }
@@ -143,8 +122,7 @@ class HomeWidgetsScrollView(context: Context) : ScrollView(context) {
 
     private fun canScrollHere(swipe: Swipe) = !swipe.horizontal && canScrollVertically(swipe.direction)
 
-    /** Whether a widget or a stack can use the swipe. */
-    private fun contentScrolls(swipe: Swipe): Boolean {
+    private fun widgetScrolls(swipe: Swipe): Boolean {
         val start = down ?: return false
         return content.scrollsAt(start.x + scrollX, start.y + scrollY, swipe.horizontal, swipe.direction)
     }

@@ -333,8 +333,6 @@ object Constants {
         TakeScreenShot,
         PreviousPage,
         NextPage,
-        PreviousWidgetPage,
-        NextWidgetPage,
         RestartApp,
         Disabled;
 
@@ -358,8 +356,6 @@ object Constants {
                 TakeScreenShot -> getLocalizedString(R.string.take_a_screenshot)
                 PreviousPage -> getLocalizedString(R.string.previous_page)
                 NextPage -> getLocalizedString(R.string.next_page)
-                PreviousWidgetPage -> getLocalizedString(R.string.previous_widget_page)
-                NextWidgetPage -> getLocalizedString(R.string.next_widget_page)
                 RestartApp -> getLocalizedString(R.string.restart_launcher)
                 Disabled -> getLocalizedString(R.string.disabled)
             }
@@ -382,8 +378,6 @@ object Constants {
                 TakeScreenShot -> getLocalizedString(R.string.take_a_screenshot)
                 PreviousPage -> getLocalizedString(R.string.previous_page)
                 NextPage -> getLocalizedString(R.string.next_page)
-                PreviousWidgetPage -> getLocalizedString(R.string.previous_widget_page)
-                NextWidgetPage -> getLocalizedString(R.string.next_widget_page)
                 RestartApp -> getLocalizedString(R.string.restart_launcher)
                 Disabled -> getLocalizedString(R.string.disabled)
             }

@@ -19,10 +19,10 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
     /** More than one is a stack. */
     var widgets = emptyList<HomeWidget>()
         private set
-    private val pager = WidgetPager(context, isStack = true)
+    private val stack = WidgetStackView(context)
 
     /** The widget that is showing. */
-    val current get() = widgets[pager.current]
+    val current get() = widgets[stack.current]
 
     var columns = 0
     var heightPx = 0
@@ -64,8 +64,8 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
     private val handlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accentColor }
 
     init {
-        addView(pager, LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        pager.onPageChanged = { contentDescription = widgets.getOrNull(pager.current)?.label }
+        addView(stack, LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        stack.onCurrentChanged = { contentDescription = widgets.getOrNull(stack.current)?.label }
 
         // Long clicks from accessibility services arrive here too. No vibration: the home screen has none.
         isHapticFeedbackEnabled = false
@@ -84,7 +84,7 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
         // Keep the exact height when it is the same in dp, so it doesn't creep with rounding
         if (heightDp != toDp(heightPx)) heightPx = (heightDp * density).toInt()
         widgets = newWidgets
-        pager.setPages(newWidgets.map { it.view }, show)
+        stack.setViews(newWidgets.map { it.view }, show)
         requestLayout()
         post { reportSize() }
     }
@@ -122,7 +122,7 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
         unsized = emptySet()
     }
 
-    /** What to save. The page and position are filled in by [WidgetPages.flatten]. */
+    /** What to save. The position is filled in by [WidgetStacks.flatten]. */
     fun toEntities() = widgets.map {
         val isSized = it.appWidgetId !in unsized
         HomeWidgetEntity(it.appWidgetId, 0, if (isSized) columns else 0, if (isSized) toDp(heightPx) else 0)
