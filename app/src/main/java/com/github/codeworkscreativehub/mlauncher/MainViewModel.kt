@@ -421,7 +421,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         includeRecentApps
                     )
                     appsMemoryCache = fresh
-                    saveAppsToFileCache(fresh)
+                    withContext(Dispatchers.IO) { saveAppsToFileCache(fresh) }
                     // publish on main
                     withContext(Dispatchers.Main) {
                         appList.value = fresh
@@ -464,7 +464,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 try {
                     val fresh = getContactsList(appContext, includeHiddenContacts)
                     contactsMemoryCache = fresh
-                    saveContactsToFileCache(fresh)
+                    withContext(Dispatchers.IO) { saveContactsToFileCache(fresh) }
                     withContext(Dispatchers.Main) {
                         contactList.value = fresh
                     }

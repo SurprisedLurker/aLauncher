@@ -20,14 +20,14 @@ import com.squareup.moshi.Types
 import java.lang.reflect.ParameterizedType
 
 class Prefs(val context: Context) {
-    // Build Moshi instance once (ideally a singleton)
-    val moshi: Moshi = Moshi.Builder().build()
+    // Built on first use: Prefs is created in many places, and few of them read messages
+    val moshi: Moshi by lazy { Moshi.Builder().build() }
 
     // Define the type for List<Message>
-    val messageListType: ParameterizedType = Types.newParameterizedType(List::class.java, Message::class.java)
-    val messageAdapter: JsonAdapter<List<Message>> = moshi.adapter(messageListType)
-    val messageWrongListType: ParameterizedType = Types.newParameterizedType(List::class.java, MessageWrong::class.java)
-    val messageWrongAdapter: JsonAdapter<List<MessageWrong>> = moshi.adapter(messageWrongListType)
+    val messageListType: ParameterizedType by lazy { Types.newParameterizedType(List::class.java, Message::class.java) }
+    val messageAdapter: JsonAdapter<List<Message>> by lazy { moshi.adapter(messageListType) }
+    val messageWrongListType: ParameterizedType by lazy { Types.newParameterizedType(List::class.java, MessageWrong::class.java) }
+    val messageWrongAdapter: JsonAdapter<List<MessageWrong>> by lazy { moshi.adapter(messageWrongListType) }
 
     internal val prefsNormal: SharedPreferences = context.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
     internal val prefsOnboarding: SharedPreferences = context.getSharedPreferences(PREFS_ONBOARDING_FILENAME, Context.MODE_PRIVATE)
