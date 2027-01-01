@@ -3,7 +3,7 @@
     <h1>aLauncher</h1>
     <p>A minimal, text-based Android launcher with real widgets on the home screen.</p>
     <p>
-        <a href="https://github.com/SurprisedLurker/mLauncher-widget-support/releases/latest"><img src="https://img.shields.io/github/v/release/SurprisedLurker/mLauncher-widget-support?style=flat-square&label=Release" alt="Latest release"></a>
+        <a href="https://github.com/SurprisedLurker/aLauncher/releases/latest"><img src="https://img.shields.io/github/v/release/SurprisedLurker/aLauncher?style=flat-square&label=Release" alt="Latest release"></a>
         <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0"></a>
         <img src="https://img.shields.io/badge/Android-9%2B-3ddc84?style=flat-square" alt="Android 9 or newer">
     </p>
@@ -20,11 +20,14 @@ aLauncher is a fork of [mLauncher](https://github.com/CodeWorksCreativeHub/mLaun
 ## What aLauncher adds
 
 - **Widgets above the app list.** Add, resize, move, configure, hide and remove widgets from any app. Without widgets, the home screen looks just like mLauncher's.
+- **Widget stacks.** Put several widgets in one spot and swipe sideways to switch between them.
+- **Widget search.** Find a widget by name when you add one.
+- **Year progress as a percentage** next to the date, with 0, 1 or 2 decimal places. Turn on `Show Percent Of Year Passed` in the settings.
 - **No vibration in the settings** unless you turn on `Settings haptic feedback`.
 
 ## Install
 
-1. Download the **lite** APK from the [latest release](https://github.com/SurprisedLurker/mLauncher-widget-support/releases/latest).
+1. Download the **lite** APK from the [latest release](https://github.com/SurprisedLurker/aLauncher/releases/latest).
 2. Open it on your phone and allow your browser or file manager to install apps if asked. If Google Play Protect shows a warning, choose **Install anyway**, which may be under **More details**.
 3. Open aLauncher and tap through the setup. Every step is optional.
 
@@ -32,7 +35,7 @@ aLauncher needs Android 9 or newer and can be installed alongside mLauncher.
 
 To get updates automatically, use [Obtainium](https://github.com/ImranR98/Obtainium). This button installs the lite version:
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.surprisedlurker.alauncher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FSurprisedLurker%2FmLauncher-widget-support%22%2C%22author%22%3A%22SurprisedLurker%22%2C%22name%22%3A%22aLauncher%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22lite%5C%22%7D%22%7D"><img src=".github/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.surprisedlurker.alauncher%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FSurprisedLurker%2FaLauncher%22%2C%22author%22%3A%22SurprisedLurker%22%2C%22name%22%3A%22aLauncher%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22lite%5C%22%7D%22%7D"><img src=".github/images/badge_obtainium.png" height="48" alt="Get it on Obtainium"></a>
 
 ### Lite or full?
 
@@ -60,9 +63,11 @@ Newer Android versions restrict some permissions for apps installed outside a st
 
 | To do this | Do this |
 |---|---|
-| Add | Long-press the home screen, then **Features > Home Screen Widgets > Add a Widget** |
+| Add | Long-press the home screen, then **Features > Home Screen Widgets > Add a Widget**. Type in the search box to find one by name |
 | Move or resize | Long-press a widget and tap **Edit Widgets**. Drag the widget to move it, or the dots on its edges to resize it |
 | Configure | Long-press the widget and open its settings, if it has any |
+| Stack | Long-press a widget and tap **Widget Stack > Stack a New Widget Here**. Swipe sideways on the stack to switch widgets |
+| Change a stack | Long-press the stack and tap **Widget Stack** to add, reorder or take out widgets |
 | Remove | Long-press the widget and tap **Remove Widget** |
 | Hide or show all | Long-press a widget and tap **Hide Widgets**. Turn **Show Widgets** back on in the settings |
 
@@ -137,7 +142,7 @@ For a signed release build, put your keystore at `app/mLauncher.jks`, set the sa
 
 ## Contribute
 
-Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/SurprisedLurker/mLauncher-widget-support/issues). Please open an issue before starting on a larger change.
+Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/SurprisedLurker/aLauncher/issues). Please open an issue before starting on a larger change.
 
 Most translations come from mLauncher's [Crowdin project](https://crowdin.com/project/mlauncher). The texts aLauncher added were machine translated, so corrections are very welcome.
 
@@ -145,6 +150,7 @@ Most translations come from mLauncher's [Crowdin project](https://crowdin.com/pr
 
 * Arabic
 * Chinese
+* Czech
 * Dutch
 * English
 * French
@@ -156,6 +162,7 @@ Most translations come from mLauncher's [Crowdin project](https://crowdin.com/pr
 * Lithuanian
 * Polish
 * Portuguese
+* Romanian
 * Russian
 * Slovak
 * Spanish
