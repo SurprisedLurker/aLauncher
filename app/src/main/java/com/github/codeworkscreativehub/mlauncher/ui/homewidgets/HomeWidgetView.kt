@@ -77,10 +77,16 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
 
     /** Shows the widgets saved for this spot. [show] is the one to bring to the front. */
     fun setWidgets(saved: List<HomeWidgetEntity>, newWidgets: List<HomeWidget>, show: Int?) {
-        unsized = saved.filter { it.columns <= 0 || it.heightDp <= 0 }.map { it.appWidgetId }.toSet()
-        val sized = saved.filter { it.appWidgetId !in unsized }
-        columns = sized.maxOfOrNull { it.columns } ?: 0
+        val newUnsized = saved.filter { it.columns <= 0 || it.heightDp <= 0 }.map { it.appWidgetId }.toSet()
+        val sized = saved.filter { it.appWidgetId !in newUnsized }
+        val newColumns = sized.maxOfOrNull { it.columns } ?: 0
         val heightDp = sized.maxOfOrNull { it.heightDp } ?: 0
+        // Returning to the home screen usually changes nothing, and then there is nothing to lay out or report
+        if (show == null && newWidgets == widgets && newUnsized.isEmpty() && unsized.isEmpty() &&
+            newColumns == columns && heightDp == toDp(heightPx)
+        ) return
+        unsized = newUnsized
+        columns = newColumns
         // Keep the exact height when it is the same in dp, so it doesn't creep with rounding
         if (heightDp != toDp(heightPx)) heightPx = (heightDp * density).toInt()
         widgets = newWidgets

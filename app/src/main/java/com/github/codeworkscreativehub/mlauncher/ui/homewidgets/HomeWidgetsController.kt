@@ -30,8 +30,10 @@ import com.github.codeworkscreativehub.mlauncher.databinding.FragmentHomeBinding
 import com.github.creativecodecat.components.views.FontAppCompatTextView
 import com.github.creativecodecat.components.views.FontBottomSheetDialogLocked
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Shows the saved widgets between the header and the app list of the home screen.
@@ -48,6 +50,9 @@ class HomeWidgetsController(private val fragment: Fragment) {
     private var binding: FragmentHomeBinding? = null
     private var started = false
     private var syncJob: Job? = null
+
+    /** Counts what the user changed, so that a sync which was loading meanwhile doesn't undo it on screen. */
+    private var changes = 0
 
     /** The host and its views live and go together. They survive the home view being recreated. */
     private var host: HomeWidgetHost? = null
@@ -109,8 +114,17 @@ class HomeWidgetsController(private val fragment: Fragment) {
             return
         }
         syncJob = fragment.viewLifecycleOwner.lifecycleScope.launch {
-            val saved = try {
-                HomeWidgetStore.getAll(context)
+            var saved: List<HomeWidgetEntity>
+            var system: SystemState?
+            try {
+                do {
+                    val changesBefore = changes
+                    saved = HomeWidgetStore.getAll(context)
+                    system = if (saved.isEmpty()) null else {
+                        val host = requireHost()
+                        withContext(Dispatchers.IO) { systemState(host, saved) }
+                    }
+                } while (changes != changesBefore)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -118,18 +132,27 @@ class HomeWidgetsController(private val fragment: Fragment) {
                 return@launch
             }
             // The order on screen may be newer than the saved one while the user is arranging
-            if (scroller?.content?.editing != true) show(saved)
+            if (scroller?.content?.editing != true) show(saved, system)
         }
     }
 
+    /** What the system knows about the saved widgets. Every answer is a call to another process. */
+    private class SystemState(val knownIds: Set<Int>?, val infos: Map<Int, AppWidgetProviderInfo?>)
+
+    private fun systemState(host: HomeWidgetHost, saved: List<HomeWidgetEntity>) =
+        SystemState(host.knownIds(), saved.associate { it.appWidgetId to manager.getAppWidgetInfo(it.appWidgetId) })
+
+    private fun requireHost() = host ?: HomeWidgetHost(context, onWidgetsChanged = ::sync).also { host = it }
+
     /** [reveal] is a widget to bring to the front after the user moved it. Newly added ones are revealed anyway. */
-    private fun show(saved: List<HomeWidgetEntity>, reveal: Int? = null) {
+    private fun show(saved: List<HomeWidgetEntity>, loaded: SystemState? = null, reveal: Int? = null) {
         if (saved.isEmpty()) {
             tearDown()
             return
         }
-        val host = host ?: HomeWidgetHost(context, onWidgetsChanged = ::sync).also { host = it }
-        val knownIds = host.knownIds()
+        val host = requireHost()
+        val system = loaded ?: systemState(host, saved)
+        val knownIds = system.knownIds
         val (known, gone) = saved.partition { knownIds == null || it.appWidgetId in knownIds }
         // The system deleted these widgets, for example because their app was uninstalled
         gone.forEach { HomeWidgetStore.remove(context, it.appWidgetId) }
@@ -154,7 +177,7 @@ class HomeWidgetsController(private val fragment: Fragment) {
             val spot = stack.firstNotNullOfOrNull { widget -> currentSpots[widget.appWidgetId]?.takeIf { it !in usedSpots } }
                 ?: createSpot()
             usedSpots += spot
-            val widgets = stack.map { widgetFor(it.appWidgetId, host, currentWidgets[it.appWidgetId]) }
+            val widgets = stack.map { widgetFor(it.appWidgetId, system.infos[it.appWidgetId], host, currentWidgets[it.appWidgetId]) }
             spot.setWidgets(stack, widgets, stack.indexOfFirst { it.appWidgetId == front }.takeIf { it >= 0 })
             spot
         }
@@ -162,8 +185,7 @@ class HomeWidgetsController(private val fragment: Fragment) {
         host.startListening()
     }
 
-    private fun widgetFor(id: Int, host: HomeWidgetHost, current: HomeWidget?): HomeWidget {
-        val info = manager.getAppWidgetInfo(id)
+    private fun widgetFor(id: Int, info: AppWidgetProviderInfo?, host: HomeWidgetHost, current: HomeWidget?): HomeWidget {
         if (current != null && (current.info == null) == (info == null)) {
             current.info = info
             return current
@@ -194,12 +216,17 @@ class HomeWidgetsController(private val fragment: Fragment) {
     /** The widgets as they are on screen, which can be newer than what is saved. */
     private fun onScreen() = WidgetStacks.flatten(scroller?.content?.widgets.orEmpty().map { it.toEntities() })
 
-    private fun save() = HomeWidgetStore.save(context, onScreen())
+    private fun save() = save(onScreen())
+
+    private fun save(widgets: List<HomeWidgetEntity>) {
+        changes++
+        HomeWidgetStore.save(context, widgets)
+    }
 
     private fun rearrange(reveal: Int? = null, change: (List<HomeWidgetEntity>) -> List<HomeWidgetEntity>) {
         val widgets = change(onScreen())
-        HomeWidgetStore.save(context, widgets)
-        show(widgets, reveal)
+        save(widgets)
+        show(widgets, reveal = reveal)
     }
 
     private fun tearDown() {
@@ -224,12 +251,15 @@ class HomeWidgetsController(private val fragment: Fragment) {
         }
         scroller.gestureTarget = home.touchArea
         placementTries = 0
+        rowHeight = null
+        scroller.viewTreeObserver.addOnGlobalLayoutListener(layoutDone)
         scroller.viewTreeObserver.addOnPreDrawListener(placement)
     }
 
     private fun removeFromHome() {
         val home = binding ?: return
         val scroller = scroller ?: return
+        home.mainLayout.viewTreeObserver.removeOnGlobalLayoutListener(layoutDone)
         home.mainLayout.viewTreeObserver.removeOnPreDrawListener(placement)
         scroller.gestureTarget = null
         home.mainLayout.withoutTransition { removeView(scroller) }
@@ -249,6 +279,10 @@ class HomeWidgetsController(private val fragment: Fragment) {
     }
 
     private var placementTries = 0
+
+    /** Height of the tallest app row, or null to measure again. Rows only change their height in a layout pass. */
+    private var rowHeight: Int? = null
+    private val layoutDone = ViewTreeObserver.OnGlobalLayoutListener { rowHeight = null }
 
     /** Set after adding a widget, so it doesn't seem to have vanished when the apps leave no room for it. */
     private var tellIfNoRoom = false
@@ -278,7 +312,7 @@ class HomeWidgetsController(private val fragment: Fragment) {
         // Leave room for the fullest page of apps
         val pages = prefs.homePagesNum.coerceAtLeast(1)
         val rows = (apps.childCount + pages - 1) / pages
-        val rowHeight = apps.children.maxOfOrNull { it.naturalHeight(apps.width - apps.paddingLeft - apps.paddingRight) } ?: 0
+        val rowHeight = rowHeight ?: tallestRow(apps).also { rowHeight = it }
         val appsHeight = rows * rowHeight + apps.paddingBottom
         val available = home.mainLayout.height - home.mainLayout.paddingTop - appsParams.bottomMargin
         val maxHeight = available - top - gap - appsHeight
@@ -310,7 +344,10 @@ class HomeWidgetsController(private val fragment: Fragment) {
         return true
     }
 
-    /** Height the row wants, whatever space it currently has. Repeated calls are answered from the view's cache. */
+    private fun tallestRow(apps: ViewGroup): Int =
+        apps.children.maxOfOrNull { it.naturalHeight(apps.width - apps.paddingLeft - apps.paddingRight) } ?: 0
+
+    /** Height the row wants, whatever space it currently has. */
     private fun View.naturalHeight(availableWidth: Int): Int {
         val margins = layoutParams as ViewGroup.MarginLayoutParams
         measure(
@@ -344,6 +381,7 @@ class HomeWidgetsController(private val fragment: Fragment) {
             item(R.string.home_widgets_stack) { showStackMenu(spot, widget) }
             item(R.string.home_widgets_hide) {
                 prefs.homeWidgetsVisible = false
+                syncJob?.cancel()
                 tearDown()
                 context.showLongToast(getLocalizedString(R.string.home_widgets_hidden))
             }

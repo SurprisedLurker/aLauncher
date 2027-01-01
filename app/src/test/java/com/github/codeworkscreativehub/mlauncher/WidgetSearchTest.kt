@@ -8,7 +8,8 @@ class WidgetSearchTest {
 
     private val widgets = listOf("Month view", "Schedule", "Météo")
 
-    private fun search(query: String) = WidgetSearch.matches(query, "Google Calendar", widgets) { it }
+    private fun search(query: String) =
+        WidgetSearch.matches(WidgetSearch.normalize(query), WidgetSearch.normalize("Google Calendar"), widgets, WidgetSearch::normalize)
 
     @Test
     fun blankQueryShowsEverything() {

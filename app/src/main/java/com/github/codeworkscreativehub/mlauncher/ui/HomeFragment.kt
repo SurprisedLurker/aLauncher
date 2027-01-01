@@ -92,7 +92,9 @@ import com.github.codeworkscreativehub.mlauncher.ui.components.DialogManager
 import com.github.codeworkscreativehub.mlauncher.ui.homewidgets.HomeWidgetsController
 import com.github.codeworkscreativehub.mlauncher.ui.widgets.WidgetActivity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Calendar
 
 class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
@@ -309,6 +311,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
+    private var alarmJob: Job? = null
+
     private fun updateTimeAndInfo() {
         val locale = prefs.appLanguage.locale()
         val is24HourFormat = DateFormat.is24HourFormat(requireContext())
@@ -346,8 +350,19 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             date.format24Hour = finalPattern
 
 
-            alarm.text = getNextAlarm(requireContext(), prefs, viewModel.showAlarmDate.value ?: true)
             dailyWord.text = wordOfTheDay(prefs)
+        }
+        updateAlarm()
+    }
+
+    /** Asks the installed clock apps for the next alarm, which is too slow for the main thread. */
+    private fun updateAlarm() {
+        val context = requireContext()
+        val alarm = binding.alarm
+        val showDate = viewModel.showAlarmDate.value ?: true
+        alarmJob?.cancel()
+        alarmJob = viewLifecycleOwner.lifecycleScope.launch {
+            alarm.text = withContext(Dispatchers.IO) { getNextAlarm(context, prefs, showDate) }
         }
     }
 
@@ -957,7 +972,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
             privateLayout.apply {
                 // Set visibility based on both private space setup and hide logo preference
-                isVisible = PrivateSpaceManager(requireContext()).isPrivateSpaceSetUp() && prefs.showPrivateSpaces
+                isVisible = prefs.showPrivateSpaces && PrivateSpaceManager(requireContext()).isPrivateSpaceSetUp()
 
                 // Initial icon
                 fun updatePrivateFabIcon() {
@@ -967,7 +982,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     privateFab.setImageResource(iconRes)
                 }
 
-                updatePrivateFabIcon() // set initial icon
+                if (isVisible) updatePrivateFabIcon() // set initial icon
 
                 privateFab.setOnClickListener {
                     // Toggle lock
