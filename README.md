@@ -49,7 +49,7 @@ In some countries, Play Protect [blocks apps](https://developers.google.com/andr
 If the full version is blocked, you can install it from a computer with [adb](https://developer.android.com/tools/adb). Turn on USB debugging on your phone, connect it, and run this in the folder with the APK, using the name of the file you downloaded:
 
 ```bash
-adb install -r aLauncher-1.12.3.3-full.apk
+adb install -r aLauncher-1.12.3.4-full.apk
 ```
 
 ### If Android won't let you turn on a permission

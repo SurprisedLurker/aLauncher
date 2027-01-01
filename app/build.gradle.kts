@@ -20,8 +20,8 @@ extensions.configure<ApplicationExtension>("android") {
         minSdk = 28
         targetSdk = 37
         // Keep these as plain values: F-Droid reads them from this file to find new versions
-        versionCode = 1120303
-        versionName = "1.12.3.3"
+        versionCode = 1120304
+        versionName = "1.12.3.4"
 
         buildConfigField("boolean", "LITE", "false")
     }

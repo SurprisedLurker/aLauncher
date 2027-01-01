@@ -1,0 +1,4 @@
+- The app drawer opens faster, and returning to the home screen takes less work.
+- New: show how much of the year has passed as a percentage next to the date.
+- Fixed: the next alarm showed one minute early, or showed an alarm that was never set, on Samsung phones.
+- Fixed: apps with more than one entry in the app list always opened the first one.

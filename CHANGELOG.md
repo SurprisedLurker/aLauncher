@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## aLauncher 1.12.3.4
+
+### :sparkles: Enhancements:
+
+* Show how much of the year has passed as a percentage next to the date, with 0, 1 or 2 decimal places
+
+### :zap: Performance:
+
+* The app drawer opens faster
+* Less work when returning to the home screen and when searching for a widget
+
+### :bug: Bug Fixes:
+
+* The next alarm no longer shows one minute early on Samsung phones
+* Samsung Find My Mobile no longer shows up as an alarm
+* Apps with more than one entry in the app list open the entry that was tapped
+
 ## aLauncher 1.12.3.3
 
 ### :sparkles: Enhancements:
