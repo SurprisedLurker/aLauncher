@@ -36,7 +36,6 @@ class HomeWidgetView(context: Context, private val accentColor: Int) : FrameLayo
     var editing = false
         set(value) {
             field = value
-            pager.keepDots = value
             invalidate()
         }
 

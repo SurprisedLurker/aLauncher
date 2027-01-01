@@ -44,22 +44,25 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
             }
         }
 
-    /** The dots of a stack otherwise show only during a swipe and shortly after. */
-    var keepDots = false
-        set(value) {
-            if (field != value) {
-                field = value
-                flashDots()
-            }
-        }
-
     private val density = resources.displayMetrics.density
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private val minFling = ViewConfiguration.get(context).scaledMinimumFlingVelocity
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var slide: ValueAnimator? = null
     private var fade: ValueAnimator? = null
-    private var dotsAlpha = 0f
+
+    /** The dots of a stack show only during a swipe and shortly after. */
+    private var dotsAlpha = if (isStack) 0f else 1f
+    private val fadeDots = Runnable {
+        fade = ValueAnimator.ofFloat(1f, 0f).apply {
+            duration = 300
+            addUpdateListener {
+                dotsAlpha = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
+    }
     private var velocity: VelocityTracker? = null
     private var dragging = false
     private var downX = 0f
@@ -81,7 +84,7 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
         }
         pages = views
         current = (show ?: views.indexOf(shown).takeIf { it >= 0 } ?: current).coerceIn(0, views.lastIndex.coerceAtLeast(0))
-        flashDots()
+        hideDots()
         requestLayout()
         onPageChanged()
     }
@@ -96,7 +99,8 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
             addUpdateListener { scrollTo(it.animatedValue as Int, 0) }
             start()
         }
-        flashDots()
+        showDots()
+        if (isStack) postDelayed(fadeDots, 1200)
         if (changed) onPageChanged()
     }
 
@@ -185,7 +189,7 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
         dragPage = current
         velocity = VelocityTracker.obtain().apply { addMovement(ev) }
         parent?.requestDisallowInterceptTouchEvent(true)
-        flashDots()
+        showDots()
     }
 
     private fun endDrag() {
@@ -196,49 +200,44 @@ class WidgetPager(context: Context, private val dotColor: Int, private val isSta
 
     override fun onDetachedFromWindow() {
         slide?.cancel()
-        fade?.cancel()
-        dotsAlpha = 0f
+        hideDots()
         super.onDetachedFromWindow()
     }
 
     // ---- Dots ----
 
-    private fun flashDots() {
+    private fun showDots() {
+        removeCallbacks(fadeDots)
         fade?.cancel()
         dotsAlpha = 1f
         invalidate()
-        if (!isStack || keepDots) return
-        fade = ValueAnimator.ofFloat(1f, 0f).apply {
-            startDelay = 1200
-            duration = 300
-            addUpdateListener {
-                dotsAlpha = it.animatedValue as Float
-                invalidate()
-            }
-            start()
-        }
+    }
+
+    private fun hideDots() {
+        removeCallbacks(fadeDots)
+        fade?.cancel()
+        if (isStack) dotsAlpha = 0f
+        invalidate()
     }
 
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
-        if (pages.size < 2 || (isStack && dotsAlpha == 0f)) return
-        val alpha = if (isStack) dotsAlpha else 1f
+        if (pages.size < 2 || dotsAlpha == 0f) return
         val radius = 2.5f * density
         val step = minOf(10 * density, width.toFloat() / (pages.size + 1))
         val half = DOTS_HEIGHT_DP * density / 2
-        // While editing, the resize handle is at the bottom
-        val y = minOf(height, visibleBottom) - half - (if (keepDots) 10 * density else 0f)
+        val y = minOf(height, visibleBottom) - half
         val first = scrollX + width / 2f - step * (pages.size - 1) / 2
         // On top of a widget the dots need a background to stand out
         val onWidget = isStack || visibleBottom < height
         if (onWidget) {
-            dotPaint.color = Color.argb((110 * alpha).toInt(), 0, 0, 0)
+            dotPaint.color = Color.argb((110 * dotsAlpha).toInt(), 0, 0, 0)
             val pad = 7 * density
             canvas.drawRoundRect(first - pad, y - pad, first + step * (pages.size - 1) + pad, y + pad, pad, pad, dotPaint)
         }
         pages.indices.forEach {
             val strength = if (it == current) 255 else 100
-            dotPaint.color = ColorUtils.setAlphaComponent(if (onWidget) Color.WHITE else dotColor, (strength * alpha).toInt())
+            dotPaint.color = ColorUtils.setAlphaComponent(if (onWidget) Color.WHITE else dotColor, (strength * dotsAlpha).toInt())
             canvas.drawCircle(first + it * step, y, radius, dotPaint)
         }
     }
