@@ -1,16 +1,16 @@
 <resources>
     <string name="privacy_policy" translatable="false">Privacy Policy</string>
-    <string name="privacy_policy_url" translatable="false">https://github.com/SurprisedLurker/mLauncher-widget-support/blob/main/PRIVACY.md</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/SurprisedLurker/aLauncher/blob/main/PRIVACY.md</string>
 
     <string name="created_by" translatable="false"><![CDATA[based on <a href="https://github.com/CodeWorksCreativeHub/mLauncher">mLauncher</a> by <a href="https://github.com/CodeWorksCreativeHub/">CodeWorks Creative Hub</a>]]></string>
-    <string name="github_link" translatable="false"><![CDATA[<a href="https://github.com/SurprisedLurker/mLauncher-widget-support">aLauncher on GitHub</a>]]></string>
+    <string name="github_link" translatable="false"><![CDATA[<a href="https://github.com/SurprisedLurker/aLauncher">aLauncher on GitHub</a>]]></string>
     <string name="upstream_github_link" translatable="false"><![CDATA[<a href="https://github.com/CodeWorksCreativeHub/mLauncher">mLauncher (original) on GitHub</a>]]></string>
     <string name="sponsor_link" translatable="false"><![CDATA[<a href="https://github.com/sponsors/CreativeCodeCat">GitHub Sponsors</a><br>(Recurring)]]></string>
     <string name="libera_link" translatable="false"><![CDATA[<a href="https://liberapay.com/CreativeCodeCat/donate">Liberapay</a><br>(One Time)]]></string>
     <string name="coffee_link" translatable="false"><![CDATA[<a href="https://buymeacoffee.com/creativecodecat">BuyMeACoffee</a><br>(Recurring)]]></string>
     <string name="weather_link" translatable="false"><![CDATA[Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)]]></string>
     <string name="forked_link" translatable="false"><![CDATA[mLauncher is forked from <a href="https://github.com/tanujnotes/Olauncher">Olauncher</a> (<a href="https://www.gnu.org/licenses/gpl-3.0.en.html">GPL-3.0</a>)]]></string>
-    <string name="privacy_policy_link" translatable="false"><![CDATA[<a href="https://github.com/SurprisedLurker/mLauncher-widget-support/blob/main/PRIVACY.md">Privacy Policy</a>]]></string>
+    <string name="privacy_policy_link" translatable="false"><![CDATA[<a href="https://github.com/SurprisedLurker/aLauncher/blob/main/PRIVACY.md">Privacy Policy</a>]]></string>
 
     <!-- Font Stings -->
     <string name="settings_font_bitter" translatable="false">Bitter</string>

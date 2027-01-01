@@ -15,7 +15,7 @@ body:
       options:
         - label: "I have clearly stated my question in English with a descriptive title."
           required: true
-        - label: "I have searched the [open](https://github.com/SurprisedLurker/mLauncher-widget-support/issues) and [closed](https://github.com/SurprisedLurker/mLauncher-widget-support/issues?q=is%3Aissue+is%3Aclosed) issues to ensure this question hasn’t already been answered."
+        - label: "I have searched the [open](https://github.com/SurprisedLurker/aLauncher/issues) and [closed](https://github.com/SurprisedLurker/aLauncher/issues?q=is%3Aissue+is%3Aclosed) issues to ensure this question hasn’t already been answered."
           required: true
         - label: "I have provided enough context and background for others to understand my question."
           required: true

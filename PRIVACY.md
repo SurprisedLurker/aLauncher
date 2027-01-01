@@ -22,6 +22,6 @@ Searching the web, opening links and tapping the weather can open your browser o
 
 ## Questions
 
-Open an [issue on GitHub](https://github.com/SurprisedLurker/mLauncher-widget-support/issues).
+Open an [issue on GitHub](https://github.com/SurprisedLurker/aLauncher/issues).
 
 aLauncher is based on mLauncher by CodeWorks Creative Hub, who are not responsible for aLauncher.
