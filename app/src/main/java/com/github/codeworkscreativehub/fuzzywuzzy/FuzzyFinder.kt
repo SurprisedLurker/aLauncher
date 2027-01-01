@@ -11,6 +11,12 @@ import java.util.Locale
 
 object FuzzyFinder {
 
+    // Compiled once: a search runs these on every name for every letter typed
+    private val separators = Regex("[-_+,. ]")
+    private val separatorsExceptSpace = Regex("[-_+,.]")
+    private val diacritics = Regex("\\p{InCombiningDiacriticalMarks}+")
+    private val whitespace = Regex("\\s+")
+
     /**
      * Scores an AppListItem based on its activity label.
      */
@@ -125,22 +131,22 @@ object FuzzyFinder {
     // --- Normalization Helpers ---
     fun normalizeString(input: String): String {
         return normalizeDiacritics(input.uppercase(Locale.getDefault()))
-            .replace(Regex("[-_+,. ]"), emptyString())
+            .replace(separators, emptyString())
     }
 
     private fun normalizeSearch(input: String): String {
         return normalizeDiacritics(input.uppercase(Locale.getDefault()))
-            .replace(Regex("[-_+,. ]"), emptyString())
+            .replace(separators, emptyString())
     }
 
     private fun normalizeTarget(input: String): String {
         return normalizeDiacritics(input.uppercase(Locale.getDefault()))
-            .replace(Regex("[-_+,.]"), " ") // Keep spaces to detect word boundaries
+            .replace(separatorsExceptSpace, " ") // Keep spaces to detect word boundaries
     }
 
     private fun normalizeDiacritics(input: String): String {
         return Normalizer.normalize(input, Normalizer.Form.NFD)
-            .replace(Regex("\\p{InCombiningDiacriticalMarks}+"), emptyString())
+            .replace(diacritics, emptyString())
     }
 
     /**
@@ -176,7 +182,7 @@ object FuzzyFinder {
             val startIndex = normalizedTargetCompact.indexOf(normalizedQuery)
             val startsWith = normalizedTargetCompact.startsWith(normalizedQuery)
             val wordStartsWith = normalizedTarget
-                .split(Regex("\\s+"))
+                .split(whitespace)
                 .any { it.startsWith(normalizedQuery) }
 
             if (prefs.enableFilterStrength) {
