@@ -523,7 +523,7 @@ class WidgetFragment : Fragment() {
                 }
 
                 widgetContainer.addView(widgetRow)
-                widgetRows.add(widgetLabel.orEmpty() to widgetRow)
+                widgetRows.add(WidgetSearch.normalize(widgetLabel.orEmpty()) to widgetRow)
             }
 
 
@@ -534,12 +534,13 @@ class WidgetFragment : Fragment() {
 
             appRow.setOnClickListener { setExpanded(!widgetContainer.isVisible) }
 
+            val appSearchName = WidgetSearch.normalize(group.appName)
             filters.add { query ->
-                val matches = WidgetSearch.matches(query, group.appName, widgetRows) { it.first }
+                val matches = WidgetSearch.matches(query, appSearchName, widgetRows) { it.first }
                 widgetRows.forEach { it.second.isVisible = it in matches }
                 appRow.isVisible = matches.isNotEmpty()
                 // Show matching widgets right away, and collapse the apps again once the search is cleared
-                setExpanded(query.isNotBlank() && matches.isNotEmpty())
+                setExpanded(query.isNotEmpty() && matches.isNotEmpty())
                 matches.isNotEmpty()
             }
 
@@ -554,7 +555,8 @@ class WidgetFragment : Fragment() {
             override fun onQueryTextChange(newText: String?): Boolean {
                 // Stop the sheet from shrinking and moving the search field while typing
                 scrollView.minimumHeight = scrollView.height
-                noMatch.isVisible = filters.count { it(newText.orEmpty()) } == 0
+                val query = WidgetSearch.normalize(newText.orEmpty())
+                noMatch.isVisible = filters.count { it(query) } == 0
                 scrollView.scrollTo(0, 0)
                 return true
             }

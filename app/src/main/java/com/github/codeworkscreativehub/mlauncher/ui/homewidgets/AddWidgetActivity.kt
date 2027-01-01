@@ -109,9 +109,9 @@ class AddWidgetActivity : AppCompatActivity() {
 
     /** The rows for the current search. Also shows or hides the message for an empty list. */
     private fun matchingRows(): List<WidgetRow> {
-        val query = binding.search.root.query.toString()
+        val query = WidgetSearch.normalize(binding.search.root.query.toString())
         val rows = apps.orEmpty().flatMap { (app, options) ->
-            val matches = WidgetSearch.matches(query, app.name.toString(), options) { it.name }
+            val matches = WidgetSearch.matches(query, app.searchName, options) { it.searchName }
             if (matches.isEmpty()) emptyList() else listOf(app) + matches
         }
         binding.empty.text = getLocalizedString(if (apps.isNullOrEmpty()) R.string.home_widgets_none else R.string.widgets_no_match)
@@ -149,13 +149,12 @@ class AddWidgetActivity : AppCompatActivity() {
             .map { (profile, packageName, providers) ->
                 val app = try {
                     val info = launcherApps.getApplicationInfo(packageName, 0, profile)
-                    WidgetRow.App(
-                        packageManager.getUserBadgedLabel(info.loadLabel(packageManager), profile),
+                    WidgetRow.App(packageManager.getUserBadgedLabel(info.loadLabel(packageManager), profile)) {
                         packageManager.getUserBadgedIcon(info.loadIcon(packageManager), profile)
-                    )
+                    }
                 } catch (e: Exception) {
                     AppLogger.e(TAG, "No app info for $packageName", e)
-                    WidgetRow.App(packageName, null)
+                    WidgetRow.App(packageName) { null }
                 }
                 val options = providers.map { WidgetRow.Option(it.loadLabel(packageManager).orEmpty(), it) }
                 app to options.sortedBy { it.name.lowercase() }

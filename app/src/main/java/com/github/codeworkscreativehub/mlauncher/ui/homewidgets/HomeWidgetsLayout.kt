@@ -165,6 +165,8 @@ class HomeWidgetsLayout(context: Context) : ViewGroup(context) {
 
     private fun resize() {
         val widget = active ?: return
+        val oldColumns = widget.columns
+        val oldHeight = widget.heightPx
         if (resizeWidth) {
             val step = WidgetArrangement.columnWidth(width, gap) + gap
             widget.columns = (startColumns + ((fingerX - downX) / step).roundToInt())
@@ -173,7 +175,7 @@ class HomeWidgetsLayout(context: Context) : ViewGroup(context) {
         if (resizeHeight) {
             widget.heightPx = (startHeight + (fingerY - downY).toInt()).coerceIn(widget.heightLimits(maxWidgetHeight))
         }
-        requestLayout()
+        if (widget.columns != oldColumns || widget.heightPx != oldHeight) requestLayout()
     }
 
     private fun drag() {

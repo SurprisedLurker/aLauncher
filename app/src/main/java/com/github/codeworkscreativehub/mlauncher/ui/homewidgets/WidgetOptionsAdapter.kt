@@ -30,18 +30,27 @@ import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 
 sealed interface WidgetRow {
-    data class App(val name: CharSequence, val icon: Drawable?) : WidgetRow
-    data class Option(val name: String, val info: AppWidgetProviderInfo) : WidgetRow
+    /** [loadIcon] is slow, so it is called off the main thread and only for rows on screen. */
+    class App(val name: CharSequence, val loadIcon: () -> Drawable?) : WidgetRow {
+        val searchName = WidgetSearch.normalize(name.toString())
+    }
+
+    class Option(val name: String, val info: AppWidgetProviderInfo) : WidgetRow {
+        val searchName = WidgetSearch.normalize(name)
+    }
 }
 
-/** The picker's list: each app followed by its widgets. Previews load when a row comes on screen. */
+/** The picker's list: each app followed by its widgets. Icons and previews load when a row comes on screen. */
 class WidgetOptionsAdapter(
     private val textColor: Int,
     private val scope: CoroutineScope,
     private val onPicked: (AppWidgetProviderInfo) -> Unit
 ) : ListAdapter<WidgetRow, RecyclerView.ViewHolder>(SameRow) {
 
-    private class AppHolder(val binding: ItemWidgetAppBinding) : RecyclerView.ViewHolder(binding.root)
+    private class AppHolder(val binding: ItemWidgetAppBinding) : RecyclerView.ViewHolder(binding.root) {
+        var iconJob: Job? = null
+    }
+
     private class OptionHolder(val binding: ItemWidgetOptionBinding) : RecyclerView.ViewHolder(binding.root) {
         var previewJob: Job? = null
     }
@@ -62,12 +71,17 @@ class WidgetOptionsAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val row: WidgetRow = getItem(position)) {
-            is WidgetRow.App -> (holder as AppHolder).binding.apply {
-                appIcon.setImageDrawable(row.icon)
-                appName.text = row.name
-            }
-
+            is WidgetRow.App -> bindApp(holder as AppHolder, row)
             is WidgetRow.Option -> bindOption(holder as OptionHolder, row)
+        }
+    }
+
+    private fun bindApp(holder: AppHolder, row: WidgetRow.App) {
+        holder.binding.appName.text = row.name
+        holder.binding.appIcon.setImageDrawable(null)
+        holder.iconJob?.cancel()
+        holder.iconJob = scope.launch {
+            holder.binding.appIcon.setImageDrawable(withContext(Dispatchers.IO) { load(row.loadIcon) })
         }
     }
 
@@ -77,6 +91,7 @@ class WidgetOptionsAdapter(
         holder.binding.widgetSize.text = sizeLabel(context, row.info)
         holder.itemView.setOnClickListener { onPicked(row.info) }
         holder.binding.preview.removeAllViews()
+        holder.previewJob?.cancel()
         holder.previewJob = scope.launch {
             val image = withContext(Dispatchers.IO) { load { row.info.loadPreviewImage(context, 0) } }
             val preview = image?.let { imageView(context, it) }
@@ -88,17 +103,24 @@ class WidgetOptionsAdapter(
     }
 
     override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
-        if (holder is OptionHolder) {
-            holder.previewJob?.cancel()
-            holder.binding.preview.removeAllViews()
+        when (holder) {
+            is AppHolder -> {
+                holder.iconJob?.cancel()
+                holder.binding.appIcon.setImageDrawable(null)
+            }
+
+            is OptionHolder -> {
+                holder.previewJob?.cancel()
+                holder.binding.preview.removeAllViews()
+            }
         }
     }
 
-    // Preview resources come from other apps and can be missing or broken
+    // These resources come from other apps and can be missing or broken
     private fun load(block: () -> Drawable?): Drawable? = try {
         block()
     } catch (e: Exception) {
-        AppLogger.e(TAG, "Preview failed to load", e)
+        AppLogger.e(TAG, "Icon or preview failed to load", e)
         null
     }
 

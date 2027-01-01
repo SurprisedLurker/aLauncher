@@ -123,7 +123,7 @@ object FuzzyFinder {
     }
 
     // --- Normalization Helpers ---
-    private fun normalizeString(input: String): String {
+    fun normalizeString(input: String): String {
         return normalizeDiacritics(input.uppercase(Locale.getDefault()))
             .replace(Regex("[-_+,. ]"), emptyString())
     }
